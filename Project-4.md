@@ -65,155 +65,6 @@ Number of lines minus the header and footer
 
 It's not too large a number so we don't have to worry that much about performance, though we will cut down one of the steps for the purposes of this course. Other parallelized approaches can be used for much larger datasets.
 
-## Step 2: Copy contig sequences from Google Storage bucket
-
-### Step 2a: Prepare lists of extraction jobs split into 20 jobs
-
-In the [Setup](Setup) you should have created a bucket named `asmngs-$USER`. If not you can run `gsutil mb gs://asmngs-$USER` to create one.
-
-```bash
-mkdir joblist
-# get the list of contigs to copy
-fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | sort -u > contig_urls
-# split them into 20 smaller lists
-split -n 20 -d contig_urls joblist/contig_urls_
-# copy the contig URL files to your bucket
-gsutil -m cp -r joblist gs://asmngs-$USER/project4/joblist
-gsutil cp 293aa_kpc_contigs.out gs://asmngs-$USER/project4/
-```
-
-### Step 2b: Create a script to extract a set of proteins from their contig files
-
-This is the script that we will be running in parallel using Google Batch
-```bash
-cat <<'END' >extract_cds.sh
-#!/bin/bash
-
-jobnum=$1
-contig_file_url=`gsutil ls gs://asmngs-aprasad/project4/joblist | awk "NR==$jobnum{print}"`
-gsutil cp $contig_file_url .
-contig_base=`basename $contig_file`
-gsutil cp gs://asmngs-$USER/project4/293aa_kpc_contigs.out .
-
-mkdir contigs
-
-# first copy the files locally to process
-cat $contig_base | gsutil -m cp -I contigs
-
-for file in contigs/*
-do
-    contig=`basename $file .fna.gz`
-    zcat $file | sed "s/^>.*/>$contig/"
-done > contigs.fna
-
-# create bed file of coordinates we want to cut out
-fgrep -f $contig_base 293aa_kpc_contigs.out \
-    | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
-
-cat contigs.fna | seqkit subseq --bed kpc_cds.bed > kpc_cds.$contig_base.fna
-END
-
-To give Google batch access to this file we'll copy it to the bucket
-
-```bash
-gsutil cp extract_cds.sh gs://asmngs-$USER/project4
-```
-
-
-### Step 2c: Prepare the Google Batch job .json file
-
-#### Background
-
-First some background on [Google Batch](https://cloud.google.com/batch/docs/get-started). Google Batch is a new product from Google Cloud designed to run batch-processing jobs in parallel. The model more closely matches the kinds of analysis pipelines often run in bioinformatics on Beowulf clusters. Unlike most of the other ways of running things in parallel it doesn't require you to program your job in a specific language, put the software in a Docker container, or manage a kubernetes cluster. I'm not sure, but it seems designed to fill the need of bioinformatic analysis pipelines. 
-
-That said it is still a cloud product and there is some overhead to using it. To use Google Batch for our scientific pipelines we will need:
-
-- A disk image with the software we need installed
-    - For this project we'll just use the same one that we are using to work with since it has all the software we need already installed. To optimize for cost efficiency you can create a smaller more specialized image with just what you need on it, but this whole thing will only cost a couple of dollars at most so we're going for the simple solution of using an image we already know has the software we need and works.
-- An "Instance template" that designates the virtual machine characteristics and the disk image to use to run the job
-    - I've already created one for us to work from, but [here are instructions](Create-instance-template) to create your own.
-- A Google Storage bucket for job inputs and outputs
-    - Here we're using our `asmngs-$USER` bucket we created in the [Setup](Setup).
-- A .json file with instructions of how to run the job
-
-Here is an example .json file. Create it using the following command:
-
-```bash
-cat <<"END" > extract_cds.json
-{
-    "taskGroups":[
-        {
-        "taskSpec":{
-            "runnables": [
-            {
-                "script": {
-                "text": "bash /mnt/share/extract_cds.sh"
-                }
-            }
-            ],
-            "volumes": [
-            {
-                "gcs": {
-                "remotePath": "ncbi-$USER"
-                },
-                "mountPath": "/mnt/share"
-            }
-            ]
-        },
-        "taskCount": 20
-        }
-    ],
-    "allocationPolicy": {
-        "instances": [
-            {
-                "instanceTemplate": "project4"
-            }
-        ]
-    },
-        "logsPolicy": {
-        "destination": "CLOUD_LOGGING"
-    }
-}
-END
-```
-
-A few settings to note:
-
-This block points to the script to run
-```json
-            "runnables": [
-            {
-                "script": {
-                "text": "bash /mnt/share/extract_cds.sh"
-                }
-            }
-            ],
-```
-
-This block tells Batch to mount the GS bucket `ncbi-$USER` to `/mnt/share`:
-```json
-            "volumes": [
-            {
-                "gcs": {
-                "remotePath": "ncbi-$USER"
-                },
-                "mountPath": "/mnt/share"
-            }
-            ]
-```
-
-This directive says to run 20 jobs
-```json
-        "taskCount": 20
-```
-
-This directive says for Google batch to use the project4 Instance template to run the jobs.
-
-```json
-                "instanceTemplate": "project4"
-```
-
-
 ### Step 2a: Download a subset of the sequences
 
 In the interests of exercise time we'll just grab 10% of the contigs using the `head -n 250` to select the first 250. To get all 25,845 you would remove `| head -250` from the commandline. Copying all 25,800 sequences from the Google Storage bucket took about 24 minutes.
@@ -224,7 +75,7 @@ mkdir contigs
 time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsutil -m cp -I contigs
 ```
 
-This should take under 20 seconds, but if you remove the `shuf -n 250` to get all 25,800 it should take about 25 minutes. For even larger numbers of contigs an approach using [Cloud Dataproc](https://cloud.google.com/dataproc/), [Google Batch](https://cloud.google.com/batch/), or [Kubernetes](https://cloud.google.com/kubernetes-engine/) clusters could speed things up.
+This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it should take about 25 minutes. For even larger numbers of contigs running in parallel using an approach like [Cloud Dataproc](https://cloud.google.com/dataproc/), [Google Batch](https://cloud.google.com/batch/), or [Kubernetes](https://cloud.google.com/kubernetes-engine/) clusters could speed things up.
 
 ```
 ...
@@ -236,7 +87,7 @@ sys		1m15.007s
 
 ### Step 2b: 
 
-To save time we've already performed the above step and put it into the bucket `gs://pd-asm-ngs-2022`. The commands below will copy the tarball from that google storage bucket and untar the files
+To save time we've already copied the contigs tar'd them into a single file and put it into the bucket `gs://pd-asm-ngs-2022`. The commands below will copy the tarball from that google storage bucket and untar the files
 
 ```shell
 gsutil cp gs://pd-asm-ngs-2022/project4/contigs.tar .
@@ -300,7 +151,7 @@ sys		0m0.559s
 Trim stop codon and remove duplicate sequences for FUBAR analysis, then rename sequences to format suitable for downstream analysis
 
 ```shell
-cat kpc_cds_all.fna \
+\cat kpc_cds_all.fna \
     | seqkit subseq -r 1:879 \
     | seqkit rmdup -s -D kpc.duplicate_list \
     | perl -pe 's/>(.*)_.*(blaKPC.*)/>$2_$1/' \
