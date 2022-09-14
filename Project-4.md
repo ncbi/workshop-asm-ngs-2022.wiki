@@ -77,6 +77,8 @@ time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsut
 
 This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it should take about 25 minutes. For even larger numbers of contigs running in parallel using an approach like [Cloud Dataproc](https://cloud.google.com/dataproc/), [Google Batch](https://cloud.google.com/batch/), or [Kubernetes](https://cloud.google.com/kubernetes-engine/) clusters could speed things up.
 
+Below is the end of the output showing it took 23 minutes the last time I ran `time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsutil -m cp -I contigs`:
+
 ```
 ...
 | [25.8k/25.8k files][329.7 MiB/329.8 MiB]  99% Done 108.2 KiB/s ETA 00:00:01
@@ -90,7 +92,7 @@ sys		1m15.007s
 To save time we've already copied the contigs tar'd them into a single file and put it into the bucket `gs://pd-asm-ngs-2022`. The commands below will copy the tarball from that google storage bucket and untar the files
 
 ```shell
-gsutil cp gs://pd-asm-ngs-2022/project4/contigs.tar .
+gsutil cp gs://asm-ngs-2022/project4/contigs.tar .
 tar xf contigs.tar
 ```
 
@@ -124,8 +126,7 @@ sys		0m48.109s
 ### Step 3b: Create BED file of coordinates we want to cut out
 
 
-
-In the commands below we're converting our SQL output to BED format. [BED files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the tab-delimited format <contig> <start> <stop> <score> <orientation>... There are more optional fields, but we don't need them so we won't create them. Note that the BED files use the "half-open zero-based" coordinate system popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so we need to get the coordinates in that format by subtracting 1 from the start coordinate.
+In the commands below we're converting our SQL output to BED format. [BED files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the tab-delimited format `<contig>` `<start>` `<stop>` `<score>` `<orientation>`... There are more optional fields, but we don't need them so we won't create them. Note that the BED files use the "half-open zero-based" coordinate system popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so we need to get the coordinates in that format by subtracting 1 from the start coordinate.
 
 ```shell
 fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
