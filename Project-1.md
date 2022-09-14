@@ -155,7 +155,7 @@ ORDER BY num_found DESC
 LIMIT 5
 ````
 
-#### Find elements on contigs that have both blaKPC-2 and blaTEM-1 genes MicroBIGG-E at Google Cloud Platform TOC Main documentation page
+#### Find elements on contigs that have both blaKPC-2 and blaTEM-1 genes MicroBIGG-E at Google Cloud Platform 
 
 Here we join the `microbigge` table to get all the elements for each contig that is identified using a subquery that joins against itself... It's elephants all the way down.
 

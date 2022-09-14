@@ -149,10 +149,10 @@ sys		0m0.559s
 
 ## Step 4: Prepare sequences for selection analysis
 
-Trim stop codon and remove duplicate sequences for FUBAR analysis, then rename sequences to format suitable for downstream analysis
+Before we start the analysis we're going to clean up our coding sequence file by removing stop codons and duplicate sequences, and then rename the sequences to something that will be easier to read as labels on a tree.
 
 ```shell
-\cat kpc_cds_all.fna \
+cat kpc_cds_all.fna \
     | seqkit subseq -r 1:879 \
     | seqkit rmdup -s -D kpc.duplicate_list \
     | perl -pe 's/>(.*)_.*(blaKPC.*)/>$2_$1/' \
@@ -171,11 +171,27 @@ fgrep -c '>' kpc_cds.fna
 
 ## Step 5: Use RAxML to infer a tree
 
-Note that all sequences are closely related and the same length so we will treat the FASTA file as an alignment. We need a tree to perform the FUBAR selection test below with HyPhy.
+e need a tree to perform the FUBAR selection test below with HyPhy. We're going
+to use RAxML-NG because it's fast. RAxML-NG is a maximum-likelihood tree
+inference program designed for very large jobs. Note that all sequences are
+closely related and the same length so we don't need to perform an alignment
+prior to tree inference.
+
 
 ```shell
-raxml-ng --search --msa-format FASTA --msa kpc_cds.fna --model GTR+I+G --redo
+raxml-ng --search --msa-format FASTA --msa kpc_cds.fna --model GTR+I --redo 
 ```
+```
+...
+
+Analysis started: 14-Sep-2022 19:56:43 / finished: 14-Sep-2022 19:58:13
+
+Elapsed time: 89.322 seconds
+
+```
+
+
+
 
 ### Step 6: Run FUBAR test with HyPhy
 
@@ -185,7 +201,7 @@ __Need some additional background on FUBAR test__
 
 
 ```shell
-hyphy fubar --alignment kpc_cds.fna --tree kpc_cds.fna.raxml.bestTree | tee kpc_cds.fubar
+time hyphy fubar --alignment kpc_cds.fna --tree kpc_cds.fna.raxml.bestTree | tee kpc_cds.fubar
 ```
 
 ```
