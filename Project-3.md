@@ -1,4 +1,4 @@
-Project 4: Generate tree of KPC alleles to examine evolution of size variants
+Project 3: Generate tree of KPC alleles to examine evolution of size variants
 =============================================================================
 
 <!-- Adapted from https://confluence.ncbi.nlm.nih.gov/display/PD/KPC+family+phylogeny -->
@@ -15,7 +15,7 @@ cd ~/project3
 
 Go to https://www.ncbi.nlm.nih.gov/pathogens/refgene/ and search for `blaKPC*`.
 
-![](kpc_phylogeny_1_rgc_search.png)
+![](Project-3-1_rgc_search.png)
 
 [Direct link](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#blaKPC*)
 
@@ -23,11 +23,11 @@ Go to https://www.ncbi.nlm.nih.gov/pathogens/refgene/ and search for `blaKPC*`.
 
 Click "Download" and select "__File type: Dataset__".
 
-![Click Download and select File type: Dataset](kpc_phylogeny_2_download1.png)
+![Click Download and select File type: Dataset](Project-3-2_download1.png)
 
 Then make sure "__Reference nucleotide__" is selected and click Download.
 
-![Click Download](kpc_phylogeny_3_download2.png)
+![Click Download](Project-3-3_download2.png)
 
 ### Step 1d: Upload the datasets file to the VM
 
