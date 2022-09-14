@@ -19,7 +19,7 @@ _________________________________________________________
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm1.png)
 
 _________________________________________________________
-Use the name "asm-ngs-$USER" with $USER replaced with your name
+Use the name "asm-ngs-$USER" with $USER replaced with your username
 
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm10.png)
 _________________________________________________________
