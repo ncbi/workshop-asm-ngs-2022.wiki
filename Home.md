@@ -8,7 +8,7 @@ __NEED DESCRIPTION OF WORKSHOP__
 
 Workshop organization
 ----------------------
-- Part 1: SRA and Virus
+- Part 1: SRA and NCBI Virus
 	+ Links to powerpoint
 	+ and/or projects
 - Part 2: NCBI Pathogen Detection
