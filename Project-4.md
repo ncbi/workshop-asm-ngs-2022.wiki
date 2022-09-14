@@ -67,26 +67,28 @@ It's not too large a number so we don't have to worry that much about performanc
 
 ## Step 2: Copy contig sequences from Google Storage bucket
 
-### Step 2a: Prepare lists of extraction jobs split into 50 jobs
+### Step 2a: Prepare lists of extraction jobs split into 20 jobs
+
+In the [Setup](Setup) you should have created a bucket named `asmngs-$USER`. If not you can run `gsutil mb gs://asmngs-$USER` to create one.
 
 ```bash
 mkdir joblist
 # get the list of contigs to copy
 fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | sort -u > contig_urls
-# split them into 50 smaller lists
-split -n 50 -d contig_urls joblist/contig_urls_
+# split them into 20 smaller lists
+split -n 20 -d contig_urls joblist/contig_urls_
 # copy the contig URL files to your bucket
 gsutil -m cp -r joblist gs://asmngs-$USER/project4/joblist
 gsutil cp 293aa_kpc_contigs.out gs://asmngs-$USER/project4/
 ```
 
 ```bash
-cat <<END >extract_proteins.sh
+cat <<'END' >extract_proteins.sh
 #!/bin/bash
 
 jobnum=$1
-contig_file=`gsutil ls gs://asmngs-aprasad/project4/joblist | awk "NR==$jobnum{print}"`
-gsutil cp $contig_file .
+contig_file_url=`gsutil ls gs://asmngs-aprasad/project4/joblist | awk "NR==$jobnum{print}"`
+gsutil cp $contig_file_url .
 contig_base=`basename $contig_file`
 gsutil cp gs://asmngs-$USER/project4/293aa_kpc_contigs.out .
 
@@ -102,7 +104,7 @@ do
 done > contigs.fna
 
 # create bed file of coordinates we want to cut out
-fgrep -f $contig_file 293aa_kpc_contigs.out \
+fgrep -f $contig_base 293aa_kpc_contigs.out \
     | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
 
 cat contigs.fna | seqkit subseq --bed kpc_cds.bed > kpc_cds.$contig_base.fna
@@ -200,7 +202,7 @@ sys		0m0.559s
 Trim stop codon and remove duplicate sequences for FUBAR analysis, then rename sequences to format suitable for downstream analysis
 
 ```shell
-\cat kpc_cds_all.fna \
+cat kpc_cds_all.fna \
     | seqkit subseq -r 1:879 \
     | seqkit rmdup -s -D kpc.duplicate_list \
     | perl -pe 's/>(.*)_.*(blaKPC.*)/>$2_$1/' \
