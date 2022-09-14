@@ -13,6 +13,7 @@ Workshop organization
 	+ and/or projects
 - Part 2: NCBI Pathogen Detection
 	+ Background
+    + [Setup](Setup)
 	+ Exercises
 		+ [Project 1:](Project-1) Use BigQuery to search MicroBIGG-E and Isolates data
         + [Project 3:](Project-3) Build a phylogeny of reference blaKPC alleles
