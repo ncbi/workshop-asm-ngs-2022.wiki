@@ -88,6 +88,7 @@ gsutil cp 293aa_kpc_contigs.out gs://asmngs-$USER/project4/
 
 This is the script that we will be running in parallel using Google Batch
 ```shell
+cat <<'END' >> extract_cds.sh
 #!/bin/bash
 
 export PATH="$PATH:/snap/bin"
@@ -236,15 +237,15 @@ This directive says for Google batch to use the project4 Instance template to ru
                 "instanceTemplate": "project4"
 ```
 
-### Step 3: Execute the batch job and collect the sequences
+## Step 3: Execute the batch job and collect the sequences
 
-#### Step 3a: Execute the Google Batch job
+### Step 3a: Execute the Google Batch job
 
 ```shell
 gcloud beta batch jobs submit project4-$USER --location us-central1 --config extract_cds.json
 ```
 
-#### Step 3b: Check the status of the jobs
+### Step 3b: Check the status of the jobs
 
 To list the batch jobs in the project use the following command. You will see an entry for all the jobs in the project including all of the other students. For the list below I'm just showing a single job, you will see more.
 
@@ -259,97 +260,66 @@ projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project4-aprasad  us-c
 The state 'SCHEDULED' means there are jobs currently being scheduled to run. If you go to the [VM instances](https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop) in the console you should see lots and lots of VMs with semi-random names like `j-eeb41d68-9089-4cfc-a6e5-3229a1254139-group0-0-0zwt`. 
 
 
-### Step 2a: Download a subset of the sequences
+### Step 3c: Web console
 
-In the interests of exercise time we'll just grab 10% of the contigs using the `head -n 250` to select the first 250. To get all 25,845 you would remove `| head -250` from the commandline. Copying all 25,800 sequences from the Google Storage bucket took about 24 minutes.
+You can also check the status of the job using the Web console for Google Batch. Go to <https://console.cloud.google.com/batch/jobs> or use the console search to find "Batch" and you should see a list of all the batch jobs we've started and their status. You can see some (limited) information about them. Click the three dots to view the logs.
 
-```shell
-mkdir contigs
-# copy the contig sequences from GS bucket
-time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsutil -m cp -I contigs
+![Batch console](Project-4-batch-job-list.png)
+
+#### Check when done
+
+From my experience the job should complete in about 5 minutes and you should see your job with STATE SUCCEEDED, for example:
+
+```bash
+gcloud beta batch jobs list
+```
+```
+NAME                                                                        LOCATION     STATE
+projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project4-aprasad  us-central1  SUCCEEDED
 ```
 
-This should take under 20 seconds, but if you remove the `shuf -n 250` to get all 25,800 it should take about 25 minutes. For even larger numbers of contigs an approach using [Cloud Dataproc](https://cloud.google.com/dataproc/), [Google Batch](https://cloud.google.com/batch/), or [Kubernetes](https://cloud.google.com/kubernetes-engine/) clusters could speed things up.
+## Step 4: Collect unique CDS sequences
 
+### Step 4a: Copy the files over from the GS bucket
+
+Once the Google Batch job has completed we will need to copy the sequences off of the bucket where the Google Batch job placed them.
+
+```bash
+gsutil cp gs://asmngs-$USER/project4/kpc_cds.contig_urls_*.fna .
+```
 ```
 ...
-| [25.8k/25.8k files][329.7 MiB/329.8 MiB]  99% Done 108.2 KiB/s ETA 00:00:01
-real		23m16.870s
-user		7m57.187s
-sys		1m15.007s
+Copying gs://asmngs-aprasad/project4/kpc_cds.contig_urls_19.fna...
+\ [20 files][ 22.9 MiB/ 22.9 MiB]
+Operation completed over 20 objects/22.9 MiB.
 ```
 
-### Step 2b: 
+Before we move on lets confirm we have the number of sequences we expect
 
-To save time we've already performed the above step and put it into the bucket `gs://pd-asm-ngs-2022`. The commands below will copy the tarball from that google storage bucket and untar the files
-
-```shell
-gsutil cp gs://pd-asm-ngs-2022/project4/contigs.tar .
-tar xf contigs.tar
-```
-
-Double check that you got all 25778 files
-```shell
-ls contigs | wc -l
+```bash
+cat kpc_cds.contig_urls_??.fna | fgrep '>' | sort -u | wc -l
 ```
 ```
-25778
+25607
 ```
 
-## Step 3: Cut out coding sequences
+### Step 4b: Combine the files and clean them up for analysis
 
-### Step 3a: Reformat FASTA contig identifiers and combine to one file
+This will:
 
-Here we change the FASTA identifiers to match the `contig_acc` field in the results of the query instead of the complex FASTA identifiers used by NCBI FASTA files. This will facilitate downstream processing. Remember in [Step 1b](#step-1b-use-bigquery-to-get-a-list-of-contigs-with-kpc-genes) we noticed that contig names match the filenames. We'll use that fact below.
+1. Reformat the sequence identifier to be easier to read in downstream analysis (and phylip compatible)
+2. Trim off a stop codon if it exists
+3. Remove duplicate identical sequences so we're left with only unique sequences
 
-```shell
-time for file in contigs/*
-do
-    contig=`basename $file .fna.gz`
-    zcat $file | sed "s/^>.*/>$contig/"
-done > contigs.fna
-```
-```
-real		1m49.022s
-user		1m27.560s
-sys		0m48.109s
-```
-
-### Step 3b: Create BED file of coordinates we want to cut out
-
-
-
-In the commands below we're converting our SQL output to BED format. [BED files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the tab-delimited format <contig> <start> <stop> <score> <orientation>... There are more optional fields, but we don't need them so we won't create them. Note that the BED files use the "half-open zero-based" coordinate system popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so we need to get the coordinates in that format by subtracting 1 from the start coordinate.
-
-```shell
-fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
-```
-
-### Step 3c: Cut out coding sequence
-
-```shell
-time cat contigs.fna | seqkit subseq --bed kpc_cds.bed > kpc_cds_all.fna
-```
-
-```
-[INFO] read BED file ...
-[INFO] 25845 BED features loaded
-
-real		0m0.923s
-user		0m0.495s
-sys		0m0.559s
-```
-
-## Step 4: Prepare sequences for selection analysis
-
-Trim stop codon and remove duplicate sequences for FUBAR analysis, then rename sequences to format suitable for downstream analysis
-
-```shell
-cat kpc_cds_all.fna \
+```bash
+cat kpc_cds.contig_urls_??.fna \
+    | perl -pe 's/>(.*)_.*(blaKPC.*)/>$2_$1/' \
     | seqkit subseq -r 1:879 \
     | seqkit rmdup -s -D kpc.duplicate_list \
-    | perl -pe 's/>(.*)_.*(blaKPC.*)/>$2_$1/' \
     > kpc_cds.fna
+```
+```
+[INFO] 25466 duplicated records removed
 ```
 
 How many unique CDS sequences do we have from the starting 25,162?
@@ -357,7 +327,6 @@ How many unique CDS sequences do we have from the starting 25,162?
 ```shell
 fgrep -c '>' kpc_cds.fna
 ```
-
 ```
 141
 ```
@@ -367,7 +336,21 @@ fgrep -c '>' kpc_cds.fna
 Note that all sequences are closely related and the same length so we will treat the FASTA file as an alignment. We need a tree to perform the FUBAR selection test below with HyPhy.
 
 ```shell
-raxml-ng --search --msa-format FASTA --msa kpc_cds.fna --model GTR+I+G --redo
+raxml-ng --search --msa-format FASTA --msa kpc_cds.fna --model GTR+I --redo
+```
+
+This step should take around a minute and you should see the following at the end:
+```
+Best ML tree with collapsed near-zero branches saved to: /home/aprasad/project4/kpc_cds.fna.raxml.bestTreeCollapsed
+Best ML tree saved to: /home/aprasad/project4/kpc_cds.fna.raxml.bestTree
+All ML trees saved to: /home/aprasad/project4/kpc_cds.fna.raxml.mlTrees
+Optimized model saved to: /home/aprasad/project4/kpc_cds.fna.raxml.bestModel
+
+Execution log saved to: /home/aprasad/project4/kpc_cds.fna.raxml.log
+
+Analysis started: 15-Sep-2022 18:55:37 / finished: 15-Sep-2022 18:56:18
+
+Elapsed time: 40.742 seconds
 ```
 
 ### Step 6: Run FUBAR test with HyPhy
@@ -397,6 +380,8 @@ hyphy fubar --alignment kpc_cds.fna --tree kpc_cds.fna.raxml.bestTree | tee kpc_
 Of these,  0.16 are expected to be false positives (95% confidence interval of 0-1 )
 
 ```
+
+#### Optional further steps if we're ahead
 
 For a more expansive and prettier view of the results of the FUBAR tests you can upload the `kpc_cds.fna.FUBAR.json` created by our run of `hyphy` to <http://vision.hyphy.org/FUBAR>. There are, of course, other tests you might also try such as the Fixed Effects Likelihood test (FEL) e.g.:
 
