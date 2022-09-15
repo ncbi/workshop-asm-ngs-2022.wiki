@@ -88,20 +88,24 @@ gsutil cp 293aa_kpc_contigs.out gs://asmngs-$USER/project4/
 
 This is the script that we will be running in parallel using Google Batch
 ```shell
-cat <<'END' >extract_cds.sh
 #!/bin/bash
+
+export PATH="$PATH:/snap/bin"
 
 # get the job number
 jobnum=$1
+jobnum=$(( $jobnum + 1 ))
+echo -n "Extracting CDS job number $jobnum"
+echo "Running in $PWD"
 
 # Get the path to the file containing the URLs for this job
-contig_file_url=`gsutil ls gs://asmngs-$USER/project4/joblist | awk "NR==$jobnum{print}"`
+contig_file_url=`gsutil ls gs://asmngs-USERNAMEHERE/project4/joblist | awk "NR==$jobnum{print}"`
 
 # Copy that file to the current directory
 gsutil cp $contig_file_url .
 
 # Get the name of the file from the URL
-contig_base=`basename $contig_file`
+contig_base=`basename $contig_file_url`
 
 mkdir contigs
 
@@ -116,7 +120,7 @@ done > contigs.fna
 
 # Copy the SQL results and use them to create bed file of coordinates we want
 # to cut out
-gsutil cp gs://asmngs-$USER/project4/293aa_kpc_contigs.out .
+gsutil cp gs://asmngs-USERNAMEHERE/project4/293aa_kpc_contigs.out .
 fgrep -f $contig_base 293aa_kpc_contigs.out \
     | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
 
@@ -124,9 +128,11 @@ fgrep -f $contig_base 293aa_kpc_contigs.out \
 cat contigs.fna | seqkit subseq --bed kpc_cds.bed > kpc_cds.$contig_base.fna
 
 # Copy the resulting file to the storage bucket
-gsutil cp kpc_cds.$contig_base.fna gs://asmngs-$USER/project4
-
+gsutil cp kpc_cds.$contig_base.fna gs://asmngs-USERNAMEHERE/project4
 END
+
+# change the script above to put in our username
+perl -pi.bak -e "s/USERNAMEHERE/$USER/g" extract_cds.sh
 ```
 
 To give Google batch access to this file we'll copy it to the bucket
@@ -164,14 +170,14 @@ cat <<END > extract_cds.json
             "runnables": [
             {
                 "script": {
-                "text": "bash /mnt/share/project4/extract_cds.sh \${BATCH_TASK_INDEX}"
+                "text": "bash /mnt/share/project4/extract_cds.sh \${BATCH_TASK_INDEX} 2>&1 > /mnt/share/project4/extract_cds.\${BATCH_TASK_INDEX}.out; echo Job \${BATCH_TASK_INDEX} Complete"
                 }
             }
             ],
             "volumes": [
             {
                 "gcs": {
-                "remotePath": "ncbi-$USER"
+                "remotePath": "asmngs-$USER"
                 },
                 "mountPath": "/mnt/share"
             }
