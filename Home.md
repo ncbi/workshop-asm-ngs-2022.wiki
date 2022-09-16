@@ -1,9 +1,9 @@
 2022 ASM NGS Pre-conference workshop
 ====================================
 
-This is the pre-conference workshop wiki where we'll take you through the projects used for the conference.
+## Microbial Pathogen and SARS-CoV-2 Resources in the Cloud
 
-__NEED DESCRIPTION OF WORKSHOP__
+This is the pre-conference workshop wiki where we'll take you through the projects used for the conference.
 
 
 Workshop organization
