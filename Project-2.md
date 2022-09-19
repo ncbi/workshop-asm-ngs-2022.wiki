@@ -37,6 +37,8 @@ Click the upload button to upload the .zip file to the VM
 
 Then click "__Select files__" and upload the `refgene_catalog.zip` file you downloaded from the Reference Gene Catalog.
 
+![Select files](Project-2-5_choose_files.png)
+
 ### Step 1e: Move the datasets package and extract the FASTA file
 
 ```
