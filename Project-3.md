@@ -1,4 +1,4 @@
-# Project 4: Selection analysis on 293-aa blaKPC genes
+# Project 3: Selection analysis on 293-aa blaKPC genes
 
 ## Background
 
@@ -13,8 +13,8 @@ Here we look at all the 293-aa blaKPC genes in MicroBIGG-E to see if we can find
 ### Step 1a: Create a working directory for this project
 
 ```shell
-mkdir -p ~/project4
-cd ~/project4
+mkdir -p ~/project3
+cd ~/project3
 ```
 
 ### Step 1b: Use BigQuery to get a list of contigs with KPC genes
@@ -92,7 +92,7 @@ sys		1m15.007s
 To save time we've already copied the contigs tar'd them into a single file and put it into the bucket `gs://pd-asm-ngs-2022`. The commands below will copy the tarball from that google storage bucket and untar the files
 
 ```shell
-gsutil cp gs://asm-ngs-2022/project4/contigs.tar .
+gsutil cp gs://asm-ngs-2022/project3/contigs.tar .
 tar xf contigs.tar
 ```
 

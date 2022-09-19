@@ -16,5 +16,5 @@ Workshop organization
     + [Setup](Setup)
 	+ Exercises
 		+ [Project 1:](Project-1) Use BigQuery to search MicroBIGG-E and Isolates data
-        + [Project 3:](Project-3) Build a phylogeny of reference blaKPC alleles
-		+ [Project 4:](Project-4) Look for evidence of positively selected sites in blaKPC genes
+        + [Project 2:](Project-2) Build a phylogeny of reference blaKPC alleles
+		+ [Project 3:](Project-3) Look for evidence of positively selected sites in blaKPC genes

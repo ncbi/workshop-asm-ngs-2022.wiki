@@ -1,4 +1,4 @@
-# Project 4: Selection analysis on 293-aa blaKPC genes
+# Project 3: Selection analysis on 293-aa blaKPC genes
 
 ## Background
 
@@ -13,8 +13,8 @@ Here we look at all the 293-aa blaKPC genes in MicroBIGG-E to see if we can find
 ### Step 1a: Create a working directory for this project
 
 ```shell
-mkdir -p ~/project4
-cd ~/project4
+mkdir -p ~/project3
+cd ~/project3
 ```
 
 ### Step 1b: Use BigQuery to get a list of contigs with KPC genes
@@ -80,8 +80,8 @@ fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | sort -u > contig_urls
 # split them into 20 smaller lists
 split -n 20 -d contig_urls joblist/contig_urls_
 # copy the contig URL files to your bucket
-gsutil -m cp -r joblist gs://asmngs-$USER/project4/joblist
-gsutil cp 293aa_kpc_contigs.out gs://asmngs-$USER/project4/
+gsutil -m cp -r joblist gs://asmngs-$USER/project3/joblist
+gsutil cp 293aa_kpc_contigs.out gs://asmngs-$USER/project3/
 ```
 
 ### Step 2b: Create a script to extract a set of proteins from their contig files
@@ -100,7 +100,7 @@ echo -n "Extracting CDS job number $jobnum"
 echo "Running in $PWD"
 
 # Get the path to the file containing the URLs for this job
-contig_file_url=`gsutil ls gs://asmngs-USERNAMEHERE/project4/joblist | awk "NR==$jobnum{print}"`
+contig_file_url=`gsutil ls gs://asmngs-USERNAMEHERE/project3/joblist | awk "NR==$jobnum{print}"`
 
 # Copy that file to the current directory
 gsutil cp $contig_file_url .
@@ -121,7 +121,7 @@ done > contigs.fna
 
 # Copy the SQL results and use them to create bed file of coordinates we want
 # to cut out
-gsutil cp gs://asmngs-USERNAMEHERE/project4/293aa_kpc_contigs.out .
+gsutil cp gs://asmngs-USERNAMEHERE/project3/293aa_kpc_contigs.out .
 fgrep -f $contig_base 293aa_kpc_contigs.out \
     | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
 
@@ -129,7 +129,7 @@ fgrep -f $contig_base 293aa_kpc_contigs.out \
 cat contigs.fna | seqkit subseq --bed kpc_cds.bed > kpc_cds.$contig_base.fna
 
 # Copy the resulting file to the storage bucket
-gsutil cp kpc_cds.$contig_base.fna gs://asmngs-USERNAMEHERE/project4
+gsutil cp kpc_cds.$contig_base.fna gs://asmngs-USERNAMEHERE/project3
 END
 
 # change the script above to put in our username
@@ -140,7 +140,7 @@ To give Google batch access to this file we'll copy it to the bucket
 
 ```shell
 chmod 755 extract_cds.sh
-gsutil cp extract_cds.sh gs://asmngs-$USER/project4
+gsutil cp extract_cds.sh gs://asmngs-$USER/project3
 ```
 
 
@@ -171,7 +171,7 @@ cat <<END > extract_cds.json
             "runnables": [
             {
                 "script": {
-                "text": "bash /mnt/share/project4/extract_cds.sh \${BATCH_TASK_INDEX} 2>&1 > /mnt/share/project4/extract_cds.\${BATCH_TASK_INDEX}.out; echo Job \${BATCH_TASK_INDEX} Complete"
+                "text": "bash /mnt/share/project3/extract_cds.sh \${BATCH_TASK_INDEX} 2>&1 > /mnt/share/project3/extract_cds.\${BATCH_TASK_INDEX}.out; echo Job \${BATCH_TASK_INDEX} Complete"
                 }
             }
             ],
@@ -190,7 +190,7 @@ cat <<END > extract_cds.json
     "allocationPolicy": {
         "instances": [
             {
-                "instanceTemplate": "project4"
+                "instanceTemplate": "project3"
             }
         ]
     },
@@ -208,7 +208,7 @@ This block points to the script to run:
             "runnables": [
             {
                 "script": {
-                "text": "bash /mnt/share/project4/extract_cds.sh"
+                "text": "bash /mnt/share/project3/extract_cds.sh"
                 }
             }
             ],
@@ -231,10 +231,10 @@ This directive says to run 20 jobs
         "taskCount": 20
 ```
 
-This directive says for Google batch to use the project4 Instance template to run the jobs.
+This directive says for Google batch to use the project3 Instance template to run the jobs.
 
 ```json
-                "instanceTemplate": "project4"
+                "instanceTemplate": "project3"
 ```
 
 ## Step 3: Execute the batch job and collect the sequences
@@ -242,7 +242,7 @@ This directive says for Google batch to use the project4 Instance template to ru
 ### Step 3a: Execute the Google Batch job
 
 ```shell
-gcloud beta batch jobs submit project4-$USER --location us-central1 --config extract_cds.json
+gcloud beta batch jobs submit project3-$USER --location us-central1 --config extract_cds.json
 ```
 
 ### Step 3b: Check the status of the jobs
@@ -254,7 +254,7 @@ gcloud beta batch jobs list
 ```
 ```
 NAME                                                                        LOCATION     STATE
-projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project4-aprasad  us-central1  SCHEDULED
+projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-aprasad  us-central1  SCHEDULED
 ```
 
 The state 'SCHEDULED' means there are jobs currently being scheduled to run. If you go to the [VM instances](https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop) in the console you should see lots and lots of VMs with semi-random names like `j-eeb41d68-9089-4cfc-a6e5-3229a1254139-group0-0-0zwt`. 
@@ -275,7 +275,7 @@ gcloud beta batch jobs list
 ```
 ```
 NAME                                                                        LOCATION     STATE
-projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project4-aprasad  us-central1  SUCCEEDED
+projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-aprasad  us-central1  SUCCEEDED
 ```
 
 ## Step 4: Collect unique CDS sequences
@@ -285,11 +285,11 @@ projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project4-aprasad  us-c
 Once the Google Batch job has completed we will need to copy the sequences off of the bucket where the Google Batch job placed them.
 
 ```bash
-gsutil cp gs://asmngs-$USER/project4/kpc_cds.contig_urls_*.fna .
+gsutil cp gs://asmngs-$USER/project3/kpc_cds.contig_urls_*.fna .
 ```
 ```
 ...
-Copying gs://asmngs-aprasad/project4/kpc_cds.contig_urls_19.fna...
+Copying gs://asmngs-aprasad/project3/kpc_cds.contig_urls_19.fna...
 \ [20 files][ 22.9 MiB/ 22.9 MiB]
 Operation completed over 20 objects/22.9 MiB.
 ```
@@ -341,12 +341,12 @@ raxml-ng --search --msa-format FASTA --msa kpc_cds.fna --model GTR+I --redo
 
 This step should take around a minute and you should see the following at the end:
 ```
-Best ML tree with collapsed near-zero branches saved to: /home/aprasad/project4/kpc_cds.fna.raxml.bestTreeCollapsed
-Best ML tree saved to: /home/aprasad/project4/kpc_cds.fna.raxml.bestTree
-All ML trees saved to: /home/aprasad/project4/kpc_cds.fna.raxml.mlTrees
-Optimized model saved to: /home/aprasad/project4/kpc_cds.fna.raxml.bestModel
+Best ML tree with collapsed near-zero branches saved to: /home/aprasad/project3/kpc_cds.fna.raxml.bestTreeCollapsed
+Best ML tree saved to: /home/aprasad/project3/kpc_cds.fna.raxml.bestTree
+All ML trees saved to: /home/aprasad/project3/kpc_cds.fna.raxml.mlTrees
+Optimized model saved to: /home/aprasad/project3/kpc_cds.fna.raxml.bestModel
 
-Execution log saved to: /home/aprasad/project4/kpc_cds.fna.raxml.log
+Execution log saved to: /home/aprasad/project3/kpc_cds.fna.raxml.log
 
 Analysis started: 15-Sep-2022 18:55:37 / finished: 15-Sep-2022 18:56:18
 
