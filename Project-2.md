@@ -31,11 +31,16 @@ Then make sure "__Reference nucleotide__" is selected and click Download.
 
 ### Step 1d: Upload the datasets file to the VM
 
-#### Need to be able to use web SSH client to write this part
+Click the upload button to upload the .zip file to the VM
 
-### Step 1e: Uncompress the datasets package and extract the FASTA file
+![Click Upload button](Project-2-4_upload_button.png)
+
+Then click "__Select files__" and upload the `refgene_catalog.zip` file you downloaded from the Reference Gene Catalog.
+
+### Step 1e: Move the datasets package and extract the FASTA file
 
 ```
+mv ~/refgene_catalog.zip ./
 unzip refgene_catalog.zip
 mv ncbi_dataset/data/nucleotide.fna ./kpc_cds.fna
 ```
