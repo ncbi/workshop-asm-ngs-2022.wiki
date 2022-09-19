@@ -163,6 +163,6 @@ Click the download icon in the upper right of the terminal window and paste in t
 
 Click the "__Datasets__" tab in iTOL and then the "__Upload annotation files__" button.
 
-Select the `kpc_itol_annotation.txt` file and upload.
+Select the [`kpc_itol_annotation.txt`](kpc_itol_annotation.txt) file and upload.
 
 
