@@ -1,6 +1,14 @@
 Project 2: Generate tree of KPC alleles to examine evolution of size variants
 =============================================================================
 
+## Some background
+
+blaKPC genes are beta-lactamases that can hydrolize cabapenems, which are
+last-line beta-lactam drugs. Though very closely related there are functional
+differences in substrate specificity and inhibitor resistance.
+
+![KPC structure/function](kpc_structure.png)
+
 <!-- Adapted from https://confluence.ncbi.nlm.nih.gov/display/PD/KPC+family+phylogeny -->
 
 ## Step 1: Download FASTA file of all blaKPC alleles from the Reference Gene Catalog
