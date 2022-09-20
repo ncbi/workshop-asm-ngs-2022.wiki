@@ -44,17 +44,14 @@ And fill in `ncbi-pathogen-detect` <br />
 
 Click the triangles and take a look at the tables using the interface. 
 
-## Exercises 2: Examine tables and compare to web interface
+## Exercise 2: Examine tables and compare to web interface
 
 Click the triangles to show the tables and click on the tables to see the structure and some example contents.
 
-Compare to web-based views of this data:
+Check out the web interfaces for the browsers.
 
-Compare to the web interfaces for the browsers.
-
-- Isolates Exceptions: <https://www.ncbi.nlm.nih.gov/pathogens/isolates>
+- Isolates and Isolate Exceptions: <https://www.ncbi.nlm.nih.gov/pathogens/isolatesSAMN16969890>
 	- Only shown when you search for an isolate that has an error (e.g., SAMN15546614)
-- Isolates Browser: <https://www.ncbi.nlm.nih.gov/pathogens/isolates>
 - MicroBIGG-E: <https://www.ncbi.nlm.nih.gov/pathogens/microbigge>
 
 ### Isolate_exceptions

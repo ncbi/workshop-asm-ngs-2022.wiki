@@ -11,6 +11,8 @@ differences in substrate specificity and inhibitor resistance.
 
 <!-- Adapted from https://confluence.ncbi.nlm.nih.gov/display/PD/KPC+family+phylogeny -->
 
+For this project we're going to be working in the web console we already opened. If you have closed it you need to click the '__SSH__' link next to the listing for your VM in the [Compute Engine VM instances](https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop) list.
+
 ## Step 1: Download FASTA file of all blaKPC alleles from the Reference Gene Catalog
 
 ### Step 1a: Make a working directory
