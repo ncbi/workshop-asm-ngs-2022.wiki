@@ -8,11 +8,11 @@ Go to https://console.cloud.google.com
 
 Log in using the email address and credentials you should have been emailed.
 
-### Select project *asm-ngs-workshop*
+### Select project *asm-ngs-workshop-2022*
 
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/projectlogin.png)
 
-### Create a VM based on the asm-ngs-workshop image.
+### Create a VM based on the asm-ngs-workshop-2022 image.
 
 Go to Compute Engine->Virtual Machines -> VM Instances
 _________________________________________________________
@@ -39,7 +39,7 @@ Change the standard Boot Disk by clicking on the Change button
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm13.png)
 _________________________________________________________
 
-Go to Custom Images and choose the "workshop-dev2" image and then hit the select button at the bottom.
+Go to Custom Images and choose the "asm-ngs-workshop-2022" image and then hit the select button at the bottom.
 
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/custom_image_2.png)
 _________________________________________________________
