@@ -39,7 +39,7 @@ Change the standard Boot Disk by clicking on the Change button
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/createvm13.png)
 _________________________________________________________
 
-Go to Custom Images and choose the "asm-ngs-workshop" image and then hit the select button at the bottom.
+Go to Custom Images and choose the "workshop-dev2" image and then hit the select button at the bottom.
 
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/custom_image_2.png)
 _________________________________________________________
@@ -75,6 +75,7 @@ _________________________________________________________
 ![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/bucket.png)
 _________________________________________________________
 
+<!-- 
 ### Configure SRA toolkit
 
 Now you need to configure the sra-toolkit. 
@@ -96,6 +97,8 @@ G for GCP configuration
 r for report instance identity
 s for save
 x for exit
+
+-->
 
 ### Authorize your VM to use google utilities
 
