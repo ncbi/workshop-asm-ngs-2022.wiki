@@ -242,3 +242,8 @@ WHERE
   AND microbigge.subclass IS NULL -- There are no rows in MicroBIGG-E with subclass = CARBAPENEM
 ORDER BY isolates.target_acc
 ```
+
+--------------------------------------------------
+## End of Project 1
+
+Continue to [Project 2](Project-2)
