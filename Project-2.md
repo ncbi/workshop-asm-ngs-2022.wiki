@@ -17,7 +17,7 @@ For this project we're going to be working in the web console we already opened.
 
 
 ### Step 1a: Make a working directory
-```
+```shell
 mkdir -p ~/project2
 cd ~/project2
 ```
@@ -66,7 +66,7 @@ There are a few KPC alleles with large insertions that we will exclude in this a
 
 The data behind the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) is available on our FTP site at <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/ReferenceGeneCatalog.txt>. 
 
-```
+```shell
 wget https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/ReferenceGeneCatalog.txt
 ```
 
@@ -74,7 +74,7 @@ wget https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlu
 
 We'll use `awk` to calculate the length of each element in nucleotide space and filter for those less than 297 amino acids (`genbank_stop` - `genbank_start` + 1 < 297).  For those lines that match we'll print out the `refseq_accession`, `allele`, and the length in amino-acids.
 
-```
+```shell
 awk -F'\t' '$2 == "blaKPC" && ($17-$16+1)/3 < 297 { print $11"\t"$1"\t"($17-$16+1)/3 }' ReferenceGeneCatalog.txt > kpc_to_analyze.tab
 ```
 
