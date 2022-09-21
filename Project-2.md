@@ -70,7 +70,7 @@ The data behind the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathog
 wget https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/ReferenceGeneCatalog.txt
 ```
 
-### Step 2b: Get a list of blaKPC genes < 281 amino-acids in length
+### Step 2b: Get a list of blaKPC genes < 297 amino-acids in length
 
 We'll use `awk` to calculate the length of each element in nucleotide space and filter for those less than 297 amino acids (`genbank_stop` - `genbank_start` + 1 < 297).  For those lines that match we'll print out the `refseq_accession`, `allele`, and the length in amino-acids.
 

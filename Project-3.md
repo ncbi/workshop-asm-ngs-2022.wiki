@@ -2,11 +2,17 @@
 
 ## Background
 
-BlaKPC is an important resistance gene to carbapenemases which are a family of beta-lactamases that are usually used as the last-line of defense to highly resistant organisms.  
-The most common blaKPC allele is blaKPC-2, which is a 293 amino acid protein that we find in about 17,000 isolates in the Pathogen Detection system.
-Insertions near the Omega loop are known to affect substrate binding and phenotype, but to our knowledge publications have not come out investigating positive selection on amino-acid substitutions in blaKPC.
-Here we look at all the 293-aa blaKPC genes in MicroBIGG-E to see if we can find sites under positive selection in this enzyme.
+BlaKPC is an important resistance gene to carbapenemases which are a family of
+beta-lactamases that are usually used as the last-line of defense to highly
+resistant organisms.  The most common blaKPC allele is blaKPC-2, which is a 293
+amino acid protein that we find in about 17,000 isolates in the Pathogen
+Detection system.  Insertions near the Omega loop are known to affect substrate
+binding and phenotype, but to our knowledge publications have not come out
+investigating positive selection on amino-acid substitutions in blaKPC.  Here
+we look at all the 293-aa blaKPC genes in MicroBIGG-E to see if we can find
+sites under positive selection in this enzyme.
 
+![KPC structure/function](kpc_structure.png)
 
 ## Step 1: Get a list of contigs with sequences of interest
 

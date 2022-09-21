@@ -50,8 +50,8 @@ Click the triangles to show the tables and click on the tables to see the struct
 
 Check out the web interfaces for the browsers.
 
-- Isolates and Isolate Exceptions: <https://www.ncbi.nlm.nih.gov/pathogens/isolatesSAMN16969890>
-	- Only shown when you search for an isolate that has an error (e.g., SAMN15546614)
+- Isolates and Isolate Exceptions: <https://www.ncbi.nlm.nih.gov/pathogens/isolates/#SAMN16969890>
+	- Only shown when you search for an isolate that has an error (e.g., SAMN16969890)
 - MicroBIGG-E: <https://www.ncbi.nlm.nih.gov/pathogens/microbigge>
 
 ### Isolate_exceptions
@@ -60,19 +60,29 @@ Isolate exceptions only appear in the [Isolates Browser](https://www.ncbi.nlm.ni
 
 Try this query in the console and you can see the same exception information using BigQuery:
 
-````sql
+#### Query 1
+
+```sql
 SELECT *
 FROM `ncbi-pathogen-detect.pdbrowser.isolate_exceptions`
 WHERE biosample_acc = 'SAMN16969890'
-````
+```
 
 And find out a little more using the `isolates` table.
 
-````sql
+```sql
 SELECT taxgroup_name, isolate_identifiers, serovar, serotype, erd_group, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
 WHERE biosample_acc = 'SAMN16969890'
-````
+```
+
+But notice you won't find this isolate in MicroBIGG-E because it's not in GenBank.
+
+```sql
+SELECT element_symbol, element_name, subclass
+FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
+WHERE biosample_acc = 'SAMN16969890'
+```
 
 ### `isolates`
 
@@ -80,30 +90,30 @@ See our [documentation](https://www.ncbi.nlm.nih.gov/pathogens/docs/isolates_gcp
 
 #### Find the AMR genes from an isolate of interest
 
-````sql
+```sql
 SELECT biosample_acc, asm_acc, target_acc, mindiff, AMR_genotypes,
     stress_genotypes, virulence_genotypes, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
 WHERE biosample_acc = 'SAMN08848639'
-````
+```
 
 Take a look at the complex fields `AMR_genotypes`, `stress_genotypes`, `virulence_types`, and `computed_types`. Note how they have multiple subfields and some have multiple rows for a single row in `isolates`.
 
 #### Find all Salmonella Newport isolates
 
-````sql
+```sql
 SELECT target_acc, biosample_acc, erd_group, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
 WHERE computed_types.serotype = 'Newport'
 AND taxgroup_name LIKE 'Salmonella%'
-````
+```
 You should get around 32,434 isolates that were typed as Newport by SeqSero2. The number may vary because this is live data.
 
 #### Find the most common SNP clusters for Salmonella Newport isolates
 
 The following query will select the 5 SNP clusters with the most isolates typed as Newport by SeqSero2. Now we're getting to slightly more complex SQL. Here we use the `GROUP BY` clause and `count()` function to count the numbers of rows. Also notice that we search the field `computed_types.serotype` to get at the contents of the subfield. 
 
-````sql
+```sql
 SELECT erd_group, count(*) num_newport_isolates
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
 WHERE computed_types.serotype = 'Newport'
@@ -111,7 +121,7 @@ WHERE computed_types.serotype = 'Newport'
 GROUP BY erd_group
 ORDER BY num_newport_isolates DESC
 LIMIT 5
-````
+```
 
 You should see something like: <br />
 ![Salmonella Newport clusters](Project-1-newport_clusters.png)
@@ -121,7 +131,7 @@ Note that the 2nd most common cluster is _null_. Those are isolates that did not
 
 Here we search the complex fields `AST_phenotypes` and `AMR_genotypes` using the `UNNEST()` function and subqueries.
 
-````sql
+```sql
 SELECT target_acc 
 FROM `ncbi-pathogen-detect.pdbrowser.isolates` isolates
 WHERE
@@ -134,7 +144,7 @@ AND
   FROM UNNEST(isolates.AMR_genotypes)
   WHERE element LIKE 'blaKPC%' OR element LIKE 'blaNDM%'
 ) = 0
-````
+```
 
 ### `microbigge`
 
@@ -142,7 +152,7 @@ See our [documentation](https://www.ncbi.nlm.nih.gov/pathogens/docs/microbigge_g
 
 #### Find the five most common AMR genes associated with quinolone resistance
 
-````sql
+```sql
 SELECT element_symbol, subclass, count(*) num_found
 FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
 WHERE subclass like '%QUINOLONE%'
@@ -150,13 +160,13 @@ AND   subtype = 'AMR'
 GROUP BY element_symbol, subclass
 ORDER BY num_found DESC
 LIMIT 5
-````
+```
 
 #### Find elements on contigs that have both blaKPC-2 and blaTEM-1 genes MicroBIGG-E at Google Cloud Platform 
 
 Here we join the `microbigge` table to get all the elements for each contig that is identified using a subquery that joins against itself... It's elephants all the way down.
 
-````sql
+```sql
 SELECT
     mb.contig_acc,
     mb.element_symbol
@@ -174,13 +184,13 @@ FROM
 ORDER BY
     mb.contig_acc,
     mb.start_on_contig
-````
+```
 
 ### Bonus round
 
 #### Find all clusters where >75% have a blaKPC
 
-````sql
+```sql
 SELECT kpc_count.erd_group, round(kpc_count.num / erd_size.num * 100) as pct_with_kpc, erd_size.num as snp_cluster_size
 FROM
   (SELECT i1.erd_group, count(*) num
@@ -203,11 +213,11 @@ WHERE
   kpc_count.num / erd_size.num > 0.75
 ORDER BY
   pct_with_kpc DESC, snp_cluster_size DESC
-````
+```
 
 #### Join with the MicroBIGG-E table to find isolates that are carbapenem resistant but don't have a known carbapenem resistance gene or allele
 
-````sql
+```sql
 SELECT isolates.target_acc,
   ARRAY(select AS STRUCT antibiotic, phenotype from UNNEST(AST_phenotypes) WHERE  antibiotic LIKE "%penem") AST
 FROM `ncbi-pathogen-detect.pdbrowser.isolates` isolates
@@ -221,4 +231,4 @@ WHERE
   AND isolates.asm_acc IS NOT NULL -- AMRFinderPlus results should be in MicroBIGG-E because assembly is public
   AND microbigge.subclass IS NULL -- There are no rows in MicroBIGG-E with subclass = CARBAPENEM
 ORDER BY isolates.target_acc
-````
+```
