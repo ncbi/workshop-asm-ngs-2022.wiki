@@ -111,7 +111,7 @@ Paste in the following command and follow the instructions.
 gcloud auth login
 ```
 _________________________
-![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/gcloud.png)
+![](Setup-11-gcloud_auth_login.png)
 _______________________
 
 ### Make sure your environment is up to date for the workshop
