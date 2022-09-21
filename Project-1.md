@@ -60,8 +60,7 @@ Isolate exceptions only appear in the [Isolates Browser](https://www.ncbi.nlm.ni
 
 Try this query in the console and you can see the same exception information using BigQuery:
 
-#### Query 1
-
+__Query 4:__
 ```sql
 SELECT *
 FROM `ncbi-pathogen-detect.pdbrowser.isolate_exceptions`
@@ -70,6 +69,7 @@ WHERE biosample_acc = 'SAMN16969890'
 
 And find out a little more using the `isolates` table.
 
+__Query 2:__
 ```sql
 SELECT taxgroup_name, isolate_identifiers, serovar, serotype, erd_group, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
@@ -78,6 +78,7 @@ WHERE biosample_acc = 'SAMN16969890'
 
 But notice you won't find this isolate in MicroBIGG-E because it's not in GenBank.
 
+__Query 3:__
 ```sql
 SELECT element_symbol, element_name, subclass
 FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
