@@ -60,7 +60,7 @@ Isolate exceptions only appear in the [Isolates Browser](https://www.ncbi.nlm.ni
 
 Try this query in the console and you can see the same exception information using BigQuery:
 
-__Query 4:__
+__Query 1:__
 ```sql
 SELECT *
 FROM `ncbi-pathogen-detect.pdbrowser.isolate_exceptions`
@@ -91,6 +91,7 @@ See our [documentation](https://www.ncbi.nlm.nih.gov/pathogens/docs/isolates_gcp
 
 #### Find the AMR genes from an isolate of interest
 
+__Query 4:__
 ```sql
 SELECT biosample_acc, asm_acc, target_acc, mindiff, AMR_genotypes,
     stress_genotypes, virulence_genotypes, computed_types
@@ -102,6 +103,7 @@ Take a look at the complex fields `AMR_genotypes`, `stress_genotypes`, `virulenc
 
 #### Find all Salmonella Newport isolates
 
+__Query 5:__
 ```sql
 SELECT target_acc, biosample_acc, erd_group, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
@@ -114,6 +116,7 @@ You should get around 32,434 isolates that were typed as Newport by SeqSero2. Th
 
 The following query will select the 5 SNP clusters with the most isolates typed as Newport by SeqSero2. Now we're getting to slightly more complex SQL. Here we use the `GROUP BY` clause and `count()` function to count the numbers of rows. Also notice that we search the field `computed_types.serotype` to get at the contents of the subfield. 
 
+__Query 6:__
 ```sql
 SELECT erd_group, count(*) num_newport_isolates
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
@@ -132,6 +135,8 @@ Note that the 2nd most common cluster is _null_. Those are isolates that did not
 
 Here we search the complex fields `AST_phenotypes` and `AMR_genotypes` using the `UNNEST()` function and subqueries.
 
+
+__Query 7:__
 ```sql
 SELECT target_acc 
 FROM `ncbi-pathogen-detect.pdbrowser.isolates` isolates
@@ -153,6 +158,7 @@ See our [documentation](https://www.ncbi.nlm.nih.gov/pathogens/docs/microbigge_g
 
 #### Find the five most common AMR genes associated with quinolone resistance
 
+__Query 8:__
 ```sql
 SELECT element_symbol, subclass, count(*) num_found
 FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
@@ -167,6 +173,7 @@ LIMIT 5
 
 Here we join the `microbigge` table to get all the elements for each contig that is identified using a subquery that joins against itself... It's elephants all the way down.
 
+__Query 9:__
 ```sql
 SELECT
     mb.contig_acc,
@@ -191,6 +198,7 @@ ORDER BY
 
 #### Find all clusters where >75% have a blaKPC
 
+__Query 10:__
 ```sql
 SELECT kpc_count.erd_group, round(kpc_count.num / erd_size.num * 100) as pct_with_kpc, erd_size.num as snp_cluster_size
 FROM
@@ -218,6 +226,7 @@ ORDER BY
 
 #### Join with the MicroBIGG-E table to find isolates that are carbapenem resistant but don't have a known carbapenem resistance gene or allele
 
+__Query 11:__
 ```sql
 SELECT isolates.target_acc,
   ARRAY(select AS STRUCT antibiotic, phenotype from UNNEST(AST_phenotypes) WHERE  antibiotic LIKE "%penem") AST
