@@ -105,7 +105,7 @@ _________________________
 ![](Setup-11-gcloud_auth_login.png)
 _______________________
 
-Create a Cloud Storage Bucket for the workshop with the following command.
+### Create a Cloud Storage Bucket for the workshop 
 
 ```bash
 gsutil mb gs://asmngs-$USER
