@@ -264,7 +264,7 @@ Elapsed time: 89.322 seconds
 
 
 
-### Step 6: Run FUBAR test with HyPhy
+## Step 6: Run FUBAR test with HyPhy
 
 We're going to use [HyPhy](http://hyphy.org/) to perform the [FUBAR](http://www.hyphy.org/w/index.php/FUBAR) (Fast, Unconstrained Bayesian AppRoximation for Inferring Selection) test of [Murrell et al. 2013](http://dx.doi.org/10.1093/molbev/mst030). In addition to running from the command-line as seen below there is a web server for HyPhy at <https://datamonkey.org> and a [GUI interface](http://hyphy.org) to run HyPhy on your own machine. 
 
