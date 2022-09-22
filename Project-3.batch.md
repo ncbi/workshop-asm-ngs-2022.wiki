@@ -245,6 +245,8 @@ This directive says for Google batch to use the project3 Instance template to ru
 gcloud beta batch jobs submit project3-$USER --location us-central1 --config extract_cds.json
 ```
 
+![output from gcloud beta batch jobs submit...](Project-3-submit_batch_job.png)
+
 ### Step 3b: Check the status of the jobs
 
 To list the batch jobs in the project use the following command. You will see an entry for all the jobs in the project including all of the other students. For the list below I'm just showing a single job, you will see more.
