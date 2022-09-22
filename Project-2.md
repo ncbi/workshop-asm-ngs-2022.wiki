@@ -52,7 +52,7 @@ Then click "__Select files__" and upload the `refgene_catalog.zip` file you down
 
 ### Step 1e: Move the datasets package and extract the FASTA file
 
-```
+```shell
 mv ~/refgene_catalog.zip ./
 unzip refgene_catalog.zip
 mv ncbi_dataset/data/nucleotide.fna ./kpc_cds.fna
@@ -84,7 +84,7 @@ awk -F'\t' '$2 == "blaKPC" && ($17-$16+1)/3 < 297 { print $11"\t"$1"\t"($17-$16+
 
 Filter the FASTA file for the sequences we're interested in and make convenient phylip-compatible names for visualizing on a phylogenetic tree.
 
-```
+```shell
 while read -u 10 accession allele length
 do
     seqkit grep -r -p "$accession" kpc_cds.fna | 
@@ -94,10 +94,12 @@ done 10< kpc_to_analyze.tab > kpc_to_analyze.fna
 
 ## Step 3: Align the sequences with Muscle
 
-```
+```shell
 muscle -align kpc_to_analyze.fna -output kpc_to_analyze.aln.fna
 ```
+
 This step should take a couple of minutes.
+
 ```
 muscle -align kpc_to_analyze.fna -output kpc_to_analyze.aln.fna
 
@@ -118,8 +120,23 @@ Input: 100 seqs, avg length 882, max 888
 
 ## Step 4: Infer the tree using RAxML
 
-```
+```shell
 raxml-ng --search --msa kpc_to_analyze.aln.fna --model GTR+I+G --redo
+```
+
+The end of the output from RAxML-NG run should look something like this:
+
+```
+Best ML tree with collapsed near-zero branches saved to: /home/aprasad/project2/kpc_to_analyze.aln.fna.raxml.bestTreeCollapsed
+Best ML tree saved to: /home/aprasad/project2/kpc_to_analyze.aln.fna.raxml.bestTree
+All ML trees saved to: /home/aprasad/project2/kpc_to_analyze.aln.fna.raxml.mlTrees
+Optimized model saved to: /home/aprasad/project2/kpc_to_analyze.aln.fna.raxml.bestModel
+
+Execution log saved to: /home/aprasad/project2/kpc_to_analyze.aln.fna.raxml.log
+
+Analysis started: 21-Sep-2022 18:02:17 / finished: 21-Sep-2022 18:02:56
+
+Elapsed time: 39.329 seconds
 ```
 
 ## Step 5: Visualize the tree in iTOL
@@ -132,7 +149,7 @@ Go go iTOL at <https://itol.embl.de/upload.cgi> and copy and paste your tree int
 cat kpc_to_analyze.aln.fna.raxml.bestTree
 ```
 
-Your tree should look something like mine, but might vary slightly because of differences in the random number seed to RAxML-NG:
+Your tree should look something like mine, but might vary because of differences in the random number seed to RAxML-NG:
 
 ```
 (((((NG_070897.1_blaKPC-77_294:0.001407,NG_079231.1_blaKPC-83_294:0.001351):0.000001,((((NG_074720.1_blaKPC-84_294:0.001364,NG_049247.1_blaKPC-14_292:0.000001):0.000001,NG_079230.1_blaKPC-112_290:0.000001):0.000002,NG_074723.1_blaKPC-87_293:0.000001):0.000010,(NG_049254.1_blaKPC-21_294:0.000001,NG_052862.1_blaKPC-27_294:0.001352):0.001367):0.000001):0.000001,NG_049253.1_blaKPC-2_294:0.000001):0.000001,((NG_054685.1_blaKPC-30_294:0.000001,NG_049256.1_blaKPC-24_294:0.001361):0.001351,NG_065877.1_blaKPC-45_294:0.001364):0.000001):0.000001,((NG_067226.1_blaKPC-54_294:0.001343,NG_068177.1_blaKPC-55_294:0.001362):0.000001,(((((((NG_079232.1_blaKPC-89_294:0.001316,NG_081070.1_blaKPC-100_294:0.000001):0.001340,NG_081700.1_blaKPC-131_294:0.001354):0.000001,(((NG_079891.1_blaKPC-116_294:0.001342,(((NG_049255.1_blaKPC-22_294:0.001374,NG_061612.1_blaKPC-37_294:0.001367):0.000001,NG_049250.1_blaKPC-17_294:0.000001):0.000001,NG_049249.1_blaKPC-16_294:0.002716):0.001354):0.000001,NG_073470.1_blaKPC-81_293:0.000001):0.000001,(NG_049244.1_blaKPC-11_294:0.001340,(NG_079897.1_blaKPC-122_294:0.001328,NG_049251.1_blaKPC-18_294:0.000001):0.001347):0.000001):0.000001):0.000001,(((NG_070742.1_blaKPC-74_292:0.000001,(NG_049260.1_blaKPC-6_294:0.000001,NG_049262.1_blaKPC-8_294:0.001363):0.000001):0.001369,NG_064728.1_blaKPC-43_294:0.001355):0.000001,(((NG_068508.1_blaKPC-57_294:0.001352,NG_064727.1_blaKPC-42_294:0.001355):0.000001,(NG_070743.1_blaKPC-75_294:0.001343,NG_070179.1_blaKPC-60_294:0.001347):0.000001):0.000001,(NG_078037.1_blaKPC-96_294:0.001368,NG_049245.1_blaKPC-12_294:0.001360):0.000001):0.000001):0.000001):0.000001,((NG_074724.1_blaKPC-88_294:0.001345,NG_051469.1_blaKPC-26_294:0.001345):0.000001,(NG_079888.1_blaKPC-113_295:0.000001,(NG_070178.1_blaKPC-59_294:0.001348,NG_079894.1_blaKPC-119_294:0.001345):0.000001):0.000001):0.000001):0.000001,(NG_070895.1_blaKPC-71_295:0.000001,(NG_079889.1_blaKPC-114_296:0.000001,(((NG_064726.1_blaKPC-40_296:0.001265,NG_073467.1_blaKPC-64_295:0.002587):0.000073,(((NG_049243.1_blaKPC-10_294:0.000001,((NG_049259.1_blaKPC-5_294:0.000001,(NG_049248.1_blaKPC-15_294:0.009947,NG_049258.1_blaKPC-4_294:0.000001):0.001379):0.000001,NG_079895.1_blaKPC-120_294:0.001350):0.001344):0.001376,((((((NG_071203.1_blaKPC-49_294:0.001332,(NG_070180.1_blaKPC-61_294:0.001330,(NG_052581.1_blaKPC-28_292:0.000001,(NG_070739.1_blaKPC-66_292:0.000001,((NG_062357.1_blaKPC-38_294:0.001328,((((((((((((NG_060569.1_blaKPC-23_294:0.001302,(NG_076666.1_blaKPC-90_296:0.001251,NG_073468.1_blaKPC-65_296:0.000001):0.001871):0.001999,((((NG_074719.1_blaKPC-70_294:0.001294,NG_055494.1_blaKPC-31_294:0.000001):0.000001,((NG_081072.1_blaKPC-128_294:0.001285,NG_055495.1_blaKPC-32_294:0.000001):0.001281,(NG_078063.1_blaKPC-102_294:0.001336,(NG_067225.1_blaKPC-52_295:0.000001,NG_056170.1_blaKPC-33_294:0.000001):0.000001):0.001304):0.000001):0.000001,(NG_076681.1_blaKPC-95_294:0.000001,((NG_063841.1_blaKPC-39_294:0.000001,(NG_074715.1_blaKPC-48_294:0.001325,NG_074714.1_blaKPC-47_294:0.001325):0.000001):0.000001,NG_081071.1_blaKPC-127_296:0.001322):0.001299):0.001279):0.000768,NG_067224.1_blaKPC-51_294:0.003973):0.000649):0.000001,NG_074718.1_blaKPC-69_296:0.001320):0.000001,NG_068176.1_blaKPC-53_296:0.000001):0.000001,NG_061389.1_blaKPC-36_294:0.001333):0.000001,(NG_076680.1_blaKPC-94_293:0.000001,((NG_060524.1_blaKPC-35_294:0.001359,NG_065878.1_blaKPC-46_294:0.000001):0.001322,(NG_079890.1_blaKPC-115_292:0.002902,NG_079233.1_blaKPC-92_292:0.000001):0.001386):0.000002):0.000011):0.000001,(NG_071204.1_blaKPC-78_294:0.001344,NG_080778.1_blaKPC-125_294:0.000001):0.001344):0.000001,NG_068016.1_blaKPC-56_294:0.001319):0.000001,NG_073466.1_blaKPC-63_294:0.001335):0.000001,(NG_074722.1_blaKPC-86_294:0.001352,NG_081699.1_blaKPC-130_294:0.000001):0.001333):0.000001,NG_049252.1_blaKPC-19_294:0.002772):0.000001,NG_049261.1_blaKPC-7_294:0.001322):0.000001):0.000001,NG_049246.1_blaKPC-13_294:0.002670):0.000001):0.000001):0.000001):0.000001):0.000001,NG_049257.1_blaKPC-3_294:0.000001):0.000001,((NG_070740.1_blaKPC-72_294:0.001352,NG_080779.1_blaKPC-126_294:0.000001):0.001321,NG_074721.1_blaKPC-85_294:0.000001):0.001316):0.000001,NG_078032.1_blaKPC-98_294:0.001322):0.000001,NG_073465.1_blaKPC-62_294:0.001342):0.000001,(NG_076667.1_blaKPC-91_294:0.000001,NG_079893.1_blaKPC-118_294:0.001327):0.001363):0.000001):0.000001,NG_079896.1_blaKPC-121_295:0.000001):0.000001):0.000001,NG_074717.1_blaKPC-68_296:0.000001):0.001246):0.000001):0.000001):0.000001,NG_051167.1_blaKPC-25_295.667:0.000001):0.000001):0.000001,NG_073471.1_blaKPC-82_296:0.000001);
