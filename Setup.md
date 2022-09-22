@@ -66,17 +66,6 @@ If you successfully login you should be in the terminal and able to type command
 
 ![](Setup-10-ssh_logged_in.png)
 _________________________________________________________
-
-Once you can log into that VM you should create a Cloud Storage Bucket for the workshop with the following command.
-
-```bash
-gsutil mb gs://asmngs-$USER
-```
-
-_________________________________________________________
-![](Setup-12-gsutil_mb.png)
-_________________________________________________________
-
 <!-- 
 ### Configure SRA toolkit
 
@@ -115,6 +104,15 @@ gcloud auth login
 _________________________
 ![](Setup-11-gcloud_auth_login.png)
 _______________________
+
+Create a Cloud Storage Bucket for the workshop with the following command.
+
+```bash
+gsutil mb gs://asmngs-$USER
+```
+
+![](Setup-12-gsutil_mb.png)
+_________________________________________________________
 
 ### Make sure your environment is up to date for the workshop
 
