@@ -247,7 +247,7 @@ gcloud beta batch jobs submit project3-$USER --location us-central1 --config ext
 
 The output should look something like:
 ```
-Job j-ccdb54ba-3eef-42a4-93e0-88d0afb90727 was successfully submitted.
+Job j-7880caf2-a019-499c-960a-41b9e7c8341b was successfully submitted.
 allocationPolicy:
   instances:
   - instanceTemplate: project3
@@ -257,7 +257,7 @@ allocationPolicy:
     - zones/us-central1-b
     - zones/us-central1-c
     - zones/us-central1-f
-createTime: '2022-09-22T13:31:21.625567489Z'
+createTime: '2022-09-22T15:52:40.877994657Z'
 logsPolicy:
   destination: CLOUD_LOGGING
 name: projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-aprasad
@@ -280,8 +280,8 @@ taskGroups:
     - gcs:
         remotePath: asmngs-aprasad
       mountPath: /mnt/share
-uid: j-ccdb54ba-3eef-42a4-93e0-88d0afb90727
-updateTime: '2022-09-22T13:31:21.625567489Z'
+uid: j-7880caf2-a019-499c-960a-41b9e7c8341b
+updateTime: '2022-09-22T15:52:40.877994657Z'
 ```
 
 ### Step 3b: Check the status of the jobs
@@ -297,6 +297,62 @@ projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-aprasad  us-c
 ```
 
 The state 'SCHEDULED' means there are jobs currently being scheduled to run. If you go to the [VM instances](https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop) in the console you should see lots and lots of VMs with semi-random names like `j-eeb41d68-9089-4cfc-a6e5-3229a1254139-group0-0-0zwt`. 
+
+#### More info about a job using `jobs describe`
+
+You can get more info about jobs using the `gcloud beta batch jobs describe` command as below:
+
+```bash
+gcloud beta batch jobs describe projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-$USER
+```
+```
+allocationPolicy:
+  instances:
+  - instanceTemplate: project3
+  location:
+    allowedLocations:
+    - zones/us-central1-a
+    - zones/us-central1-b
+    - zones/us-central1-c
+    - zones/us-central1-f
+createTime: '2022-09-22T15:52:40.877994657Z'
+logsPolicy:
+  destination: CLOUD_LOGGING
+name: projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-aprasad
+status:
+  runDuration: 0s
+  state: SCHEDULED
+  statusEvents:
+  - description: Job state is set from QUEUED to SCHEDULED for job projects/75612801392/locations/us-central1/jobs/project3-aprasad.
+    eventTime: '2022-09-22T15:52:44.760682489Z'
+    type: STATUS_CHANGED
+  taskGroups:
+    group0:
+      counts:
+        PENDING: '20'
+      instances:
+      - machineType: e2-medium
+        provisioningModel: STANDARD
+        taskPack: '1'
+taskGroups:
+- name: projects/75612801392/locations/us-central1/jobs/project3-aprasad/taskGroups/group0
+  parallelism: '20'
+  taskCount: '20'
+  taskSpec:
+    computeResource:
+      cpuMilli: '2000'
+      memoryMib: '2000'
+    runnables:
+    - script:
+        text: bash /mnt/share/project3/extract_cds.sh ${BATCH_TASK_INDEX} 2>&1 > /mnt/share/project3/extract_cds.${BATCH_TASK_INDEX}.out;
+          echo Job ${BATCH_TASK_INDEX} Complete
+    volumes:
+    - gcs:
+        remotePath: asmngs-aprasad
+      mountPath: /mnt/share
+uid: j-7880caf2-a019-499c-960a-41b9e7c8341b
+updateTime: '2022-09-22T15:52:44.760682489Z'
+```
 
 
 ### Step 3c: Web console
@@ -322,6 +378,7 @@ projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-aprasad  us-c
 ### Step 4a: Copy the files over from the GS bucket
 
 Once the Google Batch job has completed we will need to copy the sequences off of the bucket where the Google Batch job placed them.
+
 
 ```bash
 gsutil cp gs://asmngs-$USER/project3/kpc_cds.contig_urls_*.fna .
