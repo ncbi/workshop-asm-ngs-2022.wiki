@@ -121,7 +121,7 @@ Input: 100 seqs, avg length 882, max 888
 ## Step 4: Infer the tree using RAxML
 
 ```shell
-raxml-ng --search --msa kpc_to_analyze.aln.fna --model GTR+I+G --redo
+raxml-ng --search --msa kpc_to_analyze.aln.fna --model GTR+I+G --seed 1 --redo
 ```
 
 The end of the output from RAxML-NG run should look something like this:

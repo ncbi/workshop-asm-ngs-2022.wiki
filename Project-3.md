@@ -73,17 +73,32 @@ It's not too large a number so we don't have to worry that much about performanc
 
 ### Step 2a: Download a subset of the sequences
 
-In the interests of exercise time we'll just grab 10% of the contigs using the `head -n 250` to select the first 250. To get all 25,845 you would remove `| head -250` from the commandline. Copying all 25,800 sequences from the Google Storage bucket took about 24 minutes.
+In the interests of exercise time we'll just grab 10% of the contigs using the
+`head -n 250` to select the first 250. To get all 25,845 you would remove `|
+head -250` from the commandline. 
 
 ```shell
 mkdir contigs
 # copy the contig sequences from GS bucket
 time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsutil -m cp -I contigs
 ```
+```
+...
+/ [250/250 files][  6.0 MiB/  6.0 MiB] 100% Done 199.7 KiB/s ETA 00:00:00
+Operation completed over 250 objects/6.0 MiB.
 
-This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it should take about 25 minutes. For even larger numbers of contigs running in parallel using an approach like [Cloud Dataproc](https://cloud.google.com/dataproc/), [Google Batch](https://cloud.google.com/batch/), or [Kubernetes](https://cloud.google.com/kubernetes-engine/) clusters could speed things up.
+real    0m17.610s
+user    0m8.402s
+sys     0m1.826s
+```
 
-Below is the end of the output showing it took 23 minutes the last time I ran `time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsutil -m cp -I contigs`:
+This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer.
+
+A back of the envelope calculation can be used to estimate how long it will
+take (250 contigs / 7 minutes = 14 contigs per minute, so 25,000 contigs will
+take about 30 minutes)
+
+Below is the end of the output when I ran the same code above for all the contigs. It took 23 minutes to run `time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsutil -m cp -I contigs` so our back-of-the-envelope calculation was about right.
 
 ```
 ...
@@ -92,6 +107,16 @@ real		23m16.870s
 user		7m57.187s
 sys		1m15.007s
 ```
+
+
+For even larger numbers of contigs running in parallel using an approach like
+[Cloud Dataflow](https://cloud.google.com/dataflow/), [Google
+Batch](https://cloud.google.com/batch/), or
+[Kubernetes](https://cloud.google.com/kubernetes-engine/) clusters could speed
+things up. An [earlier version of this exercise](Project-3-batch) used Google
+Batch and took about five minutes, but Google Batch is a new "beta" product and
+in run-throughs of this workshop it didn't always work so we decided to avoid
+it.
 
 ### Step 2b: 
 
@@ -116,6 +141,8 @@ ls contigs | wc -l
 
 Here we change the FASTA identifiers to match the `contig_acc` field in the results of the query instead of the complex FASTA identifiers used by NCBI FASTA files. This will facilitate downstream processing. Remember in [Step 1b](#step-1b-use-bigquery-to-get-a-list-of-contigs-with-kpc-genes) we noticed that contig names match the filenames. We'll use that fact below.
 
+
+So the following was my first pass at this step, but it's a little slow. I'm including it here so you can see how you might go about parallelizing little shell scripts like this.
 ```shell
 time for file in contigs/*
 do
@@ -124,10 +151,44 @@ do
 done > contigs.fna
 ```
 ```
-real		1m49.022s
-user		1m27.560s
-sys		0m48.109s
+
+real    2m22.431s
+user    1m58.965s
+sys     1m22.242s
 ```
+
+Here we create a shell script with the same commands as above and use `xargs` to run them in parallel.
+```shell
+cat <<'END' > rename_contigs.sh
+#!/bin/sh
+
+file=$1
+contig=`basename $file .fna.gz`
+zcat $file | sed "s/^>.*/>$contig/"
+END
+
+chmod 755 rename_contigs.sh
+time ls contigs/* | xargs -P 8 -n 1 ./rename_contigs.sh > contigs.fna
+```
+```
+
+real    0m31.120s
+user    2m12.765s
+sys     0m57.399s
+```
+
+This could also be made into a one-liner, but it requires careful escaping to work:
+```shell
+time ls contigs/* | xargs -I{} -P 8 -n 1 bash -c "contig=\`basename {} .fna.gz\`; zcat {} | sed \"s/^>.*/>\$contig/\"" > contigs.fna
+```
+```
+
+real    0m39.959s
+user    2m46.716s
+sys     1m37.174s
+```
+
+The last two are much faster, but if you were really trying to optimize, writing a little `sed`, `python`, or `perl` script to do the same would be much faster because it avoids running three programs for every file.
 
 ### Step 3b: Create BED file of coordinates we want to cut out
 
@@ -155,7 +216,11 @@ sys		0m0.559s
 
 ## Step 4: Prepare sequences for selection analysis
 
-Before we start the analysis we're going to clean up our coding sequence file by removing stop codons and duplicate sequences, and then rename the sequences to something that will be easier to read as labels on a tree.
+Before we start the analysis we're going to clean up our coding sequence file by
+
+1. Removing stop codons
+2. Removing duplicate sequences
+3. Renameing the sequences to something that will be easier to read as labels on a tree
 
 ```shell
 cat kpc_cds_all.fna \
@@ -185,7 +250,7 @@ prior to tree inference.
 
 
 ```shell
-raxml-ng --search --msa-format FASTA --msa kpc_cds.fna --model GTR+I --redo 
+raxml-ng --search --msa-format FASTA --msa kpc_cds.fna --model GTR+I --seed 1 --redo 
 ```
 ```
 ...
@@ -203,8 +268,7 @@ Elapsed time: 89.322 seconds
 
 We're going to use [HyPhy](http://hyphy.org/) to perform the [FUBAR](http://www.hyphy.org/w/index.php/FUBAR) (Fast, Unconstrained Bayesian AppRoximation for Inferring Selection) test of [Murrell et al. 2013](http://dx.doi.org/10.1093/molbev/mst030). In addition to running from the command-line as seen below there is a web server for HyPhy at <https://datamonkey.org> and a [GUI interface](http://hyphy.org) to run HyPhy on your own machine. 
 
-__Need some additional background on FUBAR test__
-
+__BACKGROUND ON FUBAR__
 
 ```shell
 time hyphy fubar --alignment kpc_cds.fna --tree kpc_cds.fna.raxml.bestTree | tee kpc_cds.fubar
