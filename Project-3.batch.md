@@ -303,7 +303,7 @@ The state 'SCHEDULED' means there are jobs currently being scheduled to run. If 
 
 You can also check the status of the job using the Web console for Google Batch. Go to <https://console.cloud.google.com/batch/jobs> or use the console search to find "Batch" and you should see a list of all the batch jobs we've started and their status. You can see some (limited) information about them. Click the three dots to view the logs.
 
-![Batch console](Project-4-batch-job-list.png)
+![Batch console](Project-3-batch-job-list.png)
 
 #### Check when done
 
