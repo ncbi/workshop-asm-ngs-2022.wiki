@@ -245,6 +245,46 @@ This directive says for Google batch to use the project3 Instance template to ru
 gcloud beta batch jobs submit project3-$USER --location us-central1 --config extract_cds.json
 ```
 
+The output should look something like:
+```
+Job j-ccdb54ba-3eef-42a4-93e0-88d0afb90727 was successfully submitted.
+allocationPolicy:
+  instances:
+  - instanceTemplate: project3
+  location:
+    allowedLocations:
+    - zones/us-central1-a
+    - zones/us-central1-b
+    - zones/us-central1-c
+    - zones/us-central1-f
+createTime: '2022-09-22T13:31:21.625567489Z'
+logsPolicy:
+  destination: CLOUD_LOGGING
+name: projects/ncbi-asm-ngs-workshop/locations/us-central1/jobs/project3-aprasad
+status:
+  runDuration: 0s
+  state: QUEUED
+taskGroups:
+- name: projects/75612801392/locations/us-central1/jobs/project3-aprasad/taskGroups/group0
+  parallelism: '20'
+  taskCount: '20'
+  taskSpec:
+    computeResource:
+      cpuMilli: '2000'
+      memoryMib: '2000'
+    runnables:
+    - script:
+        text: bash /mnt/share/project3/extract_cds.sh ${BATCH_TASK_INDEX} 2>&1 > /mnt/share/project3/extract_cds.${BATCH_TASK_INDEX}.out;
+          echo Job ${BATCH_TASK_INDEX} Complete
+    volumes:
+    - gcs:
+        remotePath: asmngs-aprasad
+      mountPath: /mnt/share
+uid: j-ccdb54ba-3eef-42a4-93e0-88d0afb90727
+updateTime: '2022-09-22T13:31:21.625567489Z'
+```
+
+
 ![output from gcloud beta batch jobs submit...](Project-3-submit_batch_job.png)
 
 ### Step 3b: Check the status of the jobs
