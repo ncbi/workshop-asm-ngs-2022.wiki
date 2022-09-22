@@ -284,9 +284,6 @@ uid: j-ccdb54ba-3eef-42a4-93e0-88d0afb90727
 updateTime: '2022-09-22T13:31:21.625567489Z'
 ```
 
-
-![output from gcloud beta batch jobs submit...](Project-3-submit_batch_job.png)
-
 ### Step 3b: Check the status of the jobs
 
 To list the batch jobs in the project use the following command. You will see an entry for all the jobs in the project including all of the other students. For the list below I'm just showing a single job, you will see more.
