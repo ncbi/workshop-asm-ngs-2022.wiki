@@ -67,16 +67,17 @@ If you successfully login you should be in the terminal and able to type command
 ![](Setup-10-ssh_logged_in.png)
 _________________________________________________________
 
-<!--
 Once you can log into that VM you should create a Cloud Storage Bucket for the workshop with the following command.
 
+```bash
+gsutil mb gs://asmngs-$USER
 ```
-gsutil mb gs://asm-ngs-$USER
-```
+
 _________________________________________________________
-![](https://raw.githubusercontent.com/NCBI-Codeathons/asm-ngs-workshop/main/images/bucket.png)
+![](Setup-12-gsutil_mb.png)
 _________________________________________________________
 
+<!-- 
 ### Configure SRA toolkit
 
 Now you need to configure the sra-toolkit. 
@@ -110,6 +111,7 @@ Paste in the following command and follow the instructions.
 ```bash
 gcloud auth login
 ```
+
 _________________________
 ![](Setup-11-gcloud_auth_login.png)
 _______________________
