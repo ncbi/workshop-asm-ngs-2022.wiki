@@ -14,6 +14,8 @@ sites under positive selection in this enzyme.
 
 ![KPC structure/function](kpc_structure.png)
 
+Why only 293-aa blaKPC sequences? Basically to make the project simpler. If we were doing this for a paper we might include all blaKPC sequences, or even add in other closely related class-A carbapenemases. But these genes are under heavy selection and some include things like tandem duplications that tend to confuse multiple sequence aligners. So to do this right with all the sequences you would need to manually edit the alignment, keep track of coordinates and deal with other complexities that we don't have time to go into here.
+
 ## Step 1: Get a list of contigs with sequences of interest
 
 ### Step 1a: Create a working directory for this project
@@ -84,12 +86,12 @@ time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsut
 ```
 ```
 ...
-/ [250/250 files][  6.0 MiB/  6.0 MiB] 100% Done 199.7 KiB/s ETA 00:00:00
-Operation completed over 250 objects/6.0 MiB.
+/ [25.9k/25.9k files][330.0 MiB/330.0 MiB] 100% Done 117.9 KiB/s ETA 00:00:00
+Operation completed over 25.9k objects/330.0 MiB.
 
-real    0m17.610s
-user    0m8.402s
-sys     0m1.826s
+real    22m45.658s
+user    10m9.775s
+sys     1m30.727s
 ```
 
 This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer.
