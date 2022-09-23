@@ -222,7 +222,7 @@ Before we start the analysis we're going to clean up our coding sequence file by
 
 1. Removing stop codons
 2. Removing duplicate sequences
-3. Renameing the sequences to something that will be easier to read as labels on a tree
+3. Renaming the sequences to something that will be easier to read as labels on a tree
 
 ```shell
 cat kpc_cds_all.fna \
@@ -244,7 +244,7 @@ fgrep -c '>' kpc_cds.fna
 
 ## Step 5: Use RAxML to infer a tree
 
-e need a tree to perform the FUBAR selection test below with HyPhy. We're going
+We need a tree to perform the FUBAR selection test below with HyPhy. We're going
 to use RAxML-NG because it's fast. RAxML-NG is a maximum-likelihood tree
 inference program designed for very large jobs. Note that all sequences are
 closely related and the same length so we don't need to perform an alignment
