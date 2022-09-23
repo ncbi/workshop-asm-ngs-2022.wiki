@@ -14,7 +14,7 @@ sites under positive selection in this enzyme.
 
 ![KPC structure/function](kpc_structure.png)
 
-Why only 293-aa blaKPC sequences? Basically to make the project simpler. If we were doing this for a paper we might include all blaKPC sequences, or even add in other closely related class-A carbapenemases. But these genes are under heavy selection and some include things like tandem duplications that tend to confuse multiple sequence aligners. So to do this right with all the sequences you would need to manually edit the alignment, keep track of coordinates and deal with other complexities that we don't have time to go into here.
+Why only 293-aa blaKPC sequences? Basically to make the project simpler. If we were doing this for a paper we might include all blaKPC sequences, or even add in other [closely related class-A carbapenemases](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/#bla-A_carba). But these genes are under heavy selection and some include things like tandem duplications that tend to confuse multiple sequence aligners. So to do this right with all the sequences you would need to manually edit the alignment, keep track of coordinates and deal with other complexities that we don't have time to go into here.
 
 ## Step 1: Get a list of contigs with sequences of interest
 
@@ -129,12 +129,12 @@ gsutil cp gs://asm-ngs-2022/project3/contigs.tar .
 tar xf contigs.tar
 ```
 
-Double check that you got all 25778 files
+Double check that you got all 25792 files
 ```shell
 ls contigs | wc -l
 ```
 ```
-25778
+25792
 ```
 
 ## Step 3: Cut out coding sequences
