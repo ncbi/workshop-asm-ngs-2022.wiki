@@ -177,18 +177,25 @@ time ls contigs/* | parallel -j 8 ./rename_contigs.sh > contigs.fna
 ```
 ```
 
-real    0m31.120s
-user    2m12.765s
-sys     0m57.399s
+real    1m35.333s
+user    2m54.819s
+sys     2m20.680s
 ```
 
-While this is plenty fast, if you were really trying to optimize, writing a
-little `sed`, `python`, or `perl` script to do the same would be much faster
-because it avoids running three programs for every file.
+While this is fast enough, if you were really trying to optimize, writing a
+little `awk`, `python`, or `perl` script to do the same could be much faster
+because it avoids the overhead of running three programs for every file.
 
 ### Step 3b: Create BED file of coordinates we want to cut out
 
-In the commands below we're converting our SQL output to BED format. [BED files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the tab-delimited format `<contig>` `<start>` `<stop>` `<score>` `<orientation>`... There are more optional fields, but we don't need them so we won't create them. Note that the BED files use the "half-open zero-based" coordinate system popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so we need to get the coordinates in that format by subtracting 1 from the start coordinate.
+In the commands below we're converting our SQL output to BED format. [BED
+files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the
+tab-delimited format `<contig>` `<start>` `<stop>` `<score>` `<orientation>`...
+There are more optional fields, but we don't need them so we won't create them.
+Note that the BED files use the "half-open zero-based" coordinate system
+popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so we need
+to get the coordinates in that format by subtracting 1 from the start
+coordinate.
 
 ```shell
 fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
@@ -271,19 +278,20 @@ time hyphy fubar --alignment kpc_cds.fna --tree kpc_cds.fna.raxml.bestTree | tee
 
 ```
 ...
-### Running an iterative zeroth order variational Bayes procedure to estimate the posterior mean of rate weights
-* Using the following settings
-	* Dirichlet alpha  : 0.5
-
 ### Tabulating site-level results
 |     Codon      |   Partition    |     alpha      |      beta      |Posterior prob for positive selection|
 |:--------------:|:--------------:|:--------------:|:--------------:|:-----------------------------------:|
-|      212       |       1        |        0.708   |        6.537   |       Pos. posterior = 0.9126       |
-|      239       |       1        |        1.100   |        7.172   |       Pos. posterior = 0.9228       |
+|       29       |       1        |        1.017   |        7.247   |       Pos. posterior = 0.9311       |
+|      212       |       1        |        0.700   |        6.281   |       Pos. posterior = 0.9117       |
+|      239       |       1        |        1.151   |       10.684   |       Pos. posterior = 0.9570       |
 ----
-## FUBAR inferred 2 sites subject to diversifying positive selection at posterior probability >= 0.9
-Of these,  0.16 are expected to be false positives (95% confidence interval of 0-1 )
+## FUBAR inferred 3 sites subject to diversifying positive selection at posterior probability >= 0.9
+Of these,  0.20 are expected to be false positives (95% confidence interval of 0-1 )
 
+
+real    0m9.823s
+user    1m5.040s
+sys     0m0.198s
 ```
 
 For a more expansive and prettier view of the results of the FUBAR tests you can upload the `kpc_cds.fna.FUBAR.json` created by our run of `hyphy` to <http://vision.hyphy.org/FUBAR>. There are, of course, other tests you might also try such as the Fixed Effects Likelihood test (FEL) e.g.:
