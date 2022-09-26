@@ -35,7 +35,7 @@ NG_049254.1_blaKPC-21_294 label #6055b9 normal 1.2
 NG_049255.1_blaKPC-22_294 label #6055b9 normal 1.2
 NG_060569.1_blaKPC-23_294 label #6055b9 normal 1.2
 NG_049256.1_blaKPC-24_294 label #6055b9 normal 1.2
-NG_051167.1_blaKPC-25_295.667 label #d1a77b normal 1.2
+NG_051167.1_blaKPC-25_296 label #f98534 normal 1.2
 NG_051469.1_blaKPC-26_294 label #6055b9 normal 1.2
 NG_052862.1_blaKPC-27_294 label #6055b9 normal 1.2
 NG_052581.1_blaKPC-28_292 label #d70404 normal 1.2
