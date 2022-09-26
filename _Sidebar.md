@@ -5,6 +5,7 @@
     - [Background](Project-1#background)
         - [Isolates browser](Project-1#isolates-browser)
         - [MicroBIGG-E](Project-1#microbigg-e-microbial-browser-for-identification-of-genetic-and-genomic-elements)
+        - [BigQuery Cloud Console](Project-1#bigquery-cloud-console)
     - Exercises
         - [Exercise 1](Project-1#exercise-1-connect-to-bigquery-and-examine-tables)
         - [Exercise 2](Project-1#exercise-2-examine-tables-and-compare-to-web-interface)
