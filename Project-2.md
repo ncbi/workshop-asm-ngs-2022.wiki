@@ -179,6 +179,7 @@ Check out the [script contents](https://raw.githubusercontent.com/wiki/ncbi/work
 ```shell
 perl generate_itol_annotation.pl kpc_to_analyze.tab > kpc_itol_annotation.txt
 ```
+Running this script produces a warning that can be ignored.
 
 ### Step 5d: Download the iTOL file
 
@@ -205,8 +206,13 @@ Select the [`kpc_itol_annotation.txt`](kpc_itol_annotation.txt) file and upload.
 
 ![KPC tree](Project-2-7_itol_tree.svg)
 
-Two conclusions
+Two conclusions:
 
-1. "Star topology" indicates a recent radiation from ancestor sequence with little resolution in the tree.
-2. Likely multiple independent events leading to size differences
+1. "Star topology" indicates a recent radiation from ancestor sequence with little resolution in the tree. Little data to verify exact branching pattern.
+2. Likely multiple independent mutational events leading to size differences.
+
+---------------------------------------------
+## End of Project 2
+
+Continue on to [Project 3](Project-3)
 
