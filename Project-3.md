@@ -96,18 +96,20 @@ time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsut
 ```
 ```
 ...
-/ [25.9k/25.9k files][330.0 MiB/330.0 MiB] 100% Done 117.9 KiB/s ETA 00:00:00
-Operation completed over 25.9k objects/330.0 MiB.
+\ [250/250 files][  2.9 MiB/  2.9 MiB] 100% Done 158.6 KiB/s ETA 00:00:00
+Operation completed over 250 objects/2.9 MiB.
 
-real    22m45.658s
-user    10m9.775s
-sys     1m30.727s
+real	0m18.748s
+user	0m7.983s
+sys	0m1.959s
 ```
 
 This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer.
 
+#### An aside about timing and slow steps
+
 A back of the envelope calculation can be used to estimate how long it will
-take (250 contigs / 7 minutes = 14 contigs per minute, so 25,000 contigs will
+take (250 contigs / 19 seconds = 13 contigs per second, so 25,000 contigs will
 take about 30 minutes)
 
 Below is the end of the output when I ran the same code above for all the contigs. It took 23 minutes to run `time fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' | head -n 250 | gsutil -m cp -I contigs` so our back-of-the-envelope calculation was about right.
