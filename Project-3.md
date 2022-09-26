@@ -126,7 +126,7 @@ sys	0m1.959s
 
 This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer.
 
-#### An aside about timing and slow steps
+### An aside about timing and slow steps
 
 A back of the envelope calculation can be used to estimate how long it will
 take (250 contigs / 19 seconds = 13 contigs per second, so 25,000 contigs will
