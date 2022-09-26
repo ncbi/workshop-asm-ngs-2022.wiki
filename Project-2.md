@@ -201,4 +201,12 @@ Click the "__Datasets__" tab in iTOL and then the "__Upload annotation files__" 
 
 Select the [`kpc_itol_annotation.txt`](kpc_itol_annotation.txt) file and upload.
 
+## Discussion
+
+![KPC tree](Project-2-7_itol_tree.svg)
+
+Two conclusions
+
+1. "Star topology" indicates a recent radiation from ancestor sequence with little resolution in the tree.
+2. Likely multiple independent events leading to size differences
 
