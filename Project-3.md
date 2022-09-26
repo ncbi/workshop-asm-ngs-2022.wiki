@@ -35,6 +35,8 @@ cd ~/project3
 
 ### Step 1b: Use BigQuery to get a list of contigs with KPC genes
 
+__Note:__ You may get an error message about some configuration that needs to be done. Just run the bq command below again and it should work.
+
 ```shell
 bq query --use_legacy_sql=false --max_rows 50000 '
 SELECT contig_acc, contig_url, start_on_contig, end_on_contig, strand, element_symbol

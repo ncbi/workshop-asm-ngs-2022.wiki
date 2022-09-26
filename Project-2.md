@@ -192,6 +192,7 @@ If that's not working download it directly from here: [kpc_itol_annotation.txt](
 ### Step 5e: Upload the annotation file to color the taxon names
 
 Click the "__Datasets__" tab in iTOL and then the "__Upload annotation files__" button.
+![Datasets - Upload annotation files](Project-2-6_itol_upload_annotation.png)
 
 Select the [`kpc_itol_annotation.txt`](kpc_itol_annotation.txt) file and upload.
 
