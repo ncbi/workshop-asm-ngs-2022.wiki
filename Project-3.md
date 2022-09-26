@@ -14,7 +14,15 @@ sites under positive selection in this enzyme.
 
 ![KPC structure/function](kpc_structure.png)
 
-Why only 293-aa blaKPC sequences? Basically to make the project simpler. If we were doing this for a paper we might include all blaKPC sequences, or even add in other [closely related class-A carbapenemases](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/#bla-A_carba). But these genes are under heavy selection and some include things like tandem duplications that tend to confuse multiple sequence aligners. So to do this right with all the sequences you would need to manually edit the alignment, keep track of coordinates and deal with other complexities that we don't have time to go into here.
+Why only 293-aa blaKPC sequences? Basically to make the project simpler. If we
+were doing this for a paper we might include all blaKPC sequences, or even add
+in other [closely related class-A
+carbapenemases](https://www.ncbi.nlm.nih.gov/pathogens/genehierarchy/#bla-A_carba).
+But these genes are under heavy selection and some include things like tandem
+duplications that tend to confuse multiple sequence aligners. So to do this
+right with all the sequences you would need to manually edit the alignment,
+keep track of coordinates and deal with other complexities that we don't have
+time to go into here.
 
 ## Step 1: Get a list of contigs with sequences of interest
 
@@ -120,7 +128,7 @@ Batch and took about five minutes, but Google Batch is a new "beta" product and
 in run-throughs of this workshop it didn't always work so we decided to avoid
 it.
 
-### Step 2b: 
+### Step 2b: Copy in tarball of all contigs
 
 To save time we've already copied the contigs tar'd them into a single file and put it into the bucket `gs://pd-asm-ngs-2022`. The commands below will copy the tarball from that google storage bucket and untar the files
 
@@ -144,22 +152,17 @@ ls contigs | wc -l
 Here we change the FASTA identifiers to match the `contig_acc` field in the results of the query instead of the complex FASTA identifiers used by NCBI FASTA files. This will facilitate downstream processing. Remember in [Step 1b](#step-1b-use-bigquery-to-get-a-list-of-contigs-with-kpc-genes) we noticed that contig names match the filenames. We'll use that fact below.
 
 
-So the following was my first pass at this step, but it's a little slow. I'm including it here so you can see how you might go about parallelizing little shell scripts like this.
+What we want to do is run the following command to replace the defline with the contig
+identifier so we can use it in the bed file we will create, but for all of the FASTA files.
+
 ```shell
-time for file in contigs/*
-do
-    contig=`basename $file .fna.gz`
-    zcat $file | sed "s/^>.*/>$contig/"
-done > contigs.fna
-```
+zcat contigs/AAGKWB010000023.1.fna.gz | sed "s/^>.*/>AAGKWB010000023.1/" >> contigs.fna
 ```
 
-real    2m22.431s
-user    1m58.965s
-sys     1m22.242s
-```
+We could do it in a shell loop, but it takes 2-3 minutes, so I'm going to
+illustrate a simple way to parallelize the process by creating a shell script
+with the same commands as above and using `parallel` to run them in parallel.
 
-Here we create a shell script with the same commands as above and use `xargs` to run them in parallel.
 ```shell
 cat <<'END' > rename_contigs.sh
 #!/bin/sh
@@ -170,7 +173,7 @@ zcat $file | sed "s/^>.*/>$contig/"
 END
 
 chmod 755 rename_contigs.sh
-time ls contigs/* | xargs -P 8 -n 1 ./rename_contigs.sh > contigs.fna
+time ls contigs/* | parallel -j 8 ./rename_contigs.sh > contigs.fna
 ```
 ```
 
@@ -179,21 +182,11 @@ user    2m12.765s
 sys     0m57.399s
 ```
 
-This could also be made into a one-liner, but it requires careful escaping to work:
-```shell
-time ls contigs/* | xargs -I{} -P 8 -n 1 bash -c "contig=\`basename {} .fna.gz\`; zcat {} | sed \"s/^>.*/>\$contig/\"" > contigs.fna
-```
-```
-
-real    0m39.959s
-user    2m46.716s
-sys     1m37.174s
-```
-
-The last two are much faster, but if you were really trying to optimize, writing a little `sed`, `python`, or `perl` script to do the same would be much faster because it avoids running three programs for every file.
+While this is plenty fast, if you were really trying to optimize, writing a
+little `sed`, `python`, or `perl` script to do the same would be much faster
+because it avoids running three programs for every file.
 
 ### Step 3b: Create BED file of coordinates we want to cut out
-
 
 In the commands below we're converting our SQL output to BED format. [BED files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the tab-delimited format `<contig>` `<start>` `<stop>` `<score>` `<orientation>`... There are more optional fields, but we don't need them so we won't create them. Note that the BED files use the "half-open zero-based" coordinate system popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so we need to get the coordinates in that format by subtracting 1 from the start coordinate.
 
