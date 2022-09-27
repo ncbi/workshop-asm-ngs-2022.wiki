@@ -103,6 +103,8 @@ Number of lines minus the header and footer
 
 It's not too large a number so we don't have to worry that much about performance, though we will cut down one of the steps for the purposes of this course. Other parallelized approaches can be used for much larger datasets.
 
+## Step 2: Download contig sequences
+
 ### Step 2a: Download a subset of the sequences
 
 In the interests of exercise time we'll just grab 10% of the contigs using the

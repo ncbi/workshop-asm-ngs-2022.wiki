@@ -32,6 +32,12 @@ raxml
         - [Step 5d](Project-2#step-5d-download-the-itol-file) Download the iTOL file
         - [Step 5e](Project-2#step-5e-upload-the-annotation-file-to-color-the-taxon-names) Upload the annotation file to color the taxon names
     - [Discussion](Project-2#discussion)
+- [Project 3](Project-3) Selection analysis on 293-aa blaKPC genes
+    - [Background](Project-3#background)
+    - [Step 1](Project-3#step-1-get-a-list-of-contigs-with-sequences-of-interest) Get a list of contigs with sequences of interest
+        - [Step 1a](Project-3#step-1a-create-a-working-directory-for-this-project) Create a working directory for this project
+        - [Step 1b](Project-3#step-1b-use-bigquery-to-get-a-list-of-contigs-with-kpc-genes) Use BigQuery to get a list of contigs with KPC genes
+        - [Step 1c](Project-3#step-1c-how-many-contigs-are-we-looking-at) How many contigs are we looking at?
 
 
 
