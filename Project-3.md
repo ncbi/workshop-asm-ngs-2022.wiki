@@ -349,3 +349,9 @@ We ran this analysis with all 25,000 contigs containing 293-aa blaKPC genes and 
 
 -------------------------------------------
 ## End of Project 3
+
+## Cleanup
+
+Once you are done please shutdown your VM by going to the VM instances console, clicking on the three dots next to your VM and clicking Stop. 
+
+![Stop VM](Project-3-stop_instance.png)

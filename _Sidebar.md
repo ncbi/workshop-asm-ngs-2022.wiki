@@ -38,6 +38,17 @@ raxml
         - [Step 1a](Project-3#step-1a-create-a-working-directory-for-this-project) Create a working directory for this project
         - [Step 1b](Project-3#step-1b-use-bigquery-to-get-a-list-of-contigs-with-kpc-genes) Use BigQuery to get a list of contigs with KPC genes
         - [Step 1c](Project-3#step-1c-how-many-contigs-are-we-looking-at) How many contigs are we looking at?
+    - [Step 2](Project-3#step-2-download-contig-sequences) Download contig sequences
+        - [Step 2a](Project-3#step-2a-download-a-subset-of-the-sequences) Download a subset of the sequences
+        - [Step 2b](Project-3#step-2b-copy-in-tarball-of-all-contigs) Copy in tarball of all contigs
+    - [Step 3](Project-3#step-3-cut-out-coding-sequences) Cut out coding sequences
+        - [Step 3a](Project-3#step-3a-reformat-fasta-contig-identifiers-and-combine-to-one-file) Reformat FASTA contig identifiers and combine to one file
+        - [Step 3b](Project-3#step-3b-create-bed-file-of-coordinates-we-want-to-cut-out) Create BED file of coordinates we want to cut out
+        - [Step 3c](Project-3#step-3c-cut-out-coding-sequence) Cut out coding sequence
+    - [Step 4](Project-3#step-4-prepare-sequences-for-selection-analysis) Prepare sequences for selection analysis
+    - [Step 5](Project-3#step-5-use-raxml-to-infer-a-tree) Use RAxML to infer a tree
+    - [Step 6](Project-3#step-6-run-fubar-test-with-hyphy) Run FUBAR test with HyPhy
+    - [Discussion](Project-3#discussion)
 
 
 
