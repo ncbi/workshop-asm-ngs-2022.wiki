@@ -1,6 +1,6 @@
 # Project 3 Downloading contigs
 
-A slow step in Project 3 is downloading the contig sequences (Step 2). Below are some alternative ways to speed it up by parallelizing the process.
+A slow step in [Project 3](Project-3) is downloading the contig sequences ([Step 2](Project-2#step-2-filter-for-sequences-less-than-297-amino-acids-in-length)). Below are some alternative ways to speed it up by parallelizing the process.
 
 These all assume that you already have the 293aa_kpc_contigs.out file created in [Step 1](https://github.com/ncbi/workshop-asm-ngs-2022/wiki/Project-3#step-1-get-a-list-of-contigs-with-sequences-of-interest).
 
