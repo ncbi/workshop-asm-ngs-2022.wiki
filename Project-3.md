@@ -1,24 +1,6 @@
 # Project 3: Selection analysis on 293-aa blaKPC genes
 
 <!-- TOC generated with https://ecotrust-canada.github.io/markdown-toc/ -->
-- [Project 3: Selection analysis on 293-aa blaKPC genes](#project-3--selection-analysis-on-293-aa-blakpc-genes)
-  * [Background](#background)
-  * [Step 1: Get a list of contigs with sequences of interest](#step-1--get-a-list-of-contigs-with-sequences-of-interest)
-    + [Step 1a: Create a working directory for this project](#step-1a--create-a-working-directory-for-this-project)
-    + [Step 1b: Use BigQuery to get a list of contigs with KPC genes](#step-1b--use-bigquery-to-get-a-list-of-contigs-with-kpc-genes)
-    + [Step 1c: How many contigs are we looking at?](#step-1c--how-many-contigs-are-we-looking-at-)
-    + [Step 2a: Download a subset of the sequences](#step-2a--download-a-subset-of-the-sequences)
-    + [Step 2b: Copy in tarball of all contigs](#step-2b--copy-in-tarball-of-all-contigs)
-  * [Step 3: Cut out coding sequences](#step-3--cut-out-coding-sequences)
-    + [Step 3a: Reformat FASTA contig identifiers and combine to one file](#step-3a--reformat-fasta-contig-identifiers-and-combine-to-one-file)
-    + [Step 3b: Create BED file of coordinates we want to cut out](#step-3b--create-bed-file-of-coordinates-we-want-to-cut-out)
-    + [Step 3c: Cut out coding sequence](#step-3c--cut-out-coding-sequence)
-  * [Step 4: Prepare sequences for selection analysis](#step-4--prepare-sequences-for-selection-analysis)
-  * [Step 5: Use RAxML to infer a tree](#step-5--use-raxml-to-infer-a-tree)
-  * [Step 6: Run FUBAR test with HyPhy](#step-6--run-fubar-test-with-hyphy)
-  * [Discussion](#discussion)
-  * [End of Project 3](#end-of-project-3)
-
 
 ## Background
 
@@ -113,7 +95,7 @@ It's not too large a number so we don't have to worry that much about performanc
 
 In the interests of exercise time we'll just grab 10% of the contigs using the
 `head -n 250` to select the first 250. To get all 25,845 you would remove `|
-head -250` from the commandline. 
+head -250` from the commandline.
 
 ```shell
 mkdir contigs
@@ -130,7 +112,7 @@ user	0m7.983s
 sys	0m1.959s
 ```
 
-This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer.
+This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer (around 25 minutes).
 
 ### An aside about timing and slow steps
 
@@ -148,6 +130,7 @@ user		7m57.187s
 sys		1m15.007s
 ```
 
+We've also written [Alternative instructions for Step 3](Project-3-downloading_contigs) to parallelize the download using `gsutil` and `parallel`.
 
 For even larger numbers of contigs running in parallel using an approach like
 [Cloud Dataflow](https://cloud.google.com/dataflow/), [Google

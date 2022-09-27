@@ -2,28 +2,6 @@ Project 2: Generate tree of KPC alleles to examine evolution of size variants
 =============================================================================
 <!-- TOC generated with https://ecotrust-canada.github.io/markdown-toc/ -->
 
-- [Project 2: Generate tree of KPC alleles to examine evolution of size variants](#project-2--generate-tree-of-kpc-alleles-to-examine-evolution-of-size-variants)
-  * [Some background](#some-background)
-  * [Step 1: Download FASTA file of all blaKPC alleles from the Reference Gene Catalog](#step-1--download-fasta-file-of-all-blakpc-alleles-from-the-reference-gene-catalog)
-    + [Step 1a: Make a working directory](#step-1a--make-a-working-directory)
-    + [Step 1b: Use your web browser to search for KPC alleles in the Reference Gene Catalog](#step-1b--use-your-web-browser-to-search-for-kpc-alleles-in-the-reference-gene-catalog)
-    + [Step 1c: Download FASTA file of reference coding sequences](#step-1c--download-fasta-file-of-reference-coding-sequences)
-    + [Step 1d: Upload the datasets file to the VM](#step-1d--upload-the-datasets-file-to-the-vm)
-    + [Step 1e: Move the datasets package and extract the FASTA file](#step-1e--move-the-datasets-package-and-extract-the-fasta-file)
-  * [Step 2: Filter for sequences less than 297 amino-acids in length](#step-2--filter-for-sequences-less-than-297-amino-acids-in-length)
-    + [Step 2a: Download the Reference Gene Catalog table](#step-2a--download-the-reference-gene-catalog-table)
-    + [Step 2b: Get a list of blaKPC genes < 297 amino-acids in length](#step-2b--get-a-list-of-blakpc-genes---297-amino-acids-in-length)
-    + [Step 2c: Filter and reformat the FASTA file](#step-2c--filter-and-reformat-the-fasta-file)
-  * [Step 3: Align the sequences with Muscle](#step-3--align-the-sequences-with-muscle)
-  * [Step 4: Infer the tree using RAxML](#step-4--infer-the-tree-using-raxml)
-  * [Step 5: Visualize the tree in iTOL](#step-5--visualize-the-tree-in-itol)
-    + [Step 5a: Copy and paste into iTOL](#step-5a--copy-and-paste-into-itol)
-    + [Step 5b: Generate iTOL annotation file](#step-5b--generate-itol-annotation-file)
-    + [Step 5c: Run `generate_itol_annotation.pl` to get an annotation file for iTOL](#step-5c--run--generate-itol-annotationpl--to-get-an-annotation-file-for-itol)
-    + [Step 5d: Download the iTOL file](#step-5d--download-the-itol-file)
-    + [Step 5e: Upload the annotation file to color the taxon names](#step-5e--upload-the-annotation-file-to-color-the-taxon-names)
-  * [Discussion](#discussion)
-
 ## Some background
 
 blaKPC genes are beta-lactamases that can hydrolize cabapenems, which are
