@@ -55,7 +55,11 @@ cd ~/project3
 
 ### Step 1b: Use BigQuery to get a list of contigs with KPC genes
 
-__Note:__ You may get an error message about some configuration that needs to be done. Just run the bq command below again and it should work.
+Here we use the google command-line interface for BigQuery,
+[`bq`](https://cloud.google.com/bigquery/docs/bq-command-line-tool) to run a
+query and get the output into a text file.  __Note:__ You may get an error
+message about some configuration that needs to be done. Just run the bq command
+a second time and it should work.
 
 ```shell
 bq query --use_legacy_sql=false --max_rows 50000 '
@@ -175,11 +179,17 @@ ls contigs | wc -l
 
 ### Step 3a: Reformat FASTA contig identifiers and combine to one file
 
-Here we change the FASTA identifiers to match the `contig_acc` field in the results of the query instead of the complex FASTA identifiers used by NCBI FASTA files. This will facilitate downstream processing. Remember in [Step 1b](#step-1b-use-bigquery-to-get-a-list-of-contigs-with-kpc-genes) we noticed that contig names match the filenames. We'll use that fact below.
+Here we change the FASTA identifiers to match the `contig_acc` field in the
+results of the query instead of the complex FASTA identifiers used by NCBI
+FASTA files. This will facilitate downstream processing. Remember in [Step
+1b](#step-1b-use-bigquery-to-get-a-list-of-contigs-with-kpc-genes) we noticed
+that contig names match the filenames. We'll use that fact below.
 
-
-What we want to do is run the following command to replace the defline with the contig
-identifier so we can use it in the bed file we will create, but for all of the FASTA files.
+What we want to do is run the following command to replace the defline with the
+contig identifier so we can use it in the bed file we will create, but for all
+of the FASTA files. [`sed`](https://en.wikipedia.org/wiki/Sed) is a common UNIX
+command that can apply regular expressions to a file to make the substitution
+of the defline.
 
 ```shell
 zcat contigs/AAGKWB010000023.1.fna.gz | sed "s/^>.*/>AAGKWB010000023.1/" >> contigs.fna
@@ -187,7 +197,8 @@ zcat contigs/AAGKWB010000023.1.fna.gz | sed "s/^>.*/>AAGKWB010000023.1/" >> cont
 
 We could do it in a shell loop, but it takes 2-3 minutes, so I'm going to
 illustrate a simple way to parallelize the process by creating a shell script
-with the same commands as above and using `parallel` to run them in parallel.
+with the same commands as above and using
+[`parallel`](https://www.gnu.org/software/parallel/) to run them in parallel.
 
 ```shell
 cat <<'END' > rename_contigs.sh
@@ -217,17 +228,21 @@ because it avoids the overhead of running three programs for every file.
 In the commands below we're converting our SQL output to BED format. [BED
 files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the
 tab-delimited format `<contig>` `<start>` `<stop>` `<score>` `<orientation>`...
-There are more optional fields, but we don't need them so we won't create them.
-Note that the BED files use the "half-open zero-based" coordinate system
-popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so we need
-to get the coordinates in that format by subtracting 1 from the start
-coordinate.
+There are more optional fields in BED files, but we don't need them so we won't
+create them.  Note that the BED files use the "half-open zero-based" coordinate
+system popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so
+we need to get the coordinates in that format by subtracting 1 from the start
+coordinate. [awk](https://en.wikipedia.org/wiki/AWK) is a convenient way to
+manipulate delimited files and we'll use it here to parse and manipulate the
+output of the `bq` command.
 
 ```shell
 fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $2"\t"$6-1"\t"$8"\t"$12"\t1\t"$10}' > kpc_cds.bed
 ```
 
 ### Step 3c: Cut out coding sequence
+
+In this step we use [seqkit](https://bioinf.shenwei.me/seqkit/) to cut out the sequences and reverse complement them (if necessary).
 
 ```shell
 time cat contigs.fna | seqkit subseq --bed kpc_cds.bed > kpc_cds_all.fna
