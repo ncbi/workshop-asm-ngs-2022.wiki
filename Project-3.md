@@ -130,7 +130,7 @@ user		7m57.187s
 sys		1m15.007s
 ```
 
-We've also written [Alternative instructions for Step 3](Project-3-downloading_contigs) to parallelize the download using `gsutil` and `parallel`.
+_We've also written [Alternative instructions for Step 3](Project-3-downloading_contigs) to parallelize the download using `gsutil` and `parallel`._
 
 For even larger numbers of contigs running in parallel using an approach like
 [Cloud Dataflow](https://cloud.google.com/dataflow/), [Google
