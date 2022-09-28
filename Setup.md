@@ -2,7 +2,7 @@ A few basic things need to be set up before we can get to the actual work. In th
 
 ### Open an "Incognito window"
 
-Go to https://console.cloud.google.com
+Go to <https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop>
 
 ### Log in
 
@@ -100,6 +100,8 @@ Paste in the following command and follow the instructions.
 ```bash
 gcloud auth login
 ```
+
+Note you will have to accept some scary warnings and copy and paste a string back into the ssh window.
 
 _________________________
 ![](Setup-11-gcloud_auth_login.png)

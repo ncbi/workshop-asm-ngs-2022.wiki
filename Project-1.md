@@ -1,6 +1,6 @@
 Project 1: Use BigQuery to search MicroBIGG-E and Isolates data
 ===============================================================
-<!-- Generated toc with https://ecotrust-canada.github.io/markdown-toc/ -->
+<!-- Generate toc with https://ecotrust-canada.github.io/markdown-toc/ -->
 
 ## Introduction
 
@@ -44,6 +44,8 @@ And fill in `ncbi-pathogen-detect` <br />
 
 Click the triangles and take a look at the tables using the interface. 
 
+<!-- make sure people pin the query -->
+
 ## Exercise 2: Examine tables and compare to web interface
 
 Click the triangles to show the tables and click on the tables to see the structure and some example contents.
@@ -60,16 +62,18 @@ Isolate exceptions only appear in the [Isolates Browser](https://www.ncbi.nlm.ni
 
 Try this query in the console and you can see the same exception information using BigQuery:
 
-__Query 1:__
+#### Query 1: Find isolate in `isolate_exceptions`
 ```sql
 SELECT *
 FROM `ncbi-pathogen-detect.pdbrowser.isolate_exceptions`
 WHERE biosample_acc = 'SAMN16969890'
 ```
 
+![Query data use estimate in upper right (=> cost)](Project-1-query_process_cost.png)
+
 And find out a little more using the `isolates` table.
 
-__Query 2:__
+#### Query 2: Find isolate in `isolates`
 ```sql
 SELECT taxgroup_name, isolate_identifiers, serovar, serotype, erd_group, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
@@ -78,20 +82,23 @@ WHERE biosample_acc = 'SAMN16969890'
 
 But notice you won't find this isolate in MicroBIGG-E because it's not in GenBank.
 
-__Query 3:__
+#### Query 3: No results for isolate in `microbigge` 
 ```sql
 SELECT element_symbol, element_name, subclass
 FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
 WHERE biosample_acc = 'SAMN16969890'
 ```
 
+There are no results for `SAMN16969890` in MicroBIGG-E because the exception
+meant that it did not meet GenBank standards for data quality.
+
+
 ### `isolates`
 
 See our [documentation](https://www.ncbi.nlm.nih.gov/pathogens/docs/isolates_gcp/) for more details and examples.
 
-#### Find the AMR genes from an isolate of interest
+#### Query 4: Find the AMR genes from an isolate of interest
 
-__Query 4:__
 ```sql
 SELECT biosample_acc, asm_acc, target_acc, mindiff, AMR_genotypes,
     stress_genotypes, virulence_genotypes, computed_types
@@ -101,9 +108,8 @@ WHERE biosample_acc = 'SAMN08848639'
 
 Take a look at the complex fields `AMR_genotypes`, `stress_genotypes`, `virulence_types`, and `computed_types`. Note how they have multiple subfields and some have multiple rows for a single row in `isolates`.
 
-#### Find all Salmonella Newport isolates
+#### Query 5: Find all Salmonella Newport isolates
 
-__Query 5:__
 ```sql
 SELECT target_acc, biosample_acc, erd_group, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
@@ -112,11 +118,10 @@ AND taxgroup_name LIKE 'Salmonella%'
 ```
 You should get around 32,434 isolates that were typed as Newport by SeqSero2. The number may vary because this is live data.
 
-#### Find the most common SNP clusters for Salmonella Newport isolates
+#### Query 6: Find the most common SNP clusters for Salmonella Newport isolates
 
 The following query will select the 5 SNP clusters with the most isolates typed as Newport by SeqSero2. Now we're getting to slightly more complex SQL. Here we use the `GROUP BY` clause and `count()` function to count the numbers of rows. Also notice that we search the field `computed_types.serotype` to get at the contents of the subfield. 
 
-__Query 6:__
 ```sql
 SELECT erd_group, count(*) num_newport_isolates
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
@@ -131,12 +136,11 @@ You should see something like: <br />
 ![Salmonella Newport clusters](Project-1-newport_clusters.png)
 Note that the 2nd most common cluster is _null_. Those are isolates that did not cluster with other isolates in our system above the wgMLST thresholds.
 
-#### Find isolates that are carbapenem resistant but don't have a KPC or NDM beta-lactamase
+#### Query 7: Find isolates that are carbapenem resistant but don't have a KPC or NDM beta-lactamase
 
 Here we search the complex fields `AST_phenotypes` and `AMR_genotypes` using the `UNNEST()` function and subqueries.
 
 
-__Query 7:__
 ```sql
 SELECT target_acc 
 FROM `ncbi-pathogen-detect.pdbrowser.isolates` isolates
@@ -156,9 +160,8 @@ AND
 
 See our [documentation](https://www.ncbi.nlm.nih.gov/pathogens/docs/microbigge_gcp/) for more details and examples. Since we've already covered the basics we'll start out with some slightly more complicated queries for the `microbigge` table.
 
-#### Find the five most common AMR genes associated with quinolone resistance
+#### Query 8: Find the five most common AMR genes associated with quinolone resistance
 
-__Query 8:__
 ```sql
 SELECT element_symbol, subclass, count(*) num_found
 FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
@@ -169,11 +172,10 @@ ORDER BY num_found DESC
 LIMIT 5
 ```
 
-#### Find elements on contigs that have both blaKPC-2 and blaTEM-1 genes MicroBIGG-E at Google Cloud Platform 
+#### Query 9: Find elements on contigs that have both blaKPC-2 and blaTEM-1 genes MicroBIGG-E at Google Cloud Platform 
 
 Here we join the `microbigge` table to get all the elements for each contig that is identified using a subquery that joins against itself... It's elephants all the way down.
 
-__Query 9:__
 ```sql
 SELECT
     mb.contig_acc,
@@ -196,9 +198,8 @@ ORDER BY
 
 ### Bonus round
 
-#### Find all clusters where >75% have a blaKPC
+#### Query 10: Find all clusters where >75% have a blaKPC
 
-__Query 10:__
 ```sql
 SELECT kpc_count.erd_group, round(kpc_count.num / erd_size.num * 100) as pct_with_kpc, erd_size.num as snp_cluster_size
 FROM
@@ -224,9 +225,8 @@ ORDER BY
   pct_with_kpc DESC, snp_cluster_size DESC
 ```
 
-#### Join with the MicroBIGG-E table to find isolates that are carbapenem resistant but don't have a known carbapenem resistance gene or allele
+#### Query 11: Join with the MicroBIGG-E table to find isolates that are carbapenem resistant but don't have a known carbapenem resistance gene or allele
 
-__Query 11:__
 ```sql
 SELECT isolates.target_acc,
   ARRAY(select AS STRUCT antibiotic, phenotype from UNNEST(AST_phenotypes) WHERE  antibiotic LIKE "%penem") AST
@@ -242,6 +242,11 @@ WHERE
   AND microbigge.subclass IS NULL -- There are no rows in MicroBIGG-E with subclass = CARBAPENEM
 ORDER BY isolates.target_acc
 ```
+
+This query reveals unexplained resistance to carbapenems. Researchers can use
+this information to investigate and characterize new mechanisms of resistance,
+publish them, and we can add them to AMRFinderPlus. Hopefully this virtuous
+cycle will lead the number of unexplained resistances to go down over time.
 
 --------------------------------------------------
 ## End of Project 1
