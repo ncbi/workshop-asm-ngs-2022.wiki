@@ -23,7 +23,7 @@ split -nl/12 kpc_contig_urls
 Then we use `parallel` to run 12 jobs at once using the new files created by `split` as input. We're redirecting the output of `gsutil` because it's not particularly useful here (and there is a lot of it).
 
 ```shell
-time ls x?? | parallel -j 12 "cat {} | gsutil -m cp -I contigs > /dev/null"
+time ls x?? | parallel -j 12 "cat {} | gsutil -m cp -I contigs 2> /dev/null"
 ```
 
 ```

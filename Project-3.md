@@ -91,6 +91,8 @@ It's not too large a number so we don't have to worry that much about performanc
 
 ## Step 2: Download contig sequences
 
+[Alternative instructions for Step 2](Project-3-downloading_contigs) to parallelize the download using `gsutil` and `parallel`._
+
 ### Step 2a: Download a subset of the sequences
 
 In the interests of exercise time we'll just grab 10% of the contigs using the
@@ -129,8 +131,6 @@ real		23m16.870s
 user		7m57.187s
 sys		1m15.007s
 ```
-
-_We've also written [Alternative instructions for Step 3](Project-3-downloading_contigs) to parallelize the download using `gsutil` and `parallel`._
 
 For even larger numbers of contigs running in parallel using an approach like
 [Cloud Dataflow](https://cloud.google.com/dataflow/), [Google
