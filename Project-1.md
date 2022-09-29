@@ -93,6 +93,7 @@ WHERE biosample_acc = 'SAMN16969890'
 There are no results for `SAMN16969890` in MicroBIGG-E because the exception
 meant that it did not meet GenBank standards for data quality.
 
+## Exercise 3: More SQL queries
 
 ### `isolates`
 

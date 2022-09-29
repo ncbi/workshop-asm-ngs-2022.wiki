@@ -16,53 +16,21 @@ differences in substrate specificity and inhibitor resistance.
 
 For this project we're going to be working in the web console we already opened. If you have closed it you need to click the '__SSH__' link next to the listing for your VM in the [Compute Engine VM instances](https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop) list.
 
-
 ### Step 1a: Make a working directory
 ```shell
 mkdir -p ~/project2
 cd ~/project2
 ```
 
-### Step 1b: Use your web browser to search for KPC alleles in the Reference Gene Catalog
+### Step 1b: Download the reference coding sequence from the AMRFinderPlus database
 
-Go to https://www.ncbi.nlm.nih.gov/pathogens/refgene/ and search for `blaKPC*`.
-
-![](Project-2-1_rgc_search.png)
-
-[Direct link](https://www.ncbi.nlm.nih.gov/pathogens/refgene/#blaKPC*)
-
-### Step 1c: Download FASTA file of reference coding sequences
-
-Click "Download" and select "__File type: Dataset__".
-
-![Click Download and select File type: Dataset](Project-2-2_download1.png)
-
-Then make sure "__Reference nucleotide__" is selected and click Download.
-
-![Click Download](Project-2-3_download2.png)
-
-### Step 1d: Upload the datasets file to the VM
-
-Click the upload button to upload the .zip file to the VM
-
-![Click Upload button](Project-2-4_upload_button.png)
-
-Then click "__Select files__" and upload the `refgene_catalog.zip` file you downloaded from the Reference Gene Catalog.
-
-![Select files](Project-2-5_choose_files.png)
-
-__If the above didn't work, run the following to copy the refgene_catalog.zip file from a google bucket__
+The AMRFinderPlus database contains a specially formatted FASTA file that includes the 
+coding sequence for all the genes in the Reference Gene Catalog. You can also download 
+the coding sequence from the 
+[Reference Gene Catalog web interface](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/#refgene-access-download).
 
 ```shell
-gsutil cp gs://asm-ngs-2022/project2/refgene_catalog.zip .
-```
-
-### Step 1e: Move the datasets package and extract the FASTA file
-
-```shell
-mv ~/refgene_catalog.zip ./
-unzip refgene_catalog.zip
-mv ncbi_dataset/data/nucleotide.fna ./kpc_cds.fna
+wget https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/AMR_CDS
 ```
 
 ## Step 2: Filter for sequences less than 297 amino-acids in length
@@ -87,14 +55,14 @@ awk -F'\t' '$2 == "blaKPC" && ($17-$16+1)/3 < 297 { print $11"\t"$1"\t"($20-$19+
 
 `kpc_to_analyze.tab` is in the format `accession` \<tab\> `allele` \<tab\> `length`
 
-### Step 2c: Filter and reformat the FASTA file
+### Step 2c: Filter and reformat the FASTA
 
 Filter the FASTA file for the sequences we're interested in and make convenient phylip-compatible names for visualizing on a phylogenetic tree.
 
 ```shell
-while read -u 10 accession allele length
+time while read -u 10 accession allele length
 do
-    seqkit grep -r -p "$accession" kpc_cds.fna | 
+    seqkit grep -r -p "$accession" AMR_CDS | 
         sed "s/^>.*/>${accession}_${allele}_${length}/"
 done 10< kpc_to_analyze.tab > kpc_to_analyze.fna
 ```
