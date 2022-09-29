@@ -69,7 +69,8 @@ FROM `ncbi-pathogen-detect.pdbrowser.isolate_exceptions`
 WHERE biosample_acc = 'SAMN16969890'
 ```
 
-![Query data use estimate in upper right (=> cost)](Project-1-query_process_cost.png)
+Notice that in the upper right there is an estimate of how much data this query will process. BigQuery is a column based database, and the charges are based on how much data is scanned, which depends on which columns are included in the query. Using fewer columns will incur less cost. Note that 19 Mb costs about 0.019 cents at current rates.
+![Query data use estimate in upper right can be used to estimate cost](Project-1-query_process_cost.png)
 
 And find out a little more using the `isolates` table.
 
@@ -172,14 +173,29 @@ ORDER BY num_found DESC
 LIMIT 5
 ```
 
-#### Query 9: Find elements on contigs that have both blaKPC-2 and blaTEM-1 genes MicroBIGG-E at Google Cloud Platform 
+#### Query 9: Find contigs with both blaKPC-2 and blaTEM-1 genes in MicroBIGG-E
 
-Here we join the `microbigge` table to get all the elements for each contig that is identified using a subquery that joins against itself... It's elephants all the way down.
+Here we do a self-join within `microbigge` to get all contigs that have both blaTEM-1 and blaKPC-2 on the same contig
+
+```sql
+SELECT DISTINCT mb1.contig_acc, mb1.scientific_name
+FROM
+    `ncbi-pathogen-detect.pdbrowser.microbigge` mb1
+    JOIN `ncbi-pathogen-detect.pdbrowser.microbigge` mb2
+        ON mb1.element_symbol = 'blaTEM-1'
+            AND mb1.contig_acc = mb2.contig_acc
+            AND mb2.element_symbol = 'blaKPC-2'
+```
+
+#### Query 10: Find elements on contigs that have both blaKPC-2 and blaTEM-1 genes in MicroBIGG-E
+
+Making Query 8 a sub-query we can get all elements on contigs that have both blaTEM-1 and blaKPC-2 in order of their start coordinate.
 
 ```sql
 SELECT
     mb.contig_acc,
-    mb.element_symbol
+    mb.element_symbol,
+    mb.scientific_name
 FROM
     `ncbi-pathogen-detect.pdbrowser.microbigge` mb
     JOIN ( SELECT DISTINCT
@@ -198,20 +214,21 @@ ORDER BY
 
 ### Bonus round
 
-#### Query 10: Find all clusters where >75% have a blaKPC
+#### Query 11: Find all clusters where >75% have a blaKPC
 
 ```sql
-SELECT kpc_count.erd_group, round(kpc_count.num / erd_size.num * 100) as pct_with_kpc, erd_size.num as snp_cluster_size
+SELECT kpc_count.erd_group, round(kpc_count.num / erd_size.num * 100) as pct_with_kpc, 
+    erd_size.num as snp_cluster_size, kpc_count.scientific_name
 FROM
-  (SELECT i1.erd_group, count(*) num
-      FROM `ncbi-pathogen-detect.pdbrowser.isolates` i1
+  (SELECT erd_group, count(*) num, scientific_name
+      FROM `ncbi-pathogen-detect.pdbrowser.isolates`
       WHERE (
         (SELECT COUNT(1)
         FROM UNNEST(AMR_genotypes) AS AMR_genotypes
         WHERE element LIKE 'blaKPC%'
         ) >= 1
       )
-      GROUP BY erd_group
+      GROUP BY erd_group, scientific_name
   ) kpc_count
   LEFT JOIN
     (SELECT erd_group, count(*) num
@@ -225,7 +242,7 @@ ORDER BY
   pct_with_kpc DESC, snp_cluster_size DESC
 ```
 
-#### Query 11: Join with the MicroBIGG-E table to find isolates that are carbapenem resistant but don't have a known carbapenem resistance gene or allele
+#### Query 12: Join with the MicroBIGG-E table to find isolates that are carbapenem resistant but don't have a known carbapenem resistance gene or allele
 
 ```sql
 SELECT isolates.target_acc,
