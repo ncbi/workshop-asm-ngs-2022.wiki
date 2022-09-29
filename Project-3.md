@@ -95,7 +95,7 @@ It's not too large a number so we don't have to worry that much about performanc
 
 ### Step 2a: Download a subset of the sequences
 
-In the interests of exercise time we'll just grab 10% of the contigs using the
+In the interests of exercise time we'll just grab 1% of the contigs using the
 `head -n 250` to select the first 250. To get all 25,845 you would remove `|
 head -250` from the commandline.
 
@@ -132,6 +132,40 @@ user		7m57.187s
 sys		1m15.007s
 ```
 
+
+We'll use [GNU parallel](https://www.gnu.org/software/parallel/) to speed things up a bit. `parallel` will run multiple processes based on what is passed to it on STDIN. Here we split up the list of URLs we need to download into multiple files and run 12 jobs in parallel (which a few rounds of testing downloads on a subset showed me was a reasonably good value).
+
+### Step 2b: Isolate contig URLs
+
+First we isolate just the URLs from the `bq` output
+
+```shell
+fgrep 'gs://' 293aa_kpc_contigs.out | awk '{print $4}' > kpc_contig_urls
+```
+
+### Step 2c: Split URLs into 12 files
+
+We split up the file into 12 approximately equal parts to run in parallel using [`split`](https://www.man7.org/linux/man-pages/man1/split.1.html).
+
+```shell
+split -nl/12 kpc_contig_urls
+```
+
+### Step 2c: Download with multiple jobs using `parallel`
+
+Use `parallel` to run 12 jobs at once using the new files created by `split` as input. We're redirecting the output of `gsutil` because it's not particularly useful here (and there is a lot of it).
+
+```shell
+mkdir -p contigs
+time ls x?? | parallel -j 12 "cat {} | gsutil -m cp -I contigs 2> /dev/null"
+```
+
+```
+real	2m16.951s
+user	15m5.962s
+sys	2m10.548s
+```
+
 For even larger numbers of contigs running in parallel using an approach like
 [Cloud Dataflow](https://cloud.google.com/dataflow/), [Google
 Batch](https://cloud.google.com/batch/), or
@@ -140,23 +174,6 @@ things up. An [earlier version of this exercise](Project-3-batch) used Google
 Batch and took about five minutes, but Google Batch is a new "beta" product and
 in run-throughs of this workshop it didn't always work so we decided to avoid
 it.
-
-### Step 2b: Copy in tarball of all contigs
-
-To save time we've already copied the contigs tar'd them into a single file and put it into the bucket `gs://pd-asm-ngs-2022`. The commands below will copy the tarball from that google storage bucket and untar the files
-
-```shell
-gsutil cp gs://asm-ngs-2022/project3/contigs.tar .
-tar xf contigs.tar
-```
-
-Double check that you got all 25792 files
-```shell
-ls contigs | wc -l
-```
-```
-25792
-```
 
 ## Step 3: Cut out coding sequences
 
@@ -178,9 +195,8 @@ of the defline.
 zcat contigs/AAGKWB010000023.1.fna.gz | sed "s/^>.*/>AAGKWB010000023.1/" >> contigs.fna
 ```
 
-We could do it in a shell loop, but it takes 2-3 minutes, so I'm going to
-illustrate a simple way to parallelize the process by creating a shell script
-with the same commands as above and using
+We could do it in a shell loop, but it takes 2-3 minutes, so again we'll parallelize 
+the process by creating a shell script with the same commands as above and using
 [`parallel`](https://www.gnu.org/software/parallel/) to run them in parallel.
 
 ```shell
@@ -286,8 +302,6 @@ Analysis started: 14-Sep-2022 19:56:43 / finished: 14-Sep-2022 19:58:13
 Elapsed time: 89.322 seconds
 
 ```
-
-
 
 
 ## Step 6: Run FUBAR test with HyPhy
