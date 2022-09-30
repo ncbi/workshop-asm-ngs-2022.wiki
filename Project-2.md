@@ -50,7 +50,7 @@ wget https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlu
 We'll use `awk` to calculate the length of each element in nucleotide space and filter for those less than 297 amino acids (`genbank_stop` - `genbank_start` + 1 < 297).  For those lines that match we'll print out the `refseq_accession`, `allele`, and the length in amino-acids.
 
 ```shell
-awk -F'\t' '$2 == "blaKPC" && ($17-$16+1)/3 < 297 { print $11"\t"$1"\t"($20-$19+1)/3 }' ReferenceGeneCatalog.txt > kpc_to_analyze.tab
+awk -F'\t' '$2 == "blaKPC" && ($20-$19+1)/3 < 297 { print $11"\t"$1"\t"($20-$19+1)/3-1 }' ReferenceGeneCatalog.txt > kpc_to_analyze.tab
 ```
 
 `kpc_to_analyze.tab` is in the format `accession` \<tab\> `allele` \<tab\> `length`
