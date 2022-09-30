@@ -116,6 +116,8 @@ Elapsed time: 39.329 seconds
 
 ## Step 5: Visualize the tree in iTOL
 
+We're using the web-based software [iTOL](https://itol.embl.de/) for this exercise, an alternative to using iTOL to visualize the tree is NCBI's desktop GUI software [Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/).
+
 ### Step 5a: Copy and paste into iTOL
 
 ```shell
