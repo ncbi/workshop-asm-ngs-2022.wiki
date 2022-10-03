@@ -141,14 +141,15 @@ You can see your tree, but we'll add an annotation file to color branches so we 
 There are two annotation files we used to add color and phenotype information
 to the tree at iTOL. Documentation for the annotation file formats at iTOL is [here](https://itol.embl.de/help.cgi#annot). 
 
-Here are the two annotation files we've already generated:
+Here are the two annotation files we've already generated. Right click each of them and save them for upload to iTOL.
 
 <!-- use HTML links because we want to force download -->
 - <a href="tree_colors.txt" download="tree_colors.txt">tree_colors.txt</a>
 - <a href="phenotype_annotation.txt" download="phenotype_annotation.txt">phenotype_annotation.txt</a>
 
-To save time we've run them already and link to them here, but the
-following commands will generate them live from your data. 
+To save time we've run them already and link to them here, but the following
+commands will generate them live from your data.  You can also take a look at
+the two quick-and-dirty scripts to generate the annotation files: [make_tree_colors.pl](https://github.com/ncbi/workshop-asm-ngs-2022/blob/master/scripts/make_tree_colors.pl) and [annotate_phenotypes.pl](https://github.com/ncbi/workshop-asm-ngs-2022/blob/master/scripts/annotate_phenotypes.pl).
 
 ```shell
 wget https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/make_tree_colors.pl
@@ -198,7 +199,7 @@ Select the [`tree_colors.txt`](tree_colors.txt) and [`phenotype_annotation.txt`]
 
 ## Discussion
 
-![KPC tree](Project-2-7_itol_tree.svg)
+![KPC tree](Project-2-7_kpc_ref_tree.png)
 
 Two conclusions:
 
