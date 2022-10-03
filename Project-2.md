@@ -136,21 +136,42 @@ Go go iTOL at __<https://itol.embl.de/upload.cgi>__ and copy and paste your tree
 
 You can see your tree, but we'll add an annotation file to color branches so we can see the length variation more easily.
 
-### Step 5b: Generate iTOL annotation file
+### Step 5b: Download and add iTOL annotation files.
+
+There are two annotation files we used to add color and phenotype information
+to the tree at iTOL. Documentation for the annotation file formats at iTOL is [here](https://itol.embl.de/help.cgi#annot). 
+
+Here are the two annotation files we've already generated:
+
+<!-- use HTML links because we want to force download -->
+- <a href="tree_colors.txt" download>tree_colors.txt</a>
+- <a href="phenotype_annotation.txt" download>phenotype_annotation.txt</a>
+
+To save time we've run them already and link to them here, but the
+following commands will generate them live from your data. 
+
+```shell
+wget https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/make_tree_colors.pl
+perl make_tree_colors.pl kpc_to_analyze.tab > tree_colors.txt
+wget https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/annotate_phenotypes.pl
+perl annotate_phenotypes.pl ReferenceGeneCatalog.txt > phenotype_annotation.txt
+```
+
+<!--
 
 Download a short perl script to generate the annotation file.
 
 ```shell
-wget https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/generate_itol_annotation.pl
+wget https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/make_tree_colors.pl
 ```
-Check out the [script contents](https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/generate_itol_annotation.pl).
 
-### Step 5c: Run `generate_itol_annotation.pl` to get an annotation file for iTOL
+Check out the [script contents](https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/make_tree_colors.pl).
+
+### Step 5c: Run `make_tree_colors.pl` to get an annotation file for iTOL
 
 ```shell
-perl generate_itol_annotation.pl kpc_to_analyze.tab > kpc_itol_annotation.txt
+perl make_tree_colors.pl kpc_to_analyze.tab > kpc_itol_annotation.txt
 ```
-Running this script produces a warning that can be ignored.
 
 ### Step 5d: Download the iTOL file
 
@@ -166,12 +187,14 @@ Click the download icon in the upper right of the terminal window and paste in t
 
 If that's not working download it directly from here: [kpc_itol_annotation.txt](kpc_itol_annotation.txt)
 
-### Step 5e: Upload the annotation file to color the taxon names
+-->
+
+### Step 5c: Upload the annotation file to color the taxon names
 
 Click the "__Datasets__" tab in iTOL and then the "__Upload annotation files__" button.
 ![Datasets - Upload annotation files](Project-2-6_itol_upload_annotation.png)
 
-Select the [`kpc_itol_annotation.txt`](kpc_itol_annotation.txt) file and upload.
+Select the [`tree_colors.txt`](tree_colors.txt) and [`phenotype_annotation.txt`](phenotype_annotation.txt) files you already downloaded and click upload.
 
 ## Discussion
 
