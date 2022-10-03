@@ -144,8 +144,8 @@ to the tree at iTOL. Documentation for the annotation file formats at iTOL is [h
 Here are the two annotation files we've already generated:
 
 <!-- use HTML links because we want to force download -->
-- <a href="tree_colors.txt" download>tree_colors.txt</a>
-- <a href="phenotype_annotation.txt" download>phenotype_annotation.txt</a>
+- <a href="tree_colors.txt" download="tree_colors.txt">tree_colors.txt</a>
+- <a href="phenotype_annotation.txt" download="phenotype_annotation.txt">phenotype_annotation.txt</a>
 
 To save time we've run them already and link to them here, but the
 following commands will generate them live from your data. 
