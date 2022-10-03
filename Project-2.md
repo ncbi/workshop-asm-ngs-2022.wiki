@@ -181,6 +181,7 @@ Two conclusions:
 
 1. "Star topology" indicates a recent radiation from ancestor sequence with little resolution in the tree. Little data to verify exact branching pattern.
 2. Likely multiple independent mutational events leading to size differences.
+3. Some phenotypes have not been assessed experimentally and that could be a source of inconsistency.
 
 ---------------------------------------------
 ## End of Project 2
