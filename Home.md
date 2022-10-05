@@ -9,8 +9,10 @@ This is the pre-conference workshop wiki where we'll take you through the projec
 Workshop organization
 ----------------------
 - Part 1: SRA and NCBI Virus
-	+ Links to powerpoint
-	+ and/or projects
+	+ [Introduction](Introduction)
+	+ [Background](Background)
+        + [Exercises](Exercises)
+        + [Projects](Projects)
 - Part 2: NCBI Pathogen Detection
 	+ Background
     + [Setup](Setup)
