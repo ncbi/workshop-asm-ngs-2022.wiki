@@ -39,7 +39,7 @@ There are a few KPC alleles with large insertions that we will exclude in this a
 
 ### Step 2a: Download the Reference Gene Catalog table
 
-The data behind the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) is available on our FTP site at <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/ReferenceGeneCatalog.txt>. 
+The data behind the [Reference Gene Catalog](https://www.ncbi.nlm.nih.gov/pathogens/refgene/) is available on our FTP site at <https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/ReferenceGeneCatalog.txt>.  We have documentation for the files in the AMRFinderPlus database on [the AMRFinderPlus wiki](https://github.com/ncbi/amr/wiki/AMRFinderPlus-database#files)
 
 ```shell
 wget https://ftp.ncbi.nlm.nih.gov/pathogen/Antimicrobial_resistance/AMRFinderPlus/database/latest/ReferenceGeneCatalog.txt
@@ -201,7 +201,7 @@ Select the [`tree_colors.txt`](tree_colors.txt) and [`phenotype_annotation.txt`]
 
 ![KPC tree](Project-2-7_kpc_ref_tree.png)
 
-Two conclusions:
+Three conclusions:
 
 1. "Star topology" indicates a recent radiation from ancestor sequence with little resolution in the tree. Little data to verify exact branching pattern.
 2. Likely multiple independent mutational events leading to size differences.

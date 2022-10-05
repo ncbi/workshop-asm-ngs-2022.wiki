@@ -39,9 +39,9 @@ cd ~/project3
 
 Here we use the google command-line interface for BigQuery,
 [`bq`](https://cloud.google.com/bigquery/docs/bq-command-line-tool) to run a
-query and get the output into a text file.  __Note:__ You may get an error
+query and get the output into a text file.  __Note: You may get an error
 message about some configuration that needs to be done. Just run the bq command
-a second time and it should work.
+a second time and it should work.__
 
 ```shell
 bq query --use_legacy_sql=false --max_rows 50000 '
@@ -91,7 +91,7 @@ It's not too large a number so we don't have to worry that much about performanc
 
 ## Step 2: Download contig sequences
 
-[Alternative instructions for Step 2](Project-3-downloading_contigs) to parallelize the download using `gsutil` and `parallel`._
+<!-- [Alternative instructions for Step 2](Project-3-downloading_contigs) to parallelize the download using `gsutil` and `parallel`. -->
 
 ### Step 2a: Download a subset of the sequences
 
@@ -114,7 +114,7 @@ user	0m7.983s
 sys	0m1.959s
 ```
 
-This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer (around 25 minutes).
+This should take under 20 seconds, but if you remove the `head -n 250` to get all 25,800 it will take longer.
 
 ### An aside about timing and slow steps
 
