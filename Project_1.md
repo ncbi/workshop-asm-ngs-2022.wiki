@@ -18,7 +18,7 @@
         ```
     3. Find additional fields that may have primer strategy information
 
-        Some information may be entered in a variety of fields, so its useful to search for fields which might contain the information you are looking for. Note the use of <code>unnest()</code> to facilitate search against an <code>array</code> typed field. The use of <code>%</code> also searching within strings for substrings, using it only at the start or end of a query string would mean that the result must end or start with your query. The opening <code>with</code> statement is known as a common table expression, or CTE, and is useful when constructing more complex queries.
+        Some information may be entered in a variety of fields, so its useful to search for fields which might contain the information you are looking for. Note the use of <code>unnest()</code> to facilitate search against an <code>array</code> typed field. The use of <code>%</code> allows searching within strings for substrings, using it only at the start or end of a query string would mean that the result must end or start with your query. The opening <code>with</code> statement is known as a common table expression, or CTE, and is useful when constructing more complex queries.
         ```
         with runs as (
             select * 
