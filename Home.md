@@ -17,7 +17,7 @@ Workshop organization
         + [Project 2](Project_2): Find SARS2 data with low reference coverage
         + [Project 3](Project_3): Find variant calls that are common between paired Illumina and ONT SARS2 records
 - Part 2: NCBI Pathogen Detection
-	+ Background
+	+ [Background](pathogen_background.pptx)
     + [Setup](Setup)
 	+ Exercises
 		+ [Project 1:](Project-1) Use BigQuery to search MicroBIGG-E and Isolates data
