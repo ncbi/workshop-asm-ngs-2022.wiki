@@ -22,8 +22,8 @@
         Then we download a file and extract the fastq from one of those locations.
 
         ```
-        wget https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR15515762/SRR15515762 > SRR15515762
-        fasterq-dump --split-3 --fasta --seq-defline '>$ac.$si_$ri' -f SRR15515762
+        wget https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR15515762/SRR15515762 -O SRR15515762
+        fasterq-dump --split-3 --fasta --seq-defline '>$ac.$si_$ri' -f ./SRR15515762
         ```
 
 2. Retrieving a reference genome sequence
