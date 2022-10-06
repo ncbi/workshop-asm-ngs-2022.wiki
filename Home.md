@@ -11,7 +11,7 @@ Workshop organization
 - Part 1: SRA and NCBI Virus
     + [Introduction](Introduction)
     + [Background](Background)
-    + [Exercises](Exercises)
+    + [Introductory Exercises](Exercises)
     + Projects
         + [Project 1](Project_1): Find SARS2 data with paired Illumina and ONT samples, generated using ARTICv3
         + [Project 2](Project_2): Find SARS2 data with low reference coverage
