@@ -12,7 +12,10 @@ Workshop organization
     + [Introduction](Introduction)
     + [Background](Background)
     + [Exercises](Exercises)
-    + [Projects](Projects)
+    + Projects
+        + [Project 1: Find SARS2 data with paired Illumina and ONT samples, generated using ARTICv3](Project 1: Find SARS2 data with paired Illumina and ONT samples, generated using ARTICv3)
+        + [Project 2: Find SARS2 data with low reference coverage](Project 2: Find SARS2 data with low reference coverage)
+        + [Project 3: Find variant calls that are common between paired Illumina and ONT SARS2 records](Project 3: Find variant calls that are common between paired Illumina and ONT SARS2 records)
 - Part 2: NCBI Pathogen Detection
 	+ Background
     + [Setup](Setup)
