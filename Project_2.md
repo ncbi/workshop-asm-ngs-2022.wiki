@@ -45,12 +45,11 @@
 
         Then create a script to calculate coverage and save the file (ctrl+:, then x)
         ```
-        #!/bin/bash -eux
+        #!/bin/bash -eu
         acc=$1
         ref=$(realpath $2)
         shift 2
         fastas=$@
-        #fasterq-dump --split-3 --fasta $acc 2>/dev/null
         minimap2 -a -x sr $ref $fastas 2>minimap2.log | samtools view -Sb - | samtools sort - > $acc.bam
         samtools depth $acc.bam > $acc.depth
         ```
