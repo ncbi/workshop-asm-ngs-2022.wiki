@@ -8,6 +8,7 @@ This is the pre-conference workshop wiki where we'll take you through the projec
 
 Workshop organization
 ----------------------
+- [Setup](Setup)
 - Part 1: SRA and NCBI Virus
     + [Introduction](Introduction)
     + [Background](Background)
@@ -18,7 +19,6 @@ Workshop organization
         + [Project 3](Project_3): Find variant calls that are common between paired Illumina and ONT SARS2 records
 - Part 2: NCBI Pathogen Detection
 	+ [Background](pathogen_background.pptx)
-    + [Setup](Setup)
 	+ Exercises
 		+ [Project 1:](Project-1) Use BigQuery to search MicroBIGG-E and Isolates data
         + [Project 2:](Project-2) Build a phylogeny of reference blaKPC alleles
