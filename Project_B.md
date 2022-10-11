@@ -49,6 +49,8 @@ Press <code>i</code> to begin editing the file, then <code>esc</code>, then <cod
         minimap2 -a -x sr $ref $fastas 2>minimap2.log | samtools view -Sb - | samtools sort - > $acc.bam
         samtools depth $acc.bam > $acc.depth
 
+Then enter <code>chmod u+x illumina.sh</code>
+
 ### Part 3b: Create a Coverage Plot script.
 
 #### Command 7: Create a file for the coverage plot script.
@@ -83,6 +85,8 @@ Press <code>i</code> to begin editing the file, then <code>esc</code>, then <cod
         )
         gnuplot -p -e "$VAR"; # 2>/dev/null
         rm $tmp $ext
+
+Then enter <code>chmod u+x cov_plot.sh</code>
 
 ## Part 4: Analyzing your SRA records
 
