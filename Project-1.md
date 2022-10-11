@@ -52,13 +52,16 @@ Click the triangles to show the tables and click on the tables to see the struct
 
 Check out the web interfaces for the browsers.
 
-- Isolates and Isolate Exceptions: <https://www.ncbi.nlm.nih.gov/pathogens/isolates/#SAMN16969890>
-	- Only shown when you search for an isolate that has an error (e.g., SAMN16969890)
+- Isolates: <https://www.ncbi.nlm.nih.gov/pathogens/isolates/#SAMN11101132>
+    - One isolate assembly per row.
+- Isolates exceptions: <https://www.ncbi.nlm.nih.gov/pathogens/isolates/#SAMEA7320135>
+    - One isolate assembly per row.
 - MicroBIGG-E: <https://www.ncbi.nlm.nih.gov/pathogens/microbigge>
+    - One gene or point mutation per row.
 
 ### Isolate_exceptions
 
-Isolate exceptions only appear in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates/) web interface when one of the search identifiers is included in the table. An example is [SAMN16969890](https://www.ncbi.nlm.nih.gov/pathogens/isolates/#SAMN16969890). Notice that the consequence is "Not submitted", which means it is still processed in our pipeline, but because the ANI (Average Nucleotide Identity) pipeline failed to map to the same taxon indicated by the submitter, the assembly was not submitted to GenBank.
+Isolate exceptions only appear in the [Isolates Browser](https://www.ncbi.nlm.nih.gov/pathogens/isolates/) web interface when one of the search identifiers is included in the table. An example is [SAMEA7320135](https://www.ncbi.nlm.nih.gov/pathogens/isolates/#SAMEA7320135) which has an assembly that doesn't meet the minimum quality metrics for analysis in the PD pipeline. 
 
 Try this query in the console and you can see the same exception information using BigQuery:
 
@@ -66,10 +69,15 @@ Try this query in the console and you can see the same exception information usi
 ```sql
 SELECT *
 FROM `ncbi-pathogen-detect.pdbrowser.isolate_exceptions`
-WHERE biosample_acc = 'SAMN16969890'
+WHERE biosample_acc = 'SAMEA7320135'
 ```
 
-Notice that in the upper right there is an estimate of how much data this query will process. BigQuery is a column based database, and the charges are based on how much data is scanned, which depends on which columns are included in the query. Using fewer columns will incur less cost. Note that 19 Mb costs about 0.019 cents at current rates.
+Notice that in the upper right there is an estimate of how much data this query
+will process. BigQuery is a column based database, and the charges are based on
+how much data is scanned, which depends on which columns are included in the
+query. Using fewer columns will incur less cost. That 19 Mb costs about
+0.019 cents at the current rates.
+
 ![Query data use estimate in upper right can be used to estimate cost](Project-1-query_process_cost.png)
 
 And find out a little more using the `isolates` table.
@@ -78,20 +86,15 @@ And find out a little more using the `isolates` table.
 ```sql
 SELECT taxgroup_name, isolate_identifiers, serovar, serotype, erd_group, computed_types
 FROM `ncbi-pathogen-detect.pdbrowser.isolates`
-WHERE biosample_acc = 'SAMN16969890'
+WHERE biosample_acc = 'SAMN11101132'
 ```
 
-But notice you won't find this isolate in MicroBIGG-E because it's not in GenBank.
-
-#### Query 3: No results for isolate in `microbigge` 
+#### Query 3: Results for isolate in `microbigge` 
 ```sql
 SELECT element_symbol, element_name, subclass
 FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
-WHERE biosample_acc = 'SAMN16969890'
+WHERE biosample_acc = 'SAMN30626382'
 ```
-
-There are no results for `SAMN16969890` in MicroBIGG-E because the exception
-meant that it did not meet GenBank standards for data quality.
 
 ## Exercise 3: More SQL queries
 
