@@ -12,6 +12,7 @@
         - [SARS-CoV-2 Variant Calling](Background#SARS-CoV-2-Variant-Calling)
         - [NCBI Cloud Resources](Background#NCBI-Cloud-Resources)
     - [Introductory Exercises](Exercises)
+        - [Exercise 1](Exercises#Exercise-1-Review-metadata-table-contents-and-help-docs)
     - [Project A](Project_A)
     - [Project B](Project_B)
     - Project C
