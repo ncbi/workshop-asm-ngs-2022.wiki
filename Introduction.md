@@ -15,6 +15,7 @@
 * General documention on finding and downloading SRA data can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/)
 * Documentation on the SRA TAxonomy Analysis Tool (STAT) can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sra-taxonomy-analysis-tool/#:~:text=The%20NCBI%20SRA%20Taxonomy%20Analysis,reads%20within%20a%20sequencing%20run.)
 * General documentation on SRA cloud resources can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud/)
+* Documentation on NCBI's SARS-CoV-2 Variant Calling Pipeline can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sars-cov-2-variant-calling/)
 * GCP BigQuery documentation can be found [here](https://cloud.google.com/bigquery/docs/)
 * Documentation on the SRAToolkit can be found at the associated [GitHub page](https://github.com/ncbi/sra-tools/wiki)
 * minimap2 documentation can be found [here](https://lh3.github.io/minimap2/minimap2.html)
