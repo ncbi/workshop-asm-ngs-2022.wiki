@@ -35,10 +35,10 @@
         - [Part 3](Project_B#Part-3-Writing-bash-scripts-to-calculate-and-plot-reference-genome-coverage): Writing bash scripts to calculate and plot reference genome coverage
             - [Part 3a](Project_B#Part-3a-A-bash-script-to-calculate-reference-coverage,-using-minimap2-and-samtools.): A bash script to calculate reference coverage, using minimap2 and samtools.
                 - [Command 5](Project_B#Command-5-First-create-a-file-for-the-coverage-calculation-script): First create a file for the coverage calculation script
-                - [Command 6](Project_B#Command-6-Then-create-a-script-to-calculate-coverage-and-the-file-(ctrl+:,-then-x)): Then create a script to calculate coverage and save the file (ctrl+:, then x)
+                - [Command 6](Project_B#Command-6-Then-copy-and-paste-the-following-code-into-the-file): Then copy and paste the following code into the file
             - [Part 3b](Project_B#Part-3b-Create-a-Coverage-Plot-script.): Create a Coverage Plot script.
                 - [Command 7](Project_B#Command-7-Create-a-file-for-the-coverage-plot-script.): Create a file for the coverage plot script.
-                - [Command 8](Project_B#Command-8-And-create-the-script-using-gnuplot-and-save-it): And create the script using gnuplot and save it
+                - [Command 8](Project_B#Command-8-Then-copy-and-paste-the-following-code-into-the-file): Then copy and paste the following code into the file
         - [Part 4](Project_B#Part-4-Analyzing-your-SRA-records): Analyzing your SRA records
             - [Command 9](Project_B#Command-9-Now-analyze-the-two-SRA-records): Now analyze the two SRA records
     - Project C
