@@ -12,7 +12,10 @@
         - [SARS-CoV-2 Variant Calling](Background#SARS-CoV-2-Variant-Calling)
         - [NCBI Cloud Resources](Background#NCBI-Cloud-Resources)
     - [Introductory Exercises](Exercises)
-        - [Exercise 1](Exercises#Exercise-1-Review-metadata-table-contents-and-help-docs)
+        - [Exercise 1](Exercises#Exercise-1-Review-metadata-table-contents-and-help-docs): Review metadata table contents and help docs
+        - [Exercise 2](Exercises#Exercise-2-Review-taxonomy-table-and-help-docs): Review taxonomy table and help docs
+        - [Exercise 3](Exercises#Exercise-3-Review-STAT-results-table-and-help-docs): Review STAT results table and help docs
+        - [Exercise 4](Exercises#Exercise-4-Review-VCF-results-table-and-help-docs): Review VCF results table and help docs
     - [Project A](Project_A)
     - [Project B](Project_B)
     - Project C
