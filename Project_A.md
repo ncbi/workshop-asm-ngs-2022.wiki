@@ -1,8 +1,7 @@
 # Project A: Find SARS2 data with paired Illumina and ONT samples, generated using ARTICv3
 ## Step 1: Figuring out how to implement each filter individually
 
-
-    It is often useful to work out each filter individually initially to ensure they work as expected, and none return an empty result set
+It is often useful to work out each filter individually initially to ensure they work as expected, and none return an empty result set
 
 ### Query 1: Filter by Organism
 
