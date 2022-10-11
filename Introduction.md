@@ -13,10 +13,14 @@
     * The VCF specification can be found [here](https://samtools.github.io/hts-specs/VCFv4.2.pdf)
 ## Help Documentation
 * General documention on finding and downloading SRA data can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/)
-* Documentation on the SRAToolkit can be found at the associated [GitHub page](https://github.com/ncbi/sra-tools/wiki)
 * General documentation on SRA cloud resources can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud/)
+* GCP BigQuery documentation can be found [here](https://cloud.google.com/bigquery/docs/)
+* Documentation on the SRAToolkit can be found at the associated [GitHub page](https://github.com/ncbi/sra-tools/wiki)
+* minimap2 documentation can be found [here](https://lh3.github.io/minimap2/minimap2.html)
+* samtools documentation can be found [here](http://www.htslib.org/doc/)
+* jq documentation can be found [here](https://stedolan.github.io/jq/manual/)
+* gnuplot documentation can be found [here](http://www.gnuplot.info/documentation.html)
 ## Other Resources
 * The AWS Open Data Program can be found [here](https://aws.amazon.com/opendata/)
 * Documentation on GCP Public Datasets can be found [here](https://cloud.google.com/bigquery/public-data/)
-* GCP BigQuery documentation can be found [here](https://cloud.google.com/bigquery/docs/)
 * AWS Athena documentation can be found [here](https://docs.aws.amazon.com/athena/index.html)
