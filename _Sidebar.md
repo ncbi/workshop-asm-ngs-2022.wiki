@@ -16,7 +16,15 @@
         - [Exercise 2](Exercises#Exercise-2-Review-taxonomy-table-and-help-docs): Review taxonomy table and help docs
         - [Exercise 3](Exercises#Exercise-3-Review-STAT-results-table-and-help-docs): Review STAT results table and help docs
         - [Exercise 4](Exercises#Exercise-4-Review-VCF-results-table-and-help-docs): Review VCF results table and help docs
-    - [Project A](Project_A)
+    - [Project A](Project_A): Find SARS2 data with paired Illumina and ONT samples, generated using ARTICv3
+        - [Step 1](Project_A#Step-1-Figuring-out-how-to-implement-each-filter-individually): Figuring out how to implement each filter individually
+            - [Query 1](Project_A#Query-1-Filter-by-Organism): Filter by Organism
+            - [Query 2](Project_A#Query-2-Filter-by-Platform): Filter by Platform
+            - [Query 3](Project_A#Query-3-Find-additional-fields-that-may-have-primer-strategy-information): Find additional fields that may have primer strategy information
+        - [Step 2](Project_A#Step-2-Putting-it-all-together): Putting it all together
+            - [Query 4](Project_A#Query-4)
+        - [Step 3](Project_A#Step-3-Grouping-by-collection-date): Grouping by collection date
+            - [Query 5](Project_A#Query-5)
     - [Project B](Project_B)
     - Project C
 - Part 2: NCBI Pathogen Detection
