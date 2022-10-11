@@ -6,6 +6,7 @@ It is often useful to work out each filter individually initially to ensure they
 ### Query 1: Filter by Organism
 
 Organism contains the taxonomic name the record was submitted under and is cap-sensitive. Using <code>lower()</code> is helpful to avoid issues with capitlaization.
+
         ```
         select *
         from nih-sra-datastore.sra.metadata
