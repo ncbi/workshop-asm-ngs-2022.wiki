@@ -1,7 +1,9 @@
 # Project A: Find SARS2 data with paired Illumina and ONT samples, generated using ARTICv3
 ## Step 1: Figuring out how to implement each filter individually
 
+
     It is often useful to work out each filter individually initially to ensure they work as expected, and none return an empty result set
+
 ### Query 1: Filter by Organism
 
         Organism contains the taxonomic name the record was submitted under and is cap-sensitive. Using <code>lower()</code> is helpful to avoid issues with capitlaization.
