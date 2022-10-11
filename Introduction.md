@@ -8,7 +8,7 @@
 ## Background Knowledge
 * General familiarity with writing SQL queries
     * A google search for SQL basics will reveal a number of decent tutorials
-* General familiarity with NGS data
+* General familiarity with Next-Generation Sequencing (NGS) data
 * General familiarty with variant calling and the VCF files format
     * The VCF specification can be found [here](https://samtools.github.io/hts-specs/VCFv4.2.pdf)
 ## Help Documentation
