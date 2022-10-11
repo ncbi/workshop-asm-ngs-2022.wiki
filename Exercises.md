@@ -78,10 +78,13 @@ Compare what you see in the BigQuery table, to what is exailable on the run anal
 
 ## Reference existing help documentation and ask any questions you might have
 
-Looking at what is available in BigQuery, noting differences between what is available in Taxonomy and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/), do you still have any questions?
+Looking at what is available in BigQuery, noting differences between what is available on the run analysis web page and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/), do you still have any questions?
 
 ----------------------------------------------------
 # Exercise 4: Review VCF results table and help docs
+
 ## Inspect table schema, details, and preview 
+
 ## Reference existing help documentation and ask any questions you might have
+
 https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-annotated-variations-table/ 
