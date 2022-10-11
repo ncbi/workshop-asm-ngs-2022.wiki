@@ -6,7 +6,7 @@ There is more than one way to retrieve SRA data, and depending on needs you may 
 ### Command 1: Letting the SRAToolkit do all the work
 By default, if you provide the toolkit an accession, it will find the "closest" copy of the record to you and retrieve it.
 
-        fasterq-dump --split-3 --fasta --seq-defline '>$ac.$si_$ri' -f SRR12379805
+        fasterq-dump --split-3 --fasta --skip-technical --seq-defline '>$ac.$si_$ri' -f SRR12379805
 
 ### Command 2: Using SRAToolkit's SDL function to locate the data and then retrieve it yourself
 
@@ -37,7 +37,9 @@ First we will find all the places the data exists.
 
         vim illumina.sh
 
-#### Command 6: Then create a script to calculate coverage and save the file (ctrl+:, then x)
+#### Command 6: Then copy and paste the following code into the file
+
+Press <code>i</code> to begin editing the file, then <code>esc</code>, then <code>ctrl+:</code>, then <code>x</code>
 
         #!/bin/bash -eu
         acc=$1
@@ -48,11 +50,14 @@ First we will find all the places the data exists.
         samtools depth $acc.bam > $acc.depth
 
 ### Part 3b: Create a Coverage Plot script.
+
 #### Command 7: Create a file for the coverage plot script.
         
         vim cov_plot.sh
 
-#### Command 8: And create the script using gnuplot and save it
+#### Command 8: Then copy and paste the following code into the file
+
+Press <code>i</code> to begin editing the file, then <code>esc</code>, then <code>ctrl+:</code>, then <code>x</code>
 
         #!/bin/bash -eu
         depth=$1
@@ -82,6 +87,7 @@ First we will find all the places the data exists.
 ## Part 4: Analyzing your SRA records
 
 ### Command 9: Now analyze the two SRA records
+
 Does the coverage look good for both, should we exclude some records from downstream analysis due to low coverage?
 
     ./illumina.sh SRR12379805 NC_045512.2.fa SRR12379805_*.fasta
