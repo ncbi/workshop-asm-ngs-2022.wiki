@@ -1,12 +1,14 @@
 [2022 ASM NGS workshop](Home)
 - [Setup](Setup)
-- Part 1
-    - Background
-    - Introductory Exercises
-    - Project A
-    - Project B
+- Part 1: SRA and Viral Resources
+    - [Introduction](Introduction)
+        - [Learning Objectives](Introduction#Learning-Objectives)
+    - [Background](Background)
+    - [Introductory Exercises](Exercises)
+    - [Project A](Project_A)
+    - [Project B](Project_B)
     - Project C
-- Part 2
+- Part 2: NCBI Pathogen Detection
     - [Project 1](Project-1)
         - [Introduction](Project-1#introduction)
         - [Background](Project-1#background)
