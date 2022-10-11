@@ -70,9 +70,15 @@ You may then click on the ‘Schema’, ‘Details’, and ‘Preview’ tabs to
 
 ## Compare BigQuery table contents to the run analysis web page 
 
+The SRA Run Analysis page allows users to see a representation of the results of STAT for each record in SRA, to assess what taxa might be present in the record. 
+
+![analysis_tab](https://user-images.githubusercontent.com/33350988/195212521-35f55bd0-79da-4cfe-8ca5-f7022a730310.PNG)
+
+Compare what you see in the BigQuery table, to what is exailable on the run analysis page, such as for [SRR21803617](https://trace.ncbi.nlm.nih.gov/Traces/?view=run_browser&acc=SRR21803617&display=analysis ). Note that there are more fields available in BigQuery than on the run analysis page.
+
 ## Reference existing help documentation and ask any questions you might have
 
-https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-table/ 
+Looking at what is available in BigQuery, noting differences between what is available in Taxonomy and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-analysis-table/), do you still have any questions?
 
 ----------------------------------------------------
 # Exercise 4: Review VCF results table and help docs
