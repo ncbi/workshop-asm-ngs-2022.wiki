@@ -1,6 +1,7 @@
 # SRA and Associated Repositories
 ## SRA
-[SRA](https://www.ncbi.nlm.nih.gov/sra) accepts sequence data and the associated quality scores produced by high throughput sequencing technologies. Each SRA record (Run) is linked to 1 BioSample and 1 BioProject. 
+[SRA](https://www.ncbi.nlm.nih.gov/sra) accepts sequence data and the associated quality scores produced by high throughput sequencing technologies. Each SRA record (Run) is linked to 1 BioSample and 1 BioProject.
+ 
 The default file format is known as SRA Normalized, and uses the extension <code>*.sra</code>. The SRAToolkit can be used to extract common file formats such as <code>*.sam</code> and <code>*.fastq</code> from these files. The user submitted files are referred to as source files and use common bioinformatic file format extensions such as <code>*.bam</code> or <code>*.fastq</code>. Lastly, we offer a file type known as SRA Lite, using the extension <code>*.lite</code> which functions like the SRA Normalized format save that it uses a reduced range of quality scores, thus affording savings in file sizes.
 ## Biosample
 A [BioSample](https://www.ncbi.nlm.nih.gov/biosample/) contains descriptive information about the physical biological specimen from which your experimental data are derived. A single BioSample may be linked to many sequence records derived from the same source material.
