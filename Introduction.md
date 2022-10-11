@@ -13,6 +13,7 @@
     * The VCF specification can be found [here](https://samtools.github.io/hts-specs/VCFv4.2.pdf)
 ## Help Documentation
 * General documention on finding and downloading SRA data can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/)
+* Documentation on the SRA TAxonomy Analysis Tool (STAT) can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sra-taxonomy-analysis-tool/#:~:text=The%20NCBI%20SRA%20Taxonomy%20Analysis,reads%20within%20a%20sequencing%20run.)
 * General documentation on SRA cloud resources can be found [here](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud/)
 * GCP BigQuery documentation can be found [here](https://cloud.google.com/bigquery/docs/)
 * Documentation on the SRAToolkit can be found at the associated [GitHub page](https://github.com/ncbi/sra-tools/wiki)
@@ -24,3 +25,4 @@
 * The AWS Open Data Program can be found [here](https://aws.amazon.com/opendata/)
 * Documentation on GCP Public Datasets can be found [here](https://cloud.google.com/bigquery/public-data/)
 * AWS Athena documentation can be found [here](https://docs.aws.amazon.com/athena/index.html)
+* The initial publication on STAT can be found [here](https://pubmed.ncbi.nlm.nih.gov/34544477/)
