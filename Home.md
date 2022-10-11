@@ -16,7 +16,7 @@ Workshop organization
     + Projects
         + [Project A](Project_A): Find SARS-CoV-2 data with paired Illumina and ONT samples, generated using ARTICv3
         + [Project B](Project_B): Find SARS-CoV-2 data with low reference coverage
-        + [Project C](Project_3): Find variant calls that are common between paired Illumina and ONT SARS-CoV-2 records
+        + [Project C](Project_C): Find variant calls that are common between paired Illumina and ONT SARS-CoV-2 records
 - Part 2: NCBI Pathogen Detection
 	+ [Background](pathogen_background.pptx)
 	+ Exercises
