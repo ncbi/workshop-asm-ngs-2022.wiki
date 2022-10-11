@@ -25,7 +25,22 @@
             - [Query 4](Project_A#Query-4)
         - [Step 3](Project_A#Step-3-Grouping-by-collection-date): Grouping by collection date
             - [Query 5](Project_A#Query-5)
-    - [Project B](Project_B)
+    - [Project B](Project_B): Find SARS-CoV-2 data with low reference coverage
+        - [Part 1](Project_B#Part-1-Retrieving-SRA-data): Retrieving SRA data
+            - [Command 1](Project_B#Command-1-Letting-the-SRAToolkit-do-all-the-work): Letting the SRAToolkit do all the work
+            - [Command 2](Project_B#Command-2-Using-SRAToolkit's-SDL-function-to-locate-the-data-and-then-retrieve-it-yourself): Using SRAToolkit's SDL function to locate the data and then retrieve it yourself
+            - [Command 3](Project_B#Command-3-Then-we-download-a-file-and-extract-the-fastq-from-one-of-those-locations.): Then we download a file and extract the fastq from one of those locations.
+        - [Part 2](Project_B#Part-2-Retrieving-a-reference-genome-sequence): Retrieving a reference genome sequence
+            - [Command 4](Project_B#Command-4-To-retrieve-the-reference-genome-as-a-fasta,-we-can-use-edirect.): To retrieve the reference genome as a fasta, we can use edirect.
+        - [Part 3](Project_B#Part-3-Writing-bash-scripts-to-calculate-and-plot-reference-genome-coverage): Writing bash scripts to calculate and plot reference genome coverage
+            - [Part 3a](Project_B#Part-3a-A-bash-script-to-calculate-reference-coverage,-using-minimap2-and-samtools.): A bash script to calculate reference coverage, using minimap2 and samtools.
+                - [Command 5](Project_B#Command-5-First-create-a-file-for-the-coverage-calculation-script): First create a file for the coverage calculation script
+                - [Command 6](Project_B#Command-6-Then-create-a-script-to-calculate-coverage-and-the-file-(ctrl+:,-then-x)): Then create a script to calculate coverage and save the file (ctrl+:, then x)
+            - [Part 3b](Project_B#Part-3b-Create-a-Coverage-Plot-script.): Create a Coverage Plot script.
+                - [Command 7](Project_B#Command-7-Create-a-file-for-the-coverage-plot-script.): Create a file for the coverage plot script.
+                - [Command 8](Project_B#Command-8-And-create-the-script-using-gnuplot-and-save-it): And create the script using gnuplot and save it
+        - [Part 4](Project_B#Part-4-Analyzing-your-SRA-records): Analyzing your SRA records
+            - [Command 9](Project_B#Command 9-Now-analyze-the-two-SRA-records): Now analyze the two SRA records
     - Project C
 - Part 2: NCBI Pathogen Detection
     - [Project 1](Project-1)
