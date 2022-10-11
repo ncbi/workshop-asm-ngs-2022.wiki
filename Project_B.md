@@ -1,50 +1,45 @@
 # Project B: Find SARS-CoV-2 data with low reference coverage
-1. Retrieving SRA data
+## Part 1:Retrieving SRA data
 
-    There is more than one way to retrieve SRA data, and depending on needs you may want to use one of the methods below.
+There is more than one way to retrieve SRA data, and depending on needs you may want to use one of the methods below.
 
-    1. Letting the SRAToolkit do all the work
+### Command 1: Letting the SRAToolkit do all the work
 
         By default, if you provide the toolkit an accession, it will find the "closest" copy of the record to you and retrieve it.
 
-        ```
         fasterq-dump --split-3 --fasta --seq-defline '>$ac.$si_$ri' -f SRR12379805
-        ```
 
-    2. Using SRAToolkit's SDL function to locate the data and then retrieve it yourself
+### Command 2: Using SRAToolkit's SDL function to locate the data and then retrieve it yourself
 
-        First we will find all the places the data exists.
+First we will find all the places the data exists.
 
-        ```
+
         wget -q "https://locate.ncbi.nlm.nih.gov/sdl/2/retrieve?acc=SRR15515762&accept-alternate-locations=yes" -O - | jq -r '.result[].files[].locations[] | [.service, .region, .link] | @tsv' | column -t
-        ```
 
-        Then we download a file and extract the fastq from one of those locations.
 
-        ```
+### Command 3: Then we download a file and extract the fastq from one of those locations.
+
+
         wget https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR15515762/SRR15515762 -O SRR15515762
         fasterq-dump --split-3 --fasta --seq-defline '>$ac.$si_$ri' -f ./SRR15515762
-        ```
 
-2. Retrieving a reference genome sequence
+
+## Part 2: Retrieving a reference genome sequence
     
-    To retrieve the reference genome as a fasta, we can use edirect.
+### Command 4: To retrieve the reference genome as a fasta, we can use edirect.
 
-    ```
     efetch -id NC_045512 -db nuccore -format fasta >  NC_045512.2.fa
-    ```
 
-3. Writing bash scripts to calculate and plot reference genome coverage
+## Part 3: Writing bash scripts to calculate and plot reference genome coverage
 
-    1. A bash script to calculate reference coverage, using minimap2 and samtools.
+### Part 3a: A bash script to calculate reference coverage, using minimap2 and samtools.
 
-        First create a file for the coverage calculation script
-        ```
+#### Command 5: First create a file for the coverage calculation script
+
         vim illumina.sh
-        ```
 
-        Then create a script to calculate coverage and save the file (ctrl+:, then x)
-        ```
+#### Command 6: Then create a script to calculate coverage and save the file (ctrl+:, then x)
+
         #!/bin/bash -eu
         acc=$1
         ref=$(realpath $2)
@@ -52,15 +47,14 @@
         fastas=$@
         minimap2 -a -x sr $ref $fastas 2>minimap2.log | samtools view -Sb - | samtools sort - > $acc.bam
         samtools depth $acc.bam > $acc.depth
-        ```
 
-        Then create a file for the coverage plot script.
-        ```
+### Part 3b: Create a Coverage Plot script.
+#### Command 7: Create a file for the coverage plot script.
+        
         vim cov_plot.sh
-        ```
 
-        And create the script using gnuplot and save it
-        ```
+#### Command 8: And create the script using gnuplot and save it
+
         #!/bin/bash -eu
         depth=$1
         width=79
@@ -85,13 +79,11 @@
         )
         gnuplot -p -e "$VAR"; # 2>/dev/null
         rm $tmp $ext
-        ```
 
-4. Analyzing your SRA records
+## Part 4: Analyzing your SRA records
 
-    Now analyze the two SRA records? Does the coverage look good for both, should we exclude some records from downstream analysis due to low coverage?
+### Command 9: Now analyze the two SRA records
+Does the coverage look good for both, should we exclude some records from downstream analysis due to low coverage?
 
-    ```
     ./illumina.sh SRR12379805 NC_045512.2.fa SRR12379805_*.fasta
     ./cov_plot.sh SRR12379805.depth
-    ```
