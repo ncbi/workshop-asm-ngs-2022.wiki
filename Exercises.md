@@ -28,16 +28,30 @@ Compare what you see in the BigQuery table, to what is exailable in run selector
 
 ## Reference existing help documentation and ask any questions you might have
 
-Looking at what is available in BigQuery, noting differences between what is available in run selector and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery/), do you still have any questions?
+Looking at what is available in BigQuery, noting differences between what is available in run selector and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-metadata-table/), do you still have any questions?
 
 ----------------------------------------------------
 # Exercise 2: Review taxonomy table and help docs
-## Intro to breadth first indexing
+
+## Intro to nested interval indexing
+
+For reference, see [Tropashko, 2004](https://arxiv.org/abs/cs/0402051). Briefly, for tree-like heirarchical structures, each node in the tree can be encode as a tuple, T1: (a, b), such that a < b. If we ensure that each child tuple, T2: (c, d), falls within the range of T1, such that a<=c<b and a<=d<b; we can use these indices to quickly and easily identify all nodes above and below a given node.
+
 ## Inspect table schema, details, and preview
-Click the triangle ‘expand node’ next to the pinned ‘nih-sra-datastore’ entry in the left-hand Explorer panel to see the contents of the project. Then click the triangle ‘expand node’ next to the ‘sra_tax_analysis_tool’ entry to reveal the constituent tables. Click on the taxonomy table to open it in the main window. You may then click on the ‘Schema’, ‘Details’, and ‘Preview’ tabs to further explore the contents of the table. The Schema tab gives information about the name of each field in the table and how that field is encoded (timestamp, string, integer, etc.). The Details tab provides information about the data underlying the table, such as the last time it was updated and how many rows the table contains. Finally, the Preview tab shows the first few rows of the table so you can get a firsthand understanding of the organization and contents of the table.
+
+Click the triangle ‘expand node’ next to the pinned ‘nih-sra-datastore’ entry in the left-hand Explorer panel to see the contents of the project. Then click the triangle ‘expand node’ next to the ‘sra_tax_analysis_tool’ entry to reveal the constituent tables. Click on the taxonomy table to open it in the main window. 
+
+![bq_tax_schema](https://user-images.githubusercontent.com/33350988/195206582-8da58eb9-5ed2-4e8e-8cbf-d47a6052b11b.PNG)
+
+You may then click on the ‘Schema’, ‘Details’, and ‘Preview’ tabs to further explore the contents of the table. The Schema tab gives information about the name of each field in the table and how that field is encoded (timestamp, string, integer, etc.). The Details tab provides information about the data underlying the table, such as the last time it was updated and how many rows the table contains. Finally, the Preview tab shows the first few rows of the table so you can get a firsthand understanding of the organization and contents of the table.
+
 ## Compare BigQuery table contents to the taxonomy web page
+
+Compare what you see in the BigQuery table, to what is available in [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). Note that there is more information available on the website than in BigQuery.
+
 ## Reference existing help documentation and ask any questions you might have
-https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-metadata-table/
+
+Looking at what is available in BigQuery, noting differences between what is available in Taxonomy and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-table/), do you still have any questions?
 
 ----------------------------------------------------
 # Exercise 3: Review STAT results table and help docs
