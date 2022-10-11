@@ -39,7 +39,7 @@ First we will find all the places the data exists.
 
 #### Command 6: Then copy and paste the following code into the file
 
-Press <code>i</code> to begin editing the file, then <code>esc</code>, then <code>ctrl+:</code>, then <code>x</code>
+Press <code>i</code> to begin editing the file, then, after pasting the code, <code>esc</code>, then <code>ctrl+:</code>, then <code>x</code> to save and exit vim.
 
         #!/bin/bash -eu
         acc=$1
@@ -59,7 +59,7 @@ Then enter <code>chmod u+x illumina.sh</code>
 
 #### Command 8: Then copy and paste the following code into the file
 
-Press <code>i</code> to begin editing the file, then <code>esc</code>, then <code>ctrl+:</code>, then <code>x</code>
+Press <code>i</code> to begin editing the file, then, after pasting the code, <code>esc</code>, then <code>ctrl+:</code>, then <code>x</code> to save and exit vim.
 
         #!/bin/bash -eu
         depth=$1
