@@ -40,7 +40,7 @@
                 - [Command 7](Project_B#Command-7-Create-a-file-for-the-coverage-plot-script.): Create a file for the coverage plot script.
                 - [Command 8](Project_B#Command-8-And-create-the-script-using-gnuplot-and-save-it): And create the script using gnuplot and save it
         - [Part 4](Project_B#Part-4-Analyzing-your-SRA-records): Analyzing your SRA records
-            - [Command 9](Project_B#Command 9-Now-analyze-the-two-SRA-records): Now analyze the two SRA records
+            - [Command 9](Project_B#Command-9-Now-analyze-the-two-SRA-records): Now analyze the two SRA records
     - Project C
 - Part 2: NCBI Pathogen Detection
     - [Project 1](Project-1)
