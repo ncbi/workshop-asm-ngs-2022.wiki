@@ -4,8 +4,7 @@
 There is more than one way to retrieve SRA data, and depending on needs you may want to use one of the methods below.
 
 ### Command 1: Letting the SRAToolkit do all the work
-
-        By default, if you provide the toolkit an accession, it will find the "closest" copy of the record to you and retrieve it.
+By default, if you provide the toolkit an accession, it will find the "closest" copy of the record to you and retrieve it.
 
         fasterq-dump --split-3 --fasta --seq-defline '>$ac.$si_$ri' -f SRR12379805
 
