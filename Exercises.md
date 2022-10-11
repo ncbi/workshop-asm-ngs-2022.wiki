@@ -22,7 +22,7 @@ The SRA Run Selector allows users to search for SRA records via accession of Stu
 
 Some metadata fields can be used as filters to limit your output to a subset of the full query result and once filtering and selection of your Runs of interest is complete, the dataset can be downloaded as a list of Run accessions or a table of Runs including the metadata fields. Note that this BigQuery table includes information from the SRA record as well as associated BioSample and Bioproject Records. 
 
-Compare what you see in the BigQuery table, to what is exailable in run selector, such as for [PRJNA839090](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA839090&f=ww_sample_matrix_sam_s%3An%3Apost%2520grit%2520removal%3Ac&o=acc_s%3Aa).
+Compare what you see in the BigQuery table, to what is exailable in run selector, such as for [PRJNA839090](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA839090&f=ww_sample_matrix_sam_s%3An%3Apost%2520grit%2520removal%3Ac&o=acc_s%3Aa). Note that there are more fields available in BigQuery than in run selector.
 
 ![run_selector](https://user-images.githubusercontent.com/33350988/195166432-99975a2a-1bc4-4058-945f-60a66777a5aa.PNG)
 
