@@ -3,6 +3,7 @@
 ## Add nih-sra-datastore to your datasets
 
 You will want to pin the SRA dataset to your BigQuery Console to make it easier to access and explore the available metadata. Click the “Add Data” button on the upper left side of the screen, in the Explorer panel.
+
 Next, select “Pin a project by name”, paste “nih-sra-datastore” into the Project name box and click Pin. It will now appear on the left side of the 	page in the Explorer panel.
 
 ## Inspect table schema, details, and preview
@@ -13,10 +14,15 @@ You may then click on the ‘Schema’, ‘Details’, and ‘Preview’ tabs to
 
 ## Compare BigQuery table contents to run selector
 
-The SRA Run Selector allows users to search for SRA records via accession of Studies, Samples, Experiments, or Runs. Multiple query terms can be included by using a comma separated list of accessions. The requested records are displayed in a table format with 1 Run per row. Information common to all records in the query is displayed at the top under the 'Common Fields' section, while remaining metadata fields that vary between runs are included in the table underneath. Some metadata fields can be used as filters to limit your output to a subset of the full query result and once filtering and selection of your Runs of interest is complete, the dataset can be downloaded as a list of Run accessions or a table of Runs including the metadata fields. Note that this BigQuery table includes information from the SRA record as well as associated BioSample and Bioproject Records. Compare what you see in the BigQuery table, to what is exailable in run selector, such as for [PRJNA839090](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA839090&f=ww_sample_matrix_sam_s%3An%3Apost%2520grit%2520removal%3Ac&o=acc_s%3Aa).
+The SRA Run Selector allows users to search for SRA records via accession of Studies, Samples, Experiments, or Runs. Multiple query terms can be included by using a comma separated list of accessions. The requested records are displayed in a table format with 1 Run per row. Information common to all records in the query is displayed at the top under the 'Common Fields' section, while remaining metadata fields that vary between runs are included in the table underneath. 
+
+Some metadata fields can be used as filters to limit your output to a subset of the full query result and once filtering and selection of your Runs of interest is complete, the dataset can be downloaded as a list of Run accessions or a table of Runs including the metadata fields. Note that this BigQuery table includes information from the SRA record as well as associated BioSample and Bioproject Records. 
+
+Compare what you see in the BigQuery table, to what is exailable in run selector, such as for [PRJNA839090](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA839090&f=ww_sample_matrix_sam_s%3An%3Apost%2520grit%2520removal%3Ac&o=acc_s%3Aa).
 
 ## Reference existing help documentation and ask any questions you might have
-Looking at what is available in BigQuery, noting differences between what is available in run selector, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery/), do you still have any questions?
+
+Looking at what is available in BigQuery, noting differences between what is available in run selector and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery/), do you still have any questions?
 
 ----------------------------------------------------
 # Exercise 2: Review taxonomy table and help docs
