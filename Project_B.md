@@ -1,4 +1,4 @@
-# Project 2: Find SARS2 data with low reference coverage
+# Project B: Find SARS2 data with low reference coverage
 1. Retrieving SRA data
 
     There is more than one way to retrieve SRA data, and depending on needs you may want to use one of the methods below.
