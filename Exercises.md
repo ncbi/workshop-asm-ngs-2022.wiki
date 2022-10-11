@@ -8,6 +8,7 @@ Click the triangle ‘expand node’ next to the pinned ‘nih-sra-datastore’ 
 The SRA Run Selector allows users to search for SRA records via accession of Studies, Samples, Experiments, or Runs. Multiple query terms can be included by using a comma separated list of accessions. The requested records are displayed in a table format with 1 Run per row. Information common to all records in the query is displayed at the top under the 'Common Fields' section, while remaining metadata fields that vary between runs are included in the table underneath. Some metadata fields can be used as filters to limit your output to a subset of the full query result and once filtering and selection of your Runs of interest is complete, the dataset can be downloaded as a list of Run accessions or a table of Runs including the metadata fields. Note that this BigQuery table includes information from the SRA record as well as associated BioSample and Bioproject Records.
 ## Reference existing help documentation and ask any questions you might have
 https://www.ncbi.nlm.nih.gov/sra/docs/sra-bigquery/
+
 ----------------------------------------------------
 # Exercise 2: Review taxonomy table and help docs
 ## Intro to breadth first indexing
@@ -16,6 +17,7 @@ Click the triangle ‘expand node’ next to the pinned ‘nih-sra-datastore’ 
 ## Compare BigQuery table contents to the taxonomy web page
 ## Reference existing help documentation and ask any questions you might have
 https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-metadata-table/
+
 ----------------------------------------------------
 # Exercise 3: Review STAT results table and help docs
 ## Inspect table schema, details, and preview 
@@ -23,6 +25,7 @@ Click the triangle ‘expand node’ next to the pinned ‘nih-sra-datastore’ 
 ## Compare BigQuery table contents to the run analysis web page 
 ## Reference existing help documentation and ask any questions you might have
 https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-table/ 
+
 ----------------------------------------------------
 # Exercise 4: Review VCF results table and help docs
 ## Inspect table schema, details, and preview 
