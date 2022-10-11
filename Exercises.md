@@ -49,6 +49,10 @@ You may then click on the ‘Schema’, ‘Details’, and ‘Preview’ tabs to
 
 Compare what you see in the BigQuery table, to what is available in [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi). Note that there is more information available on the website than in BigQuery.
 
+![taxonomy1](https://user-images.githubusercontent.com/33350988/195207469-75721fd2-27d9-46ae-ae34-3760dc06d980.PNG)
+
+![taxonomy2](https://user-images.githubusercontent.com/33350988/195207493-83072f6f-4a4c-494b-987f-4c5c5072653c.PNG)
+
 ## Reference existing help documentation and ask any questions you might have
 
 Looking at what is available in BigQuery, noting differences between what is available in Taxonomy and in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-taxonomy-table/), do you still have any questions?
