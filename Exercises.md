@@ -4,11 +4,15 @@
 
 You will want to pin the SRA dataset to your BigQuery Console to make it easier to access and explore the available metadata. Click the “Add Data” button on the upper left side of the screen, in the Explorer panel.
 
+![bigquery-pin](https://user-images.githubusercontent.com/33350988/195165914-3437fd5a-565f-4861-9d75-3c5aa330d19a.PNG)
+
 Next, select “Pin a project by name”, paste “nih-sra-datastore” into the Project name box and click Pin. It will now appear on the left side of the 	page in the Explorer panel.
 
 ## Inspect table schema, details, and preview
 
 Click the triangle ‘expand node’ next to the pinned ‘nih-sra-datastore’ entry in the left-hand Explorer panel to see the contents of the project. Then click the triangle ‘expand node’ next to the ‘sra’ entry to reveal the metadata table. Click on the metadata table to open it in the main window. 
+
+![bq_metadata_details](https://user-images.githubusercontent.com/33350988/195166377-f680179b-397e-4212-8aaa-e43ef1ec22fb.PNG)
 
 You may then click on the ‘Schema’, ‘Details’, and ‘Preview’ tabs to further explore the contents of the table. The Schema tab gives information about the name of each field in the table and how that field is encoded (timestamp, string, integer, etc.). The Details tab provides information about the data underlying the table, such as the last time it was updated and how many rows the table contains. Finally, the Preview tab shows the first few rows of the table so you can get a firsthand understanding of the organization and contents of the table.
 
@@ -19,6 +23,8 @@ The SRA Run Selector allows users to search for SRA records via accession of Stu
 Some metadata fields can be used as filters to limit your output to a subset of the full query result and once filtering and selection of your Runs of interest is complete, the dataset can be downloaded as a list of Run accessions or a table of Runs including the metadata fields. Note that this BigQuery table includes information from the SRA record as well as associated BioSample and Bioproject Records. 
 
 Compare what you see in the BigQuery table, to what is exailable in run selector, such as for [PRJNA839090](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA839090&f=ww_sample_matrix_sam_s%3An%3Apost%2520grit%2520removal%3Ac&o=acc_s%3Aa).
+
+![run_selector](https://user-images.githubusercontent.com/33350988/195166432-99975a2a-1bc4-4058-945f-60a66777a5aa.PNG)
 
 ## Reference existing help documentation and ask any questions you might have
 
