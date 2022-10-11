@@ -1,5 +1,5 @@
 # Project B: Find SARS-CoV-2 data with low reference coverage
-## Part 1:Retrieving SRA data
+## Part 1: Retrieving SRA data
 
 There is more than one way to retrieve SRA data, and depending on needs you may want to use one of the methods below.
 
