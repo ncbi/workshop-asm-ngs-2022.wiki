@@ -6,7 +6,7 @@ Project 2: Generate tree of KPC alleles to examine evolution of size variants
 
 blaKPC genes are beta-lactamases that can hydrolize cabapenems, which are
 last-line beta-lactam drugs. Though very closely related there are functional
-differences in substrate specificity and inhibitor resistance.
+differences in substrate specificity and avibactam resistance.
 
 ![KPC structure/function](kpc_structure.png)
 
@@ -116,7 +116,7 @@ Elapsed time: 39.329 seconds
 
 ## Step 5: Visualize the tree in iTOL
 
-We're using the web-based software [iTOL](https://itol.embl.de/) for this exercise, an alternative to using iTOL to visualize the tree is NCBI's desktop GUI software [Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/).
+We're using the web-based software [iTOL](https://itol.embl.de/) for this exercise, an alternative to using iTOL to visualize the tree is NCBI's desktop GUI software [Genome Workbench](https://www.ncbi.nlm.nih.gov/tools/gbench/manual1/).
 
 ### Step 5a: Copy and paste into iTOL
 
