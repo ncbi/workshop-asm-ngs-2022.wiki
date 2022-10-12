@@ -22,7 +22,7 @@ The SRA Run Selector allows users to search for SRA records via accession of Stu
 
 Some metadata fields can be used as filters to limit your output to a subset of the full query result and once filtering and selection of your Runs of interest is complete, the dataset can be downloaded as a list of Run accessions or a table of Runs including the metadata fields. Note that this BigQuery table includes information from the SRA record as well as associated BioSample and Bioproject Records. 
 
-Compare what you see in the BigQuery table, to what is exailable in run selector, such as for [PRJNA839090](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA839090&f=ww_sample_matrix_sam_s%3An%3Apost%2520grit%2520removal%3Ac&o=acc_s%3Aa). Note that there are more fields available in BigQuery than in run selector.
+Compare what you see in the BigQuery table to what is available in run selector, such as for [PRJNA839090](https://trace.ncbi.nlm.nih.gov/Traces/study/?acc=PRJNA839090&f=ww_sample_matrix_sam_s%3An%3Apost%2520grit%2520removal%3Ac&o=acc_s%3Aa). Note that there are more fields available in BigQuery than in run selector.
 
 ![run_selector](https://user-images.githubusercontent.com/33350988/195166432-99975a2a-1bc4-4058-945f-60a66777a5aa.PNG)
 
@@ -35,7 +35,7 @@ Looking at what is available in BigQuery, noting differences between what is ava
 
 ## Intro to nested interval indexing
 
-For reference, see [Tropashko, 2004](https://arxiv.org/abs/cs/0402051). Briefly, for tree-like heirarchical structures, each node in the tree can be encode as a tuple, T1: (a, b), such that a < b. If we ensure that each child tuple, T2: (c, d), falls within the range of T1, such that a<=c<b and a<=d<b; we can use these indices to quickly and easily identify all nodes above and below a given node.
+For reference, see [Tropashko, 2004](https://arxiv.org/abs/cs/0402051). Briefly, for tree-like hierarchical structures, each node in the tree can be encode as a tuple, T1: (a, b), such that a < b. If we ensure that each child tuple, T2: (c, d), falls within the range of T1, such that a<=c<b and a<=d<b; we can use these indices to quickly and easily identify all nodes above and below a given node.
 
 ## Inspect table schema, details, and preview
 
