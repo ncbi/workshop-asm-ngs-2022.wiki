@@ -1,4 +1,4 @@
-# Project A: Find variant calls that are common between paired Illumina and ONT SARS-CoV-2 records
+# Project C: Find variant calls that are common between paired Illumina and ONT SARS-CoV-2 records
 
 ## Step 1: Different approaches to filtering by mutation
 
