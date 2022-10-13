@@ -2,11 +2,11 @@
 
 ## Step 1: Different approaches to filtering by mutation
 
-TEXT
+Before  constructing the exact query we need, it is worth taking a minute to look at a couple approaches to using the variant call results to identify runs of potential interest.
 
 ### Query 1: Filtering by genomic position in nucleotide space 
 
-TEXT
+First we look at how to filter to runs with mutations within some range of genomic coordinates on the reference sequence, [NC_045512](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
 
         select * 
         from `bigquery-public-data`.nih_sequence_read.annotated_variations
@@ -14,7 +14,7 @@ TEXT
 
 ### Query 2: Filtering by mutation types
 
-TEXT
+We may also want to filter based on the type of mutation detected.
 
         select * 
         from `bigquery-public-data`.nih_sequence_read.annotated_variations
@@ -22,7 +22,7 @@ TEXT
 
 ### Query 3: Filtering by associated protein
 
-TEXT
+Alternatively, we may want to find runs with mutations within a given protein's coding region.
 
         select * 
         from `bigquery-public-data`.nih_sequence_read.annotated_variations
@@ -30,7 +30,7 @@ TEXT
 
 ### Query 4: Filtering by read support
 
-TEXT
+Finally, we may want to filter to only runs with mutations which have some particular amount of read support.
 
         select * 
         from `bigquery-public-data`.nih_sequence_read.annotated_variations
@@ -38,11 +38,11 @@ TEXT
 
 ## Step 2: Combine what's been learned in Projects A, B and C thus far
 
-TEXT
+Next we will combined what we learned in Project A to identify a subset of records which are paired Illumina-ONT SARS-CoV-2 records with what we learned in Project B about how to identify records with low reference genome coverage. We will then combine that with variant call results to see how variant calls compare across the two platforms.
 
 ### Query 5: Putting it all together
 
-TEXT
+Note the use of multiple CTEs and the use of table joins. The first couple CTEs should look familiar as they are based on queries from Project A. The large list of accessions are accessions identified as either belonging to Biosamples where ARTICv3 was not indicated on runs for each platform or where runs from both platforms did not have at least 90% of the reference genome covered with at least a depth of 10.
 
     with pairs as (  
         select *   
@@ -75,13 +75,15 @@ TEXT
     from paired_vars 
     group by paired_vars.platforms 
 
+How might you go about generating the accession list yourself?
+
 ## Step 3: Describe our resulting dataset
 
-TEXT
+Now that we have our results, we might want to see if we can make some sense of it before doing deeper investigations.
 
 ## Query 6: Finding average read support per group
 
-TEXT
+Here we will slightly modify the prior query to look at overall depth, alternate allele depth, and alternate allele frequency for variants found in each group to see if that can help explain the results.
 
     with pairs as (  
         select *   
@@ -120,3 +122,5 @@ TEXT
     ) using(biosample) 
     group by paired_vars.platforms 
     order by runs desc 
+
+What else might you look at to make sense of the results? Can you do any of those investigations with data NCBI provide in BigQuery?
