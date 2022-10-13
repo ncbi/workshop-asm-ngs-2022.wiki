@@ -83,8 +83,20 @@ Looking at what is available in BigQuery, noting differences between what is ava
 ----------------------------------------------------
 # Exercise 4: Review VCF results table and help docs
 
+## Find nih-sequence-read in the bigquery-open-data dataset
+
+As done previously, you will want to pin the the bigquery-open-data dataset to your BigQuery Console to make it easier to access and explore the available metadata. Click the “Add Data” button on the upper left side of the screen, in the Explorer panel, select “Pin a project by name”, paste “bigquery-open-data” into the Project name box and click Pin. It will now appear on the left side of the page in the Explorer panel. Scroll until you find the "nih-sequence-read."
+
+![variations](https://user-images.githubusercontent.com/33350988/195727118-2d695dc4-dbe0-4220-9db3-e319c47e2a5b.PNG)
+
 ## Inspect table schema, details, and preview 
+
+Click the triangle ‘expand node’ next to the ‘sra’ entry to reveal the metadata table. Click on the metadata table to open it in the main window. 
+
+![variations_schema](https://user-images.githubusercontent.com/33350988/195727583-1b60402b-9a17-4211-ba69-38c63ffb762d.PNG)
+
+You may then click on the ‘Schema’, ‘Details’, and ‘Preview’ tabs to further explore the contents of the table. The Schema tab gives information about the name of each field in the table and how that field is encoded (timestamp, string, integer, etc.). The Details tab provides information about the data underlying the table, such as the last time it was updated and how many rows the table contains. Finally, the Preview tab shows the first few rows of the table so you can get a firsthand understanding of the organization and contents of the table.
 
 ## Reference existing help documentation and ask any questions you might have
 
-https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-annotated-variations-table/ 
+Looking at what is available in BigQuery, and referencing our [help documentation](https://www.ncbi.nlm.nih.gov/sra/docs/sra-cloud-based-annotated-variations-table/), do you still have any questions?
