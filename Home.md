@@ -18,7 +18,7 @@ Workshop organization
         + [Project B](Project_B): Find SARS-CoV-2 data with low reference coverage
         + [Project C](Project_C): Find variant calls that are common between paired Illumina and ONT SARS-CoV-2 records
 - Part 2: NCBI Pathogen Detection
-	+ [Background](pathogen_background.pptx)
+	+ [Background](Pathogen-Background)
 	+ Exercises
 		+ [Project 1:](Project-1) Use BigQuery to search MicroBIGG-E and Isolates data
         + [Project 2:](Project-2) Build a phylogeny of reference blaKPC alleles
