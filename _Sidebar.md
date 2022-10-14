@@ -41,7 +41,16 @@
                 - [Command 8](Project_B#Command-8-Then-copy-and-paste-the-following-code-into-the-file): Then copy and paste the following code into the file
         - [Part 4](Project_B#Part-4-Analyzing-your-SRA-records): Analyzing your SRA records
             - [Command 9](Project_B#Command-9-Now-analyze-the-two-SRA-records): Now analyze the two SRA records
-    - Project C
+    - [Project C](Project_C): Find variant calls that are common between paired Illumina and ONT SARS-CoV-2 records
+        - [Step 1](Project_C#Step-1-Different-approaches-to-filtering-by-mutation): Different approaches to filtering by mutation
+            - [Query 1](Project_C#Query-1-Filtering-by-genomic-position-in-nucleotide-space): Filtering by genomic position in nucleotide space
+            - [Query 2](Project_C#Query-2-Filtering-by-mutation-types): Filtering by mutation types
+            - [Query 3](Project_C#Query-3-Filtering-by-associated-protein): Filtering by associated protein
+            - [Query 4](Project_C#Query-4-Filtering-by-read-support): Filtering by read support
+        - [Step 2](Project_C#Step-2-Combine-what's-been-learned-in-Projects-A,-B-and-C-thus-far): Combine what's been learned in Projects A, B and C thus far
+            - [Query 5](Project_C#Query-5-Putting-it-all-together): Putting it all together
+        - [Step 3](Project_C#Step-3-Describe-our-resulting-dataset): Describe our resulting dataset
+            - [Query 6](Project_C#Query-6-Finding-average-read-support-per-group): Finding average read support per group
 - Part 2: NCBI Pathogen Detection
     - [Project 1](Project-1)
         - [Introduction](Project-1#introduction)

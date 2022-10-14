@@ -32,4 +32,3 @@ Workshop goals
 - Demonstrate using `gsutil` to download MicroBIGG-E contig sequences from cloud storage buckets
 - Demonstrate the use of seqkit to perform some common operations on FASTA files
 - Show how to slice out coding sequences from contig sequences and perform simple selection analysis on genes in MicroBIGG-E
-
