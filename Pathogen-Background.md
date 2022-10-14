@@ -22,11 +22,16 @@ Cloud with an emphasis on the antimicrobial resistance data.
 ## Learning Objectives
 
 - Demonstrate use of BigQuery in the Google Cloud Console and commandline `bq` 
-- Show how BigQuery can be used to do analysis of microbigge, isolates, and isolate_exceptions tables and how they relate to the web interface
-- Demonstrate downloading sequences and phylogenetic analysis from the Reference Gene Catalog and visualization using iTOL
-- Demonstrate using `gsutil` to download MicroBIGG-E contig sequences from cloud storage buckets
-- Demonstrate the use of seqkit to perform some common operations on FASTA files
-- Show how to slice out coding sequences from contig sequences and perform simple selection analysis on genes in MicroBIGG-E
+- Show how BigQuery can be used to do analysis of microbigge, isolates, and
+  isolate_exceptions tables and how they relate to the web interface
+- Demonstrate downloading sequences and phylogenetic analysis from the
+  Reference Gene Catalog and visualization using iTOL
+- Demonstrate using `gsutil` to download MicroBIGG-E contig sequences from
+  cloud storage buckets
+- Demonstrate the use of seqkit to perform some common operations on FASTA
+  files
+- Show how to slice out coding sequences from contig sequences and perform
+  simple selection analysis on genes in MicroBIGG-E
 
 ## Help documentation
 
@@ -40,4 +45,4 @@ Cloud with an emphasis on the antimicrobial resistance data.
 
 ## Background for workshop
 
-[Background PPT](https://raw.githubusercontent.com/wiki/ncbi/workshop-asm-ngs-2022/pathogen_background.pptx)
+[Background PPT](pathogen_background.pptx "background powerpoint")
