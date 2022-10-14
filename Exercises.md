@@ -85,7 +85,7 @@ Looking at what is available in BigQuery, noting differences between what is ava
 
 ## Find nih-sequence-read in the bigquery-open-data dataset
 
-As done previously, you will want to pin the the bigquery-open-data dataset to your BigQuery Console to make it easier to access and explore the available metadata. Click the “Add Data” button on the upper left side of the screen, in the Explorer panel, select “Pin a project by name”, paste “bigquery-open-data” into the Project name box and click Pin. It will now appear on the left side of the page in the Explorer panel. Scroll until you find the "nih-sequence-read."
+As done previously, you will want to pin the the bigquery-public-data dataset to your BigQuery Console to make it easier to access and explore the available metadata. Click the “Add Data” button on the upper left side of the screen, in the Explorer panel, select “Pin a project by name”, paste “bigquery-public-data” into the Project name box and click Pin. It will now appear on the left side of the page in the Explorer panel. Scroll until you find the "nih-sequence-read."
 
 ![variations](https://user-images.githubusercontent.com/33350988/195727118-2d695dc4-dbe0-4220-9db3-e319c47e2a5b.PNG)
 
