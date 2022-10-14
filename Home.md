@@ -39,7 +39,7 @@ Workshop goals
   simple selection analysis on genes in MicroBIGG-E
 
 
-Further practice opportunity
+Don't have a cloud account?
 -----------------------------
 NIH Science and Technology Research Infrastructure for Discovery,
 Experimentation, and Sustainability (STRIDES) Initiative has launched a new NIH
@@ -52,4 +52,5 @@ months. Learn more via this link- <https://cloud.nih.gov/resources/cloudlab/>
 
 Has this been useful?
 -----------------------
-Please let us know at suggest@ncbi.nlm.nih.gov if this has been useful and if you're using any of these resources in your work. 
+
+Please let us know at suggest@ncbi.nlm.nih.gov if this has been useful and if you're using any of these resources in your work and especially if you use these resources in your publications.
