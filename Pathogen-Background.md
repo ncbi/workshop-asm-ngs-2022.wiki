@@ -45,4 +45,4 @@ Cloud with an emphasis on the antimicrobial resistance data.
 
 ## Background for workshop
 
-[Background PPT](pathogen_background.pptx "background powerpoint")
+[Background PowerPoint](pathogen_background.pptx "background powerpoint")
