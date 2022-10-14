@@ -41,8 +41,8 @@ Workshop goals
 
 Don't have a cloud account?
 -----------------------------
-NIH Science and Technology Research Infrastructure for Discovery,
-Experimentation, and Sustainability (STRIDES) Initiative has launched a new NIH
+NIH [Science and Technology Research Infrastructure for Discovery,
+Experimentation, and Sustainability (STRIDES) Initiative](https://datascience.nih.gov/strides) has launched a new NIH
 Cloud Lab program that lets you experiment with using cloud for your research.
 You can request a GCP or AWS account, and will receive $500 and three months,
 in addition to access to biomedical tutorials that walk you through common
