@@ -49,3 +49,7 @@ in addition to access to biomedical tutorials that walk you through common
 cloud-based research use cases. This is available to intramural researchers
 currently but expect it to be ready for extramural researchers in the coming
 months. Learn more via this link- <https://cloud.nih.gov/resources/cloudlab/>
+
+Has this been useful?
+-----------------------
+Please let us know at suggest@ncbi.nlm.nih.gov if this has been useful and if you're using any of these resources in your work. 
