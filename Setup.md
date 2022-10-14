@@ -125,5 +125,3 @@ source ~/.bashrc
 
 ## Your setup should be done 
 
-Continue to [[Project 1]]
-

@@ -220,6 +220,8 @@ ORDER BY
 
 #### Query 11: Find all clusters where >75% have a blaKPC
 
+This is the first query where we're using a JOIN, and it does something that couldn't be done with the web interface. 
+
 ```sql
 SELECT kpc_count.erd_group, round(kpc_count.num / erd_size.num * 100) as pct_with_kpc, 
     erd_size.num as snp_cluster_size, kpc_count.scientific_name
@@ -248,11 +250,13 @@ ORDER BY
 
 #### Query 12: Join with the MicroBIGG-E table to find isolates that are carbapenem resistant but don't have a known carbapenem resistance gene or allele
 
+Here we join across two tables `isolates` and `microbigge` to take advantage of the unique data they have in each. This is also something that could not be done using the web interface alone.
+
 ```sql
 SELECT isolates.target_acc,
   ARRAY(select AS STRUCT antibiotic, phenotype from UNNEST(AST_phenotypes) WHERE  antibiotic LIKE "%penem") AST
 FROM `ncbi-pathogen-detect.pdbrowser.isolates` isolates
-LEFT JOIN `ncbi-pathogen-detect.pdbrowser.microbigge` microbigge
+JOIN `ncbi-pathogen-detect.pdbrowser.microbigge` microbigge
   ON isolates.target_acc = microbigge.target_acc
   AND microbigge.subclass = 'CARBAPENEM' -- Only carbapenem genes / point mutations
 WHERE
