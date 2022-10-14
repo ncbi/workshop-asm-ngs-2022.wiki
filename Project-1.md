@@ -256,7 +256,7 @@ Here we join across two tables `isolates` and `microbigge` to take advantage of 
 SELECT isolates.target_acc,
   ARRAY(select AS STRUCT antibiotic, phenotype from UNNEST(AST_phenotypes) WHERE  antibiotic LIKE "%penem") AST
 FROM `ncbi-pathogen-detect.pdbrowser.isolates` isolates
-JOIN `ncbi-pathogen-detect.pdbrowser.microbigge` microbigge
+LEFT JOIN `ncbi-pathogen-detect.pdbrowser.microbigge` microbigge
   ON isolates.target_acc = microbigge.target_acc
   AND microbigge.subclass = 'CARBAPENEM' -- Only carbapenem genes / point mutations
 WHERE
