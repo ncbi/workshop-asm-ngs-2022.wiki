@@ -9,7 +9,7 @@ Before  constructing the exact query we need, it is worth taking a minute to loo
 First we look at how to filter to runs with mutations within some range of genomic coordinates on the reference sequence, [NC_045512](https://www.ncbi.nlm.nih.gov/nuccore/NC_045512.2)
 
         select * 
-        from `bigquery-public-data`.nih_sequence_read.annotated_variations
+        from `bigquery-public-data.nih_sequence_read.annotated_variations`
         where POS > 1000 and POS < 2000 
 
 ### Query 2: Filtering by mutation types
@@ -17,7 +17,7 @@ First we look at how to filter to runs with mutations within some range of genom
 We may also want to filter based on the type of mutation detected.
 
         select * 
-        from `bigquery-public-data`.nih_sequence_read.annotated_variations
+        from `bigquery-public-data.nih_sequence_read.annotated_variations`
         where EFFECT like "NON_SYNONYMOUS%" 
 
 ### Query 3: Filtering by associated protein
@@ -25,7 +25,7 @@ We may also want to filter based on the type of mutation detected.
 Alternatively, we may want to find runs with mutations within a given protein's coding region.
 
         select * 
-        from `bigquery-public-data`.nih_sequence_read.annotated_variations
+        from `bigquery-public-data.nih_sequence_read.annotated_variations`
         where protein_name = "S" 
 
 ### Query 4: Filtering by read support
@@ -33,7 +33,7 @@ Alternatively, we may want to find runs with mutations within a given protein's 
 Finally, we may want to filter to only runs with mutations which have some particular amount of read support.
 
         select * 
-        from `bigquery-public-data`.nih_sequence_read.annotated_variations
+        from `bigquery-public-data.nih_sequence_read.annotated_variations`
         where DP >= 100 and G_AD_2 >49 AND G_AD_2/DP >=0.15 
 
 ## Step 2: Combine what's been learned in Projects A, B and C thus far
@@ -62,7 +62,7 @@ Note the use of multiple CTEs and the use of table joins. The first couple CTEs 
     ), 
     vars as ( 
         select run as acc, concat(REF, POS, ALT) as nt_var, concat(protein_name, ':', variation) as aa_var   
-        from `bigquery-public-data`.nih_sequence_read.annotated_variations
+        from `bigquery-public-data.nih_sequence_read.annotated_variations`
         where DP >= 100 and G_AD_2 >49 AND G_AD_2/DP >=0.15 and run in (select distinct acc from runs) 
     ), 
     paired_vars as ( 
@@ -103,7 +103,7 @@ Here we will slightly modify the prior query to look at overall depth, alternate
     ), 
     vars as ( 
         select run as acc, concat(REF, POS, ALT) as nt_var, concat(protein_name, ':', variation) as aa_var, DP, G_AD_2
-        from `bigquery-public-data`.nih_sequence_read.annotated_variations
+        from `bigquery-public-data.nih_sequence_read.annotated_variations`
         where DP >= 100 and G_AD_2 >49 AND G_AD_2/DP >=0.15 and run in (select distinct acc from runs) 
     ), 
     paired_vars as ( 
