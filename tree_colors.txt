@@ -4,8 +4,11 @@ SEPARATOR SPACE
 DATA
 NG_049243.1_blaKPC-10_293 label #377EB8 normal 1.2
 NG_081070.1_blaKPC-100_293 label #377EB8 normal 1.2
+NG_088394.1_blaKPC-101_295 label #A65628 normal 1.2
 NG_078063.1_blaKPC-102_293 label #377EB8 normal 1.2
 NG_049244.1_blaKPC-11_293 label #377EB8 normal 1.2
+NG_088395.1_blaKPC-110_293 label #377EB8 normal 1.2
+NG_081791.1_blaKPC-111_293 label #377EB8 normal 1.2
 NG_079230.1_blaKPC-112_289 label #E41A1C normal 1.2
 NG_079888.1_blaKPC-113_294 label #FF7F00 normal 1.2
 NG_079889.1_blaKPC-114_295 label #A65628 normal 1.2
@@ -25,6 +28,9 @@ NG_049246.1_blaKPC-13_293 label #377EB8 normal 1.2
 NG_081699.1_blaKPC-130_293 label #377EB8 normal 1.2
 NG_081700.1_blaKPC-131_293 label #377EB8 normal 1.2
 NG_049247.1_blaKPC-14_291 label #984EA3 normal 1.2
+NG_088401.1_blaKPC-141_294 label #FF7F00 normal 1.2
+NG_088403.1_blaKPC-143_293 label #377EB8 normal 1.2
+NG_088404.1_blaKPC-144_293 label #377EB8 normal 1.2
 NG_049248.1_blaKPC-15_293 label #377EB8 normal 1.2
 NG_049249.1_blaKPC-16_293 label #377EB8 normal 1.2
 NG_049250.1_blaKPC-17_293 label #377EB8 normal 1.2
@@ -102,3 +108,4 @@ NG_076680.1_blaKPC-94_292 label #F781BF normal 1.2
 NG_076681.1_blaKPC-95_293 label #377EB8 normal 1.2
 NG_078037.1_blaKPC-96_293 label #377EB8 normal 1.2
 NG_078032.1_blaKPC-98_293 label #377EB8 normal 1.2
+NG_088405.1_blaKPC-99_293 label #377EB8 normal 1.2

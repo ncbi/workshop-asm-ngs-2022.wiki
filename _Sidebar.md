@@ -66,24 +66,19 @@
         - [Background](Project-2#some-background)
         - [Step 1](Project-2#step-1-download-fasta-file-of-all-blakpc-alleles-from-the-reference-gene-catalog) Download FASTA file of all blaKPC alleles from the Reference Gene Catalog
             - [Step 1a](Project-2#step-1a-make-a-working-directory) Make a working directory
-            - [Step 1b](Project-2#step-1b-use-your-web-browser-to-search-for-kpc-alleles-in-the-reference-gene-catalog) Use your web browser to search for KPC alleles in the Reference Gene Catalog
-            - [Step 1c](Project-2#step-1c-download-fasta-file-of-reference-coding-sequences) Download FASTA file of reference coding sequences
-            - [Step 1d](Project-2#step-1d-upload-the-datasets-file-to-the-vm) Upload the datasets file to the VM
-            - [Step 1e](Project-2#step-1e-move-the-datasets-package-and-extract-the-fasta-file) Move the datasets package and extract the FASTA file
+            - [Step 1b](Project-2#step-1b-download-the-reference-coding-sequence-from-the-amrfinderplus-database) Download the Reference Coding Sequence from the AMRFinderPlus database
         - [Step 2](Project-2#step-2-filter-for-sequences-less-than-297-amino-acids-in-length) Filter for sequences less than 297 amino-acids in length
             - [Step 2a](Project-2#step-2a-download-the-reference-gene-catalog-table) Download the Reference Gene Catalog table
             - [Step 2b](Project-2#step-2b-get-a-list-of-blakpc-genes--297-amino-acids-in-length) Get a list of blaKPC genes < 297 amino-acids in length
-            - [Step 2c](Project-2#step-2c-filter-and-reformat-the-fasta-file) Filter and reformat the FASTA file
+            - [Step 2c](Project-2#step-2c-filter-and-reformat-the-fasta) Filter and reformat the FASTA file
         - [Step 3](Project-2#step-3-align-the-sequences-with-muscle) Align the sequences with Muscle
 muscle
         - [Step 4](Project-2#step-4-infer-the-tree-using-raxml) Infer the tree using RAxML
 raxml
         - [Step 5](Project-2#step-5-visualize-the-tree-in-itol) Visualize the tree in iTOL
             - [Step 5a](Project-2#step-5a-copy-and-paste-into-itol) Copy and paste into iTOL
-            - [Step 5b](Project-2#step-5b-generate-itol-annotation-file) Generate iTOL annotation file
-            - [Step 5c](Project-2#step-5c-run-generate_itol_annotationpl-to-get-an-annotation-file-for-itol) Run generate_itol_annotation.pl to get an annotation file for iTOL
-            - [Step 5d](Project-2#step-5d-download-the-itol-file) Download the iTOL file
-            - [Step 5e](Project-2#step-5e-upload-the-annotation-file-to-color-the-taxon-names) Upload the annotation file to color the taxon names
+            - [Step 5b](Project-2#step-5b-download-and-add-itol-annotation-files) Download and add iTOL annotation files
+            - [Step 5c](Project-2#step-5c-upload-the-annotation-file-to-color-the-taxon-names) Upload the annotation file to color the taxon names
         - [Discussion](Project-2#discussion)
     - [Project 3](Project-3) Selection analysis on 293-aa blaKPC genes
         - [Background](Project-3#background)
