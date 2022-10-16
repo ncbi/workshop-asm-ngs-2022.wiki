@@ -52,6 +52,7 @@
         - [Step 3](Project_C#Step-3-Describe-our-resulting-dataset): Describe our resulting dataset
             - [Query 6](Project_C#Query-6-Finding-average-read-support-per-group): Finding average read support per group
 - Part 2: NCBI Pathogen Detection
+    - [Background](Pathogen-Background)
     - [Project 1](Project-1)
         - [Introduction](Project-1#introduction)
         - [Background](Project-1#background)
