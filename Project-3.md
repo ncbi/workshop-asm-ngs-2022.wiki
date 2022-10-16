@@ -44,7 +44,7 @@ message about some configuration that needs to be done. Just run the bq command
 a second time and it should work.__
 
 ```shell
-bq query --use_legacy_sql=false --project asm-ngs-workshop-2022 --max_rows 50000 '
+bq query --use_legacy_sql=false --max_rows 50000 '
 SELECT contig_acc, contig_url, start_on_contig, end_on_contig, strand, element_symbol
 FROM `ncbi-pathogen-detect.pdbrowser.microbigge`
 WHERE element_symbol LIKE "blaKPC%"
