@@ -54,3 +54,7 @@ Has this been useful?
 -----------------------
 
 Please let us know at suggest@ncbi.nlm.nih.gov if this has been useful and if you're using any of these resources in your work and especially if you use these resources in your publications.
+
+Post-workshop updates
+-----------------------
+[Commands used to set up the VM image](https://github.com/ncbi/workshop-asm-ngs-2022/wiki/Creating-the-image-used-for-this-exercise) These are the commands used to install the software used in the workshop on the stock Google Cloud Ubuntu 20.04 image.
