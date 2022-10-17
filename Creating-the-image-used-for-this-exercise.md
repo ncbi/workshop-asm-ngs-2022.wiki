@@ -1,5 +1,7 @@
 Some setup was involved in creating the machine image used for this class. The image was based on the stock Ubuntu 20.04 image provided by Google Cloud. Here are my notes on image creation. Note that these have not been tested as instructions and slight variations might be needed to prepare a new image.
 
+# WORK IN PROGRESS... Not yet complete
+
 ```shell
 #### VM creation
 $ gcloud compute instances create workshop2-ubuntu --project=ncbi-pd-amr --zone=us-central1-a --machine-type=e2-standard-16 --network-interface=network-tier=PREMIUM,subnet=default --maintenance-policy=MIGRATE --provisioning-model=STANDARD --service-account=450674721233-compute@developer.gserviceaccount.com --scopes=https://www.googleapis.com/auth/devstorage.read_only,https://www.googleapis.com/auth/logging.write,https://www.googleapis.com/auth/monitoring.write,https://www.googleapis.com/auth/servicecontrol,https://www.googleapis.com/auth/service.management.readonly,https://www.googleapis.com/auth/trace.append --create-disk=auto-delete=yes,boot=yes,device-name=workshop2-ubuntu,image=projects/ubuntu-os-cloud/global/images/ubuntu-2004-focal-v20220823,mode=rw,size=100,type=projects/ncbi-pd-amr/zones/us-central1-a/diskTypes/pd-balanced --no-shielded-secure-boot --shielded-vtpm --shielded-integrity-monitoring --reservation-affinity=any
