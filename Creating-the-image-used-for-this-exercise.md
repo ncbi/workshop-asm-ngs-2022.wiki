@@ -81,14 +81,6 @@ cd ~/src
     ### Get credentials.json and add them to the vdb-config --interactive
     fastq-dump --stdout -X 2 SRR13013253 # to test
 
-#### install dsub
-cd ~/src
-        git clone https://github.com/DataBiosphere/dsub.git
-        cd dsub
-        sudo apt install -y python3-pip
-        sudo pip3 install --upgrade httplib2
-        sudo python3 setup.py install
-
 
 #### Set up environment
 Added the following to /etc/skel
@@ -111,11 +103,6 @@ END
 
 #### install visidata
 sudo apt-get install visidata
-
-#### Copy in generate_itol_annotation.pl script
-wget https://raw.githubusercontent.com/ncbi/workshop-asm-ngs-2022/master/docs/generate_itol_annotation.pl
-chmod 755 generate_itol_annotation.pl 
-sudo cp generate_itol_annotation.pl /etc/skel/bin
 
 #### Add d2l and d2f to /usr/local/bin from https://github.com/evolarjun/home
 pushd /usr/local/bin
