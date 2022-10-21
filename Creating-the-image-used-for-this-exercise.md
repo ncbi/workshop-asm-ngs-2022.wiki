@@ -19,7 +19,7 @@ git remote add origin https://github.com/evolarjun/home
 git fetch
 git checkout main
 . .bash_profile
-sudo bin/_apt-setup.sh # optional
+sudo bin/_apt-setup.sh
 _setup.sh
 
 #### install RAxML
@@ -35,8 +35,6 @@ pushd ~/src/seqkit
 wget https://github.com/shenwei356/seqkit/releases/download/v2.3.0/seqkit_linux_amd64.tar.gz
 tar xvfz seqkit_linux_amd64.tar.gz
 sudo cp seqkit /usr/local/bin
-
-### Need to add /usr/local/bin to path
 
 #### install MUSCLE
 pushd ~/src
