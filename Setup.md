@@ -20,7 +20,7 @@ _________________________________________________________
 
 Use the name "asm-ngs-$USER" with $USER replaced with your username
 
-![](Setup-3-vm_name2.png)
+![](Setup-3-vm_name.png)
 _________________________________________________________
 
 Set Region to "us-cental1 (Iowa)" and Zone to "us-cental1a"
