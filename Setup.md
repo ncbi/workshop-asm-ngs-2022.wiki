@@ -8,11 +8,7 @@ Go to <https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-w
 
 Log in using the email address and credentials you should have been emailed.
 
-### Select project *asm-ngs-workshop-2022*
-
-![](Setup-1-select_project.png)
-
-### Create a VM based on the asm-ngs-workshop-2022 image.
+### Create an Ubuntu 20.04 VM 
 
 Go to Compute Engine->Virtual Machines -> VM Instances
 
@@ -24,8 +20,7 @@ _________________________________________________________
 
 Use the name "asm-ngs-$USER" with $USER replaced with your username
 
-![](Setup-3-vm_name.png)
-
+![](Setup-3-vm_name2.png)
 _________________________________________________________
 
 Set Region to "us-cental1 (Iowa)" and Zone to "us-cental1a"
