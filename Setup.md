@@ -41,9 +41,15 @@ Change the standard Boot Disk by clicking on the Change button
 
 _________________________________________________________
 
-Go to Custom Images and choose the "asm-ngs-workshop-2022" image and then hit the select button at the bottom.
+Select Operating System Ubuntu, then select Ubuntu 20.04 amd64 focal image
 
-![](Setup-7-select_image.png)
+![](Setup-7-select_image-1.png)
+
+_________________________________________________________
+
+Increase the size of the disk to 100 GB and click __SELECT__
+
+![](Setup-7-select_image-2.png)
 
 _________________________________________________________
 
