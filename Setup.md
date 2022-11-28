@@ -2,11 +2,17 @@ A few basic things need to be set up before we can get to the actual work. In th
 
 ### Open an "Incognito window"
 
-Go to <https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop>
 
-### Log in
+### Create a google account if you don't already have one
 
-Log in using the email address and credentials you should have been emailed.
+You will need a Google account to run this workshop. 
+If you have a google account you want to use for this workshop you can skip this step.
+
+If you don't have a Google account you can create one at <https://account.google.com> by clicking on the __Create account__ link. You'll have to go through several screens following the instructions to create the account. 
+
+Once you have an account you should be able to go to 
+
+<https://console.cloud.google.com/getting-started>
 
 ### Create an Ubuntu 20.04 VM 
 
@@ -69,7 +75,7 @@ It will take a few minutes to create the new VM. Once it is running click the __
 
 _________________________________________________________
 
-It may take a few moments to make the connection, transfer SSH keys, etc.
+It may take a few moments to make the connection, transfer SSH keys, etc. You can just close the "Please consider adding..." dialog box if it appears.
 
 ![](Setup-9-ssh_connecting.png)
 
@@ -112,7 +118,6 @@ To use google cloud utilities you will need to give permissions to the google cl
 
 Paste in the following command and follow the instructions. 
 
-{% include codeHeader.html %}
 ```bash
 gcloud auth login
 ```
