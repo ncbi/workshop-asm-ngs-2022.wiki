@@ -12,9 +12,13 @@ differences in substrate specificity and avibactam resistance.
 
 <!-- Adapted from https://confluence.ncbi.nlm.nih.gov/display/PD/KPC+family+phylogeny -->
 
+## Setup
+
+Instructions on setting up a VM for this and [[Project 2]] are in [[Setup]].
+
 ## Step 1: Download FASTA file of all blaKPC alleles from the Reference Gene Catalog
 
-For this project we're going to be working in the web console we already opened. If you have closed it you need to click the '__SSH__' link next to the listing for your VM in the [Compute Engine VM instances](https://console.cloud.google.com/compute/instances?project=ncbi-asm-ngs-workshop) list.
+For this project we're going to be working in the web console we already opened. If you have closed it you need to click the '__SSH__' link next to the listing for your VM in the [Compute Engine VM instances](https://console.cloud.google.com/compute/instances) list.
 
 ### Step 1a: Make a working directory
 ```shell
