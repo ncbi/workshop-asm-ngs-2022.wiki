@@ -14,7 +14,7 @@ Once you have an account you should be able to go to
 
 <https://console.cloud.google.com/getting-started>
 
-That's all you need to start [[Introductory Exercises]], [[Project A]], and [[Project 1]]. Continue below to setup a VM for [[Project 2]] and [[Project 3]].
+That's all you need to start [[Introductory Exercises|Exercises]], [[Project_A]], and [[Project 1]]. Continue below to setup a VM for [[Project 2]] and [[Project 3]].
 
 ### Create an Ubuntu 20.04 VM 
 
