@@ -29,9 +29,13 @@ Google provides the [BigQuery cloud console](https://cloud.google.com/bigquery/d
 
 # Exercises
 
+## Setup
+
+For this exercise you'll need a Google account and access to the [BigQuery Cloud Console](https://cloud.google.com/bigquery/docs/bigquery-web-ui). See [[Setup]] for more information on getting started.
+
 ## Exercise 1: Connect to BigQuery and examine tables
 
-Go to the [BigQuery console](https://console.cloud.google.com/bigquery?project=ncbi-asm-ngs-workshop) and pin the project.
+Go to the [BigQuery console](https://console.cloud.google.com/bigquery) and pin the project.
 
 First click __+ ADD DATA__<br />
 ![Click + ADD DATA](Project-1-add_data.png)
