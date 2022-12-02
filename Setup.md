@@ -239,7 +239,7 @@ fi
 END
 . ~/.bashrc
 ```
-### This concludes the required setup for [Project 1](Project-1) and [Project 2](Project-2)
+### This concludes the required setup for [Project 2](Project-2) and [Project 3](Project-3)
 
 ## Your setup should be done 
 
