@@ -226,7 +226,7 @@ because it avoids the overhead of running three programs for every file.
 
 In the commands below we're converting our SQL output to BED format. [BED
 files](https://en.wikipedia.org/wiki/BED_(file_format)) are in the
-tab-delimited format `<contig>` `<start>` `<stop>` `<score>` `<orientation>`...
+tab-delimited format `<contig>` `<start>` `<stop>` `<name>` `<score>` `<orientation>`...
 There are more optional fields in BED files, but we don't need them so we won't
 create them.  Note that the BED files use the "half-open zero-based" coordinate
 system popularized by the [UCSC genome browsers](https://genome.ucsc.edu/) so
